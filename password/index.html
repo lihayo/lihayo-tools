@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="msvalidate.01" content="60C5C7848CA7C84FCDA6E93B0D2B5D55" />
+<title>Password Generator</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  
+  /* 调整了这里，让工具卡片和文字说明能上下排列 */
+  body {
+    margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 24px 16px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: radial-gradient(1200px 600px at 50% -10%, #e8f0ff 0%, #f7f9fc 55%, #ffffff 100%);
+    color: #0f172a; -webkit-font-smoothing: antialiased;
+  }
+  
+  .card { 
+    width: 100%; max-width: 440px; 
+    margin-top: 5vh; /* 顶部留白 */
+    padding: 32px 26px 26px; background: #ffffff; border-radius: 22px; 
+    box-shadow: 0 24px 60px -28px rgba(15, 23, 42, 0.35), 0 0 0 1px rgba(15, 23, 42, 0.05); 
+  }
+  
+  h1 { margin: 0 0 6px; font-size: clamp(22px, 5.5vw, 26px); letter-spacing: -0.02em; }
+  .sub { margin: 0 0 22px; font-size: 14px; line-height: 1.5; color: #64748b; }
+  .result { display: flex; align-items: center; gap: 10px; padding: 14px 14px 14px 16px; border-radius: 14px; background: #0f172a; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06); }
+  .password { flex: 1; min-width: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 16px; line-height: 1.55; letter-spacing: 0.02em; color: #e2e8f0; overflow-wrap: anywhere; word-break: break-all; }
+  .password.placeholder { color: #64748b; }
+  .copy-btn { flex: none; padding: 9px 13px; font-family: inherit; font-size: 13px; font-weight: 600; color: #e2e8f0; background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 10px; cursor: pointer; white-space: nowrap; transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+  .copy-btn:hover { background: rgba(255, 255, 255, 0.17); }
+  .copy-btn.copied { color: #ffffff; background: #16a34a; border-color: #16a34a; }
+  .length { margin-top: 22px; }
+  .length-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .length-head label { font-size: 13px; font-weight: 600; color: #334155; }
+  .num { width: 68px; padding: 7px 8px; font-family: inherit; font-size: 14px; font-weight: 600; color: #0f172a; text-align: center; background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 9px; outline: none; appearance: textfield; }
+  .num::-webkit-outer-spin-button, .num::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .range { display: block; width: 100%; height: 22px; margin: 0; accent-color: #2563eb; cursor: pointer; }
+  .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 22px 0 24px; }
+  .chip { display: flex; align-items: center; gap: 9px; padding: 11px 12px; font-size: 13.5px; font-weight: 600; color: #334155; background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 11px; cursor: pointer; user-select: none; }
+  .chip input { flex: none; width: 18px; height: 18px; margin: 0; appearance: none; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 5px; cursor: pointer; }
+  .chip.is-checked { color: #1d4ed8; background: #eff6ff; border-color: #2563eb; }
+  .chip.is-checked input { background: #2563eb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center / 13px 13px no-repeat; border-color: #2563eb; }
+  .gen-btn { width: 100%; padding: 15px; font-family: inherit; font-size: 16px; font-weight: 600; color: #ffffff; background: #2563eb; border: none; border-radius: 12px; cursor: pointer; }
+  .gen-btn:hover { background: #1d4ed8; }
+  .error { margin: 14px 0 0; font-size: 13px; color: #dc2626; text-align: center; }
+  .error:empty { display: none; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <h1>Password Generator</h1>
+    <p class="sub">Create a strong, random password in one click.</p>
+    <div class="result">
+      <output id="password" class="password placeholder" aria-live="polite">Click generate</output>
+      <button id="copy" class="copy-btn" type="button">Copy</button>
+    </div>
+    <section class="length">
+      <div class="length-head">
+        <label for="length-num">Length</label>
+        <input id="length-num" class="num" type="number" min="4" max="64" step="1" value="16" inputmode="numeric" />
+      </div>
+      <input id="length-range" class="range" type="range" min="4" max="64" step="1" value="16" aria-label="Password length" />
+    </section>
+    <section class="options">
+      <label class="chip"><input type="checkbox" data-type="upper" checked /><span>Uppercase</span></label>
+      <label class="chip"><input type="checkbox" data-type="lower" checked /><span>Lowercase</span></label>
+      <label class="chip"><input type="checkbox" data-type="numbers" checked /><span>Numbers</span></label>
+      <label class="chip"><input type="checkbox" data-type="symbols" checked /><span>Symbols</span></label>
+    </section>
+    <button id="generate" class="gen-btn" type="button">Generate Password</button>
+    <p class="error" id="error" role="alert"></p>
+  </main>
+
+  <!-- 👇 SEO 文本完美插入在这里 👇 -->
+  <div style="max-width: 800px; margin: 40px auto; padding: 20px; color: #555; line-height: 1.6; background: #ffffff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.02);">
+    <h2>About Strong Passwords</h2>
+    <p>
+      Strong passwords are essential because weak or reused credentials are a leading cause of account breaches. A long password with a mix of uppercase letters, lowercase letters, numbers, and symbols is far harder to guess or crack than a short, simple one. Generating passwords locally in your browser is safer than using online server-based tools. When a server generates a password, that password may be logged, stored, or exposed during transmission. This tool runs 100% client-side, so your password is created entirely on your device and never sent anywhere, preventing backend logging and keeping your credentials private. To use it, choose a length, select the character types you want, click Generate Password, then copy the result. No signup, no server, and no tracking.
+    </p>
+  </div>
+  <!-- 👆 SEO 文本插入结束 👆 -->
+
+<script>
+  (function () {
+    'use strict';
+    var SETS = { upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', lower: 'abcdefghijklmnopqrstuvwxyz', numbers: '0123456789', symbols: '!@#$%^&*()-_=+[]{};:,.?/~' };
+    var pwdEl = document.getElementById('password'), copyBtn = document.getElementById('copy'), rangeEl = document.getElementById('length-range'), numEl = document.getElementById('length-num'), genBtn = document.getElementById('generate'), errorEl = document.getElementById('error'), chips = Array.prototype.slice.call(document.querySelectorAll('.chip input'));
+    var currentPassword = '', copyTimer = null;
+    function randomInt(max) { if (window.crypto && window.crypto.getRandomValues) { var limit = Math.floor(4294967296 / max) * max; var buf = new Uint32Array(1); var v; do { window.crypto.getRandomValues(buf); v = buf[0]; } while (v >= limit); return v % max; } return Math.floor(Math.random() * max); }
+    function generatePassword(length, types) { var pool = types.map(function (t) { return SETS[t]; }).join(''); var chars = []; types.forEach(function (t) { var set = SETS[t]; chars.push(set.charAt(randomInt(set.length))); }); while (chars.length < length) { chars.push(pool.charAt(randomInt(pool.length))); } for (var i = chars.length - 1; i > 0; i--) { var j = randomInt(i + 1); var tmp = chars[i]; chars[i] = chars[j]; chars[j] = tmp; } return chars.join(''); }
+    function clampLength(value) { var n = parseInt(value, 10); if (!isFinite(n)) { n = 16; } return Math.min(64, Math.max(4, n)); }
+    function setLength(value) { var n = clampLength(value); rangeEl.value = n; numEl.value = n; }
+    rangeEl.addEventListener('input', function () { numEl.value = rangeEl.value; });
+    numEl.addEventListener('blur', function () { setLength(numEl.value); });
+    chips.forEach(function (cb) { var chip = cb.closest('.chip'); function sync() { chip.classList.toggle('is-checked', cb.checked); } cb.addEventListener('change', sync); sync(); });
+    function fallbackCopy(text) { var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '-9999px'; document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; } document.body.removeChild(ta); return ok; }
+    copyBtn.addEventListener('click', function () { if (!currentPassword) return; if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(currentPassword).then(function() { copyBtn.textContent = 'Copied!'; copyBtn.classList.add('copied'); clearTimeout(copyTimer); copyTimer = setTimeout(function(){ copyBtn.textContent = 'Copy'; copyBtn.classList.remove('copied'); }, 1500); }); } else { fallbackCopy(currentPassword); copyBtn.textContent = 'Copied!'; setTimeout(function(){ copyBtn.textContent = 'Copy'; }, 1500); } });
+    function handleGenerate() { var types = chips.filter(function (c) { return c.checked; }).map(function (c) { return c.getAttribute('data-type'); }); if (types.length === 0) { errorEl.textContent = 'Select at least one character type.'; return; } errorEl.textContent = ''; var length = clampLength(numEl.value); setLength(length); currentPassword = generatePassword(length, types); pwdEl.textContent = currentPassword; pwdEl.classList.remove('placeholder'); clearTimeout(copyTimer); copyBtn.textContent = 'Copy'; copyBtn.classList.remove('copied'); }
+    genBtn.addEventListener('click', handleGenerate);
+    setLength(16); handleGenerate();
+  })();
+</script>
+</body>
+</html>

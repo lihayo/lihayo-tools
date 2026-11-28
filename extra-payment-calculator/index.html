@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Extra Payment Calculator – Save Interest &amp; Pay Off Early | Lihayo</title>
+<meta name="description" content="See how extra monthly payments shorten your loan term and save you thousands in interest. Free, private, and ad-free.">
+<link rel="canonical" href="https://app.lihayo.com/extra-payment-calculator/">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Extra Payment Calculator",
+      "url": "https://app.lihayo.com/extra-payment-calculator/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "description": "Calculate how much interest and time you can save by making extra monthly payments on a loan. Includes a side-by-side balance comparison chart.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Real-time interest and time savings",
+        "Side-by-side balance comparison chart",
+        "Adjustable extra monthly payment",
+        "Runs 100% in your browser",
+        "No signup required"
+      ],
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do extra payments save interest?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Any extra payment goes directly toward the principal balance, which reduces the amount of interest that accumulates each month. Over time, this compounding reduction can significantly lower total interest and shorten the loan term."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it better to make extra payments or invest the money?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on your interest rate versus expected investment returns, your risk tolerance, and your liquidity needs. Paying off a high-interest loan usually provides a guaranteed return equal to the rate, while investing offers potentially higher returns with more risk."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can making extra payments hurt my credit score?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Making extra payments typically helps your credit score by reducing your outstanding balance and lowering your credit utilization ratio. It does not count negatively on your credit report."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are there prepayment penalties I should check for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Some loans include prepayment penalties that charge a fee if you pay off the loan early. Always review your loan agreement before making extra payments. Many modern loans, especially personal and auto loans, do not include these penalties."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my data safe with this calculator?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. This calculator runs 100% in your browser using JavaScript. Your loan details are never uploaded, transmitted, or stored on any server, so your financial information stays private."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+  :root {
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --soft: #f8fafc;
+    --blue: #2563eb;
+    --blue-dark: #1d4ed8;
+    --green: #10b981;
+    --green-dark: #059669;
+    --yellow-bg: #fffbeb;
+    --yellow-border: #fde68a;
+    --yellow-ink: #92400e;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    padding: 32px 16px 64px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(180deg, #eef3ff 0%, #f7f9ff 260px, #f7f9ff 100%);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .page { max-width: 1040px; margin: 0 auto; }
+
+  header { text-align: center; margin-bottom: 22px; }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(24px, 5.4vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+
+  .subtitle {
+    margin: 10px auto 0;
+    max-width: 560px;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  /* ---------- Quick Answer ---------- */
+
+  .quick-answer {
+    margin: 0 auto 24px;
+    padding: 16px 20px;
+    max-width: 760px;
+    background: var(--yellow-bg);
+    border: 1px solid var(--yellow-border);
+    border-radius: 14px;
+    color: #4a3800;
+  }
+
+  .quick-answer .qa-label {
+    display: inline-block;
+    margin-bottom: 6px;
+    padding: 2px 9px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--yellow-ink);
+    background: #fef3c7;
+    border-radius: 6px;
+  }
+
+  .quick-answer p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+
+  .quick-answer strong { color: #1e293b; font-weight: 700; }
+
+  /* ---------- Main Card ---------- */
+
+  .main-card {
+    padding: 26px 26px 24px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px -30px rgba(15, 23, 42, 0.3),
+                0 0 0 1px rgba(15, 23, 42, 0.04);
+  }
+
+  .inputs-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+
+  .input-group { min-width: 0; }
+
+  .input-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #334155;
+  }
+
+  .input-wrap { position: relative; }
+
+  .input-wrap input {
+    width: 100%;
+    padding: 12px 13px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--soft);
+    border: 1.5px solid var(--line);
+    border-radius: 11px;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .input-wrap input:focus {
+    background: #ffffff;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+  }
+
+  .input-wrap input.invalid {
+    border-color: #dc2626;
+    background: #fff5f5;
+  }
+
+  .input-wrap.has-prefix input { padding-left: 26px; }
+  .input-wrap.has-suffix input { padding-right: 38px; }
+
+  .prefix, .suffix {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+    font-weight: 600;
+    color: #94a3b8;
+    pointer-events: none;
+  }
+
+  .prefix { left: 12px; }
+  .suffix { right: 12px; }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .error {
+    min-height: 18px;
+    margin: 12px 0 0;
+    font-size: 13px;
+    color: #dc2626;
+  }
+
+  /* ---------- Stats ---------- */
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 22px;
+    padding-top: 22px;
+    border-top: 1px solid #eef2f7;
+  }
+
+  .stat {
+    padding: 16px 16px 14px;
+    background: var(--soft);
+    border-radius: 14px;
+    min-width: 0;
+  }
+
+  .stat .stat-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #94a3b8;
+    line-height: 1.4;
+  }
+
+  .stat .stat-value {
+    margin-top: 6px;
+    font-size: clamp(22px, 5.4vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    word-break: break-word;
+    line-height: 1.1;
+  }
+
+  .stat.highlight .stat-value { color: var(--blue); }
+  .stat.savings .stat-value { color: var(--green-dark); }
+
+  .stat .stat-note {
+    margin-top: 4px;
+    font-size: 11.5px;
+    color: #94a3b8;
+    line-height: 1.4;
+  }
+
+  /* ---------- Chart ---------- */
+
+  .chart-card {
+    margin-top: 22px;
+    padding: 24px 24px 18px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px -30px rgba(15, 23, 42, 0.3),
+                0 0 0 1px rgba(15, 23, 42, 0.04);
+  }
+
+  .chart-card h2 {
+    margin: 0 0 4px;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .chart-card p.chart-sub {
+    margin: 0 0 16px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .chart-wrap {
+    position: relative;
+    width: 100%;
+    height: 360px;
+  }
+
+  .chart-wrap canvas { max-width: 100%; }
+
+  /* ---------- SEO & FAQ ---------- */
+
+  .seo-content {
+    max-width: 800px;
+    margin: 40px auto 0;
+    padding: 22px 24px;
+    color: #475569;
+    line-height: 1.7;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+    font-size: 14.5px;
+  }
+
+  .seo-content h2 {
+    margin-top: 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .faq {
+    max-width: 800px;
+    margin: 18px auto 0;
+    padding: 22px 24px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+  }
+
+  .faq h2 {
+    margin-top: 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .faq details {
+    margin-top: 10px;
+    padding: 12px 16px;
+    background: #f8fafc;
+    border: 1px solid #eef2f7;
+    border-radius: 10px;
+  }
+
+  .faq summary {
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .faq details p {
+    margin: 8px 0 0;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: #475569;
+  }
+
+  /* ---------- Internal Links ---------- */
+  .internal-links {
+    max-width: 800px;
+    margin: 28px auto;
+    padding: 22px 24px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+  }
+  .internal-links h2 { margin-top: 0; font-size: 18px; margin-bottom: 12px; }
+  .internal-links a {
+    display: inline-block;
+    margin-right: 16px;
+    color: var(--blue-dark);
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 14px;
+  }
+  .internal-links a:hover { text-decoration: underline; }
+
+  /* ---------- Responsive ---------- */
+
+  @media (max-width: 720px) {
+    .inputs-row { grid-template-columns: 1fr 1fr; }
+    .stats-row { grid-template-columns: 1fr; }
+    .chart-wrap { height: 300px; }
+  }
+
+  @media (max-width: 420px) {
+    body { padding: 22px 12px 48px; }
+    .main-card { padding: 22px 18px 20px; border-radius: 16px; }
+    .chart-card { padding: 20px 16px 16px; border-radius: 16px; }
+    .seo-content, .faq, .internal-links { padding: 18px 16px; border-radius: 14px; }
+    .quick-answer { padding: 14px 16px; }
+    h1 { font-size: 22px; }
+    .chart-wrap { height: 260px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <header>
+    <h1>Extra Payment Calculator</h1>
+    <p class="subtitle">
+      See how extra monthly payments shorten your loan term and reduce total interest.
+      Everything runs locally in your browser.
+    </p>
+  </header>
+
+  <div class="quick-answer">
+    <span class="qa-label">Quick Answer</span>
+    <p id="quickAnswerText">
+      Adding <strong>$100/month</strong> to a <strong>$20,000</strong> loan at <strong>6%</strong> saves you
+      <strong>$400.98</strong> in interest and pays off the loan <strong>13 months</strong> earlier.
+    </p>
+  </div>
+
+  <section class="main-card">
+
+    <div class="inputs-row">
+      <div class="input-group">
+        <label for="amount">Loan Amount</label>
+        <div class="input-wrap has-prefix">
+          <span class="prefix">$</span>
+          <input id="amount" type="number" inputmode="decimal" min="0" step="100" value="20000" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="rate">Interest Rate</label>
+        <div class="input-wrap has-suffix">
+          <input id="rate" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="6" autocomplete="off">
+          <span class="suffix">%</span>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="years">Loan Term</label>
+        <div class="input-wrap has-suffix">
+          <input id="years" type="number" inputmode="decimal" min="0.5" max="50" step="0.5" value="5" autocomplete="off">
+          <span class="suffix">yrs</span>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="extra">Extra Monthly Payment</label>
+        <div class="input-wrap has-prefix">
+          <span class="prefix">$</span>
+          <input id="extra" type="number" inputmode="decimal" min="0" step="10" value="100" autocomplete="off">
+        </div>
+      </div>
+    </div>
+
+    <p class="error" id="error" role="alert"></p>
+
+    <div class="stats-row">
+      <div class="stat highlight">
+        <div class="stat-label">New Payoff Time (Months)</div>
+        <div class="stat-value" id="newMonths">—</div>
+        <div class="stat-note" id="newMonthsNote"></div>
+      </div>
+      <div class="stat savings">
+        <div class="stat-label">Interest Saved</div>
+        <div class="stat-value" id="interestSaved">—</div>
+        <div class="stat-note" id="interestSavedNote"></div>
+      </div>
+      <div class="stat savings">
+        <div class="stat-label">Time Saved</div>
+        <div class="stat-value" id="timeSaved">—</div>
+        <div class="stat-note" id="timeSavedNote"></div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="chart-card">
+    <h2>Balance Comparison</h2>
+    <p class="chart-sub">Compare the remaining loan balance with and without extra payments.</p>
+    <div class="chart-wrap">
+      <canvas id="chart" aria-label="Balance comparison chart" role="img"></canvas>
+    </div>
+  </section>
+
+  <!-- Takeads affiliate recommendation module -->
+  <div style="margin: 30px auto; max-width: 800px; padding: 24px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 16px; text-align: center; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.08);">
+    <h3 style="margin-top: 0; color: #166534; font-size: 20px; font-weight: 800;">Compare Your Personalized Loan Rates</h3>
+    <p style="font-size: 15px; color: #15803d; margin-bottom: 20px; line-height: 1.6;">Don't settle for the first offer. Check if you pre-qualify for lower rates without affecting your credit score.</p>
+    <a href="https://tatrck.com/h/0Hu30_ZJ0e6H?model=cpa&s=extra-payment" target="_blank" rel="noopener noreferrer sponsored" style="display: inline-block; padding: 14px 32px; background: #16a34a; color: white; text-decoration: none; font-weight: 800; font-size: 16px; border-radius: 10px; box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25); transition: background 0.2s, transform 0.1s;">
+      Check Your Eligibility Now &rarr;
+    </a>
+    <p style="font-size: 11px; color: #94a3b8; margin-top: 18px; margin-bottom: 0;">Sponsored by Takeads. We may earn a commission if you apply.</p>
+  </div>
+
+  <div class="seo-content">
+    <h2>How Extra Payments Save You Money</h2>
+    <p>
+      Making extra monthly payments on a loan is one of the simplest ways to reduce
+      total interest and pay off debt faster. Every extra dollar goes directly to the
+      principal balance, which lowers the interest that accumulates in future months.
+      Because interest is charged on the outstanding balance, reducing that balance
+      earlier creates a compounding effect: less interest is added each month, so more
+      of each regular payment goes toward principal, which accelerates payoff even
+      further. This calculator lets you enter a loan amount, interest rate, term, and
+      an extra monthly payment, then shows your new payoff time, total interest saved,
+      and how many months you cut from the loan. The side-by-side balance chart makes
+      the difference easy to see at a glance. Everything runs 100% in your browser —
+      no signup, no uploads, no tracking, and your financial data never leaves your
+      device.
+    </p>
+  </div>
+
+  <div class="faq">
+    <h2>Frequently Asked Questions</h2>
+
+    <details>
+      <summary>How do extra payments save interest?</summary>
+      <p>Any extra payment goes directly toward the principal balance, which reduces the amount of interest that accumulates each month. Over time, this compounding reduction can significantly lower total interest and shorten the loan term.</p>
+    </details>
+
+    <details>
+      <summary>Is it better to make extra payments or invest the money?</summary>
+      <p>It depends on your interest rate versus expected investment returns, your risk tolerance, and your liquidity needs. Paying off a high-interest loan usually provides a guaranteed return equal to the rate, while investing offers potentially higher returns with more risk.</p>
+    </details>
+
+    <details>
+      <summary>Can making extra payments hurt my credit score?</summary>
+      <p>No. Making extra payments typically helps your credit score by reducing your outstanding balance and lowering your credit utilization ratio. It does not count negatively on your credit report.</p>
+    </details>
+
+    <details>
+      <summary>Are there prepayment penalties I should check for?</summary>
+      <p>Some loans include prepayment penalties that charge a fee if you pay off the loan early. Always review your loan agreement before making extra payments. Many modern loans, especially personal and auto loans, do not include these penalties.</p>
+    </details>
+
+    <details>
+      <summary>Is my data safe with this calculator?</summary>
+      <p>Yes. This calculator runs 100% in your browser using JavaScript. Your loan details are never uploaded, transmitted, or stored on any server, so your financial information stays private.</p>
+    </details>
+  </div>
+
+  <div class="internal-links">
+    <h2>Explore More Loan Calculators</h2>
+    <a href="/loan/">General Loan Calculator</a>
+    <a href="/15000-loan-calculator/">$15,000 Loan Calculator</a>
+    <a href="/20000-loan-calculator/">$20,000 Loan Calculator</a>
+    <a href="/dti-calculator/">DTI Calculator</a>
+  </div>
+
+</div>
+
+<script>
+  (function () {
+    'use strict';
+
+    var els = {
+      amount:         document.getElementById('amount'),
+      rate:           document.getElementById('rate'),
+      years:          document.getElementById('years'),
+      extra:          document.getElementById('extra'),
+      error:          document.getElementById('error'),
+      newMonths:      document.getElementById('newMonths'),
+      newMonthsNote:  document.getElementById('newMonthsNote'),
+      interestSaved:  document.getElementById('interestSaved'),
+      interestSavedNote: document.getElementById('interestSavedNote'),
+      timeSaved:      document.getElementById('timeSaved'),
+      timeSavedNote:  document.getElementById('timeSavedNote'),
+      quickAnswer:    document.getElementById('quickAnswerText')
+    };
+
+    var chartInstance = null;
+    var MAX_ITERATIONS = 1200;
+
+    var moneyFmt = new Intl.NumberFormat('en-US', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+    var moneyShortFmt = new Intl.NumberFormat('en-US', {
+      maximumFractionDigits: 2
+    });
+
+    function formatMoney(n) {
+      if (!isFinite(n)) return '—';
+      return '$' + moneyFmt.format(n);
+    }
+
+    function formatMoneyShort(n) {
+      if (!isFinite(n)) return '—';
+      return '$' + moneyShortFmt.format(n);
+    }
+
+    function parseValue(value) {
+      var n = parseFloat(value);
+      return isFinite(n) ? n : NaN;
+    }
+
+    function formatMonthsAsYears(months) {
+      if (!isFinite(months) || months <= 0) return '';
+      var years = Math.floor(months / 12);
+      var rem = months % 12;
+      if (years === 0) return months + ' ' + (months === 1 ? 'month' : 'months');
+      if (rem === 0) return years + ' ' + (years === 1 ? 'year' : 'years');
+      return years + ' ' + (years === 1 ? 'year' : 'years') + ', ' + rem + ' ' + (rem === 1 ? 'month' : 'months');
+    }
+
+    function clearError() {
+      els.error.textContent = '';
+      [els.amount, els.rate, els.years, els.extra].forEach(function (el) {
+        el.classList.remove('invalid');
+      });
+    }
+
+    function showError(message, el) {
+      els.error.textContent = message;
+      if (el) el.classList.add('invalid');
+    }
+
+    function clearResults() {
+      els.newMonths.textContent = '—';
+      els.newMonthsNote.textContent = '';
+      els.interestSaved.textContent = '—';
+      els.interestSavedNote.textContent = '';
+      els.timeSaved.textContent = '—';
+      els.timeSavedNote.textContent = '';
+    }
+
+    /* ---------- Simulation ---------- */
+
+    function simulate(principal, monthlyRate, monthlyPayment) {
+      var balance = principal;
+      var totalInterest = 0;
+      var month = 0;
+      var schedule = [{ month: 0, balance: principal }];
+
+      while (balance > 0.005 && month < MAX_ITERATIONS) {
+        month++;
+        var interest = balance * monthlyRate;
+        var principalPart = monthlyPayment - interest;
+
+        if (principalPart <= 0) {
+          return {
+            months: Infinity,
+            totalInterest: Infinity,
+            schedule: schedule,
+            complete: false
+          };
+        }
+
+        if (principalPart > balance) principalPart = balance;
+
+        totalInterest += interest;
+        balance -= principalPart;
+        if (balance < 0.005) balance = 0;
+
+        schedule.push({ month: month, balance: balance });
+      }
+
+      return {
+        months: month,
+        totalInterest: totalInterest,
+        schedule: schedule,
+        complete: balance <= 0.005
+      };
+    }
+
+    /* ---------- Chart ---------- */
+
+    function renderChart(labels, baseData, extraData) {
+      var canvas = document.getElementById('chart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      var ctx = canvas.getContext('2d');
+
+      if (chartInstance) {
+        chartInstance.data.labels = labels;
+        chartInstance.data.datasets[0].data = baseData;
+        chartInstance.data.datasets[1].data = extraData;
+        chartInstance.update();
+        return;
+      }
+
+      chartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: 'Base Balance',
+              data: baseData,
+              borderColor: '#94a3b8',
+              backgroundColor: 'rgba(148, 163, 184, 0.08)',
+              borderWidth: 2,
+              pointRadius: 0,
+              pointHoverRadius: 4,
+              tension: 0.15,
+              fill: false
+            },
+            {
+              label: 'With Extra Payment',
+              data: extraData,
+              borderColor: '#2563eb',
+              backgroundColor: 'rgba(37, 99, 235, 0.08)',
+              borderWidth: 2.5,
+              pointRadius: 0,
+              pointHoverRadius: 4,
+              tension: 0.15,
+              fill: false
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: { duration: 300 },
+          interaction: {
+            mode: 'index',
+            intersect: false
+          },
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                padding: 16,
+                usePointStyle: true,
+                pointStyle: 'circle',
+                boxWidth: 9,
+                boxHeight: 9,
+                font: { size: 12.5, weight: '600' },
+                color: '#334155'
+              }
+            },
+            tooltip: {
+              backgroundColor: '#0f172a',
+              padding: 10,
+              cornerRadius: 8,
+              callbacks: {
+                title: function (items) {
+                  return 'Month ' + items[0].label;
+                },
+                label: function (context) {
+                  return ' ' + context.dataset.label + ': ' + formatMoney(context.raw);
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              title: {
+                display: true,
+                text: 'Month',
+                color: '#64748b',
+                font: { size: 12, weight: '600' }
+              },
+              grid: { display: false },
+              ticks: {
+                color: '#94a3b8',
+                maxTicksLimit: 12,
+                font: { size: 11 }
+              }
+            },
+            y: {
+              beginAtZero: true,
+              title: {
+                display: true,
+                text: 'Remaining Balance',
+                color: '#64748b',
+                font: { size: 12, weight: '600' }
+              },
+              grid: { color: 'rgba(226, 232, 240, 0.7)' },
+              ticks: {
+                color: '#94a3b8',
+                font: { size: 11 },
+                callback: function (value) {
+                  if (value >= 1000) return '$' + (value / 1000) + 'k';
+                  return '$' + value;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    /* ---------- Quick answer ---------- */
+
+    function updateQuickAnswer(principal, ratePct, extra, interestSavedValue, timeSavedValue) {
+      if (!els.quickAnswer) return;
+
+      if (!isFinite(extra) || extra <= 0) {
+        els.quickAnswer.innerHTML =
+          'Increase your <strong>extra monthly payment</strong> above <strong>$0</strong> to see how much interest and time you can save.';
+        return;
+      }
+
+      var extraText  = formatMoneyShort(extra);
+      var princiText = formatMoneyShort(principal);
+      var saveText   = formatMoneyShort(interestSavedValue);
+      var timeText   = timeSavedValue + ' ' + (timeSavedValue === 1 ? 'month' : 'months');
+
+      els.quickAnswer.innerHTML =
+        'Adding <strong>' + extraText + '/month</strong> to a <strong>' + princiText + '</strong> loan at <strong>' +
+        ratePct + '%</strong> saves you <strong>' + saveText + '</strong> in interest and pays off the loan <strong>' +
+        timeText + '</strong> earlier.';
+    }
+
+    /* ---------- Main ---------- */
+
+    function calculate() {
+      clearError();
+
+      var principal    = parseValue(els.amount.value);
+      var ratePct      = parseValue(els.rate.value);
+      var years        = parseValue(els.years.value);
+      var extraMonthly = parseValue(els.extra.value);
+
+      if (isNaN(principal) || principal <= 0) {
+        clearResults();
+        showError('Please enter a loan amount greater than zero.', els.amount);
+        return;
+      }
+
+      if (isNaN(ratePct) || ratePct < 0 || ratePct > 100) {
+        clearResults();
+        showError('Please enter an interest rate between 0 and 100.', els.rate);
+        return;
+      }
+
+      if (isNaN(years) || years <= 0 || years > 50) {
+        clearResults();
+        showError('Please enter a loan term between 0.5 and 50 years.', els.years);
+        return;
+      }
+
+      if (isNaN(extraMonthly) || extraMonthly < 0) {
+        clearResults();
+        showError('Extra monthly payment must be 0 or more.', els.extra);
+        return;
+      }
+
+      var months = Math.round(years * 12);
+      if (months < 1) months = 1;
+
+      var monthlyRate = ratePct / 100 / 12;
+
+      var baseMonthlyPayment;
+      if (monthlyRate === 0) {
+        baseMonthlyPayment = principal / months;
+      } else {
+        var factor = Math.pow(1 + monthlyRate, months);
+        baseMonthlyPayment = principal * monthlyRate * factor / (factor - 1);
+      }
+
+      if (!isFinite(baseMonthlyPayment) || baseMonthlyPayment <= 0) {
+        clearResults();
+        showError('Could not calculate a valid payment. Please check your inputs.', null);
+        return;
+      }
+
+      var baseResult = simulate(principal, monthlyRate, baseMonthlyPayment);
+
+      if (!baseResult.complete) {
+        clearResults();
+        showError('The selected loan details do not produce a valid payoff. Try a higher rate or longer term.', null);
+        return;
+      }
+
+      var extraMonthlyPayment = baseMonthlyPayment + extraMonthly;
+      var extraResult = simulate(principal, monthlyRate, extraMonthlyPayment);
+
+      if (!extraResult.complete) {
+        clearResults();
+        showError('Could not calculate payoff with the extra payment. Please check your inputs.', null);
+        return;
+      }
+
+      var baseMonths    = baseResult.months;
+      var extraMonths   = extraResult.months;
+      var interestSaved = baseResult.totalInterest - extraResult.totalInterest;
+      var timeSaved     = baseMonths - extraMonths;
+
+      if (interestSaved < 0) interestSaved = 0;
+      if (timeSaved < 0) timeSaved = 0;
+
+      /* Stats */
+      els.newMonths.textContent = extraMonths + ' ' + (extraMonths === 1 ? 'month' : 'months');
+      els.newMonthsNote.textContent = formatMonthsAsYears(extraMonths) + ' from now';
+
+      els.interestSaved.textContent = formatMoney(interestSaved);
+      els.interestSavedNote.textContent = 'vs. ' + formatMoney(baseResult.totalInterest) + ' without extra';
+
+      els.timeSaved.textContent = timeSaved + ' ' + (timeSaved === 1 ? 'month' : 'months');
+      els.timeSavedNote.textContent = 'From ' + baseMonths + ' down to ' + extraMonths + ' months';
+
+      /* Chart */
+      var labels = [];
+      for (var i = 0; i <= baseMonths; i++) labels.push(i);
+
+      var baseData = [];
+      for (var b = 0; b <= baseMonths; b++) {
+        baseData.push(b < baseResult.schedule.length ? baseResult.schedule[b].balance : null);
+      }
+
+      var extraData = [];
+      for (var e = 0; e <= baseMonths; e++) {
+        extraData.push(e < extraResult.schedule.length ? extraResult.schedule[e].balance : null);
+      }
+
+      renderChart(labels, baseData, extraData);
+
+      /* Quick answer */
+      updateQuickAnswer(principal, ratePct, extraMonthly, interestSaved, timeSaved);
+    }
+
+    /* ---------- Wiring ---------- */
+
+    [els.amount, els.rate, els.years, els.extra].forEach(function (el) {
+      el.addEventListener('input', calculate);
+      el.addEventListener('change', calculate);
+    });
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', calculate);
+    } else {
+      calculate();
+    }
+
+  })();
+</script>
+
+</body>
+</html>

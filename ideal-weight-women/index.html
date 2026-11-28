@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ideal Weight Calculator for Women</title>
+<meta name="description" content="Estimate your ideal weight range using the Robinson formula. Free, private, and 100% client-side.">
+<style>
+  :root {
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --soft: #f8fafc;
+    --accent: #2563eb;
+    --accent-dark: #1d4ed8;
+    --accent-soft: #eef2ff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: radial-gradient(1200px 600px at 50% -10%, #fdf2f8 0%, #faf5ff 55%, #ffffff 100%);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 460px;
+    padding: 32px 28px 28px;
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 30px 70px -35px rgba(15, 23, 42, 0.45),
+                0 0 0 1px rgba(15, 23, 42, 0.04);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(21px, 5.4vw, 25px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+
+  .sub {
+    margin: 8px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .field { margin-top: 18px; }
+
+  label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+  }
+
+  select,
+  input[type="number"] {
+    width: 100%;
+    padding: 14px 44px 14px 14px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+    background-color: var(--soft);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  select {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 16px;
+  }
+
+  select:focus,
+  input[type="number"]:focus {
+    background-color: #ffffff;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .input-wrap { position: relative; }
+
+  .unit {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    font-size: 13px;
+    font-weight: 600;
+    color: #94a3b8;
+    pointer-events: none;
+  }
+
+  input.invalid {
+    border-color: #dc2626;
+    background-color: #fff5f5;
+  }
+
+  .calc-btn {
+    width: 100%;
+    margin-top: 24px;
+    padding: 15px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    background: var(--accent);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.06s ease;
+  }
+
+  .calc-btn:hover { background: var(--accent-dark); }
+  .calc-btn:active { transform: scale(0.985); }
+
+  .calc-btn:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.35);
+    outline-offset: 2px;
+  }
+
+  .error {
+    min-height: 18px;
+    margin: 12px 0 0;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #dc2626;
+    text-align: center;
+  }
+
+  /* ---------- Result ---------- */
+
+  .result {
+    margin-top: 22px;
+    padding: 26px 20px 22px;
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    border: 1px solid #eef2f7;
+    border-radius: 20px;
+    text-align: center;
+    display: none;
+  }
+
+  .result.visible { display: block; }
+
+  .stat-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #94a3b8;
+  }
+
+  .range-big {
+    margin-top: 8px;
+    font-size: clamp(28px, 8vw, 34px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .range-big .dash {
+    margin: 0 4px;
+    font-weight: 600;
+    color: #94a3b8;
+  }
+
+  .range-big .unit {
+    position: static;
+    display: inline;
+    margin-left: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: #94a3b8;
+  }
+
+  .range-alt {
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-desc {
+    margin: 16px 0 0;
+    padding-top: 16px;
+    border-top: 1px dashed #e2e8f0;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #64748b;
+  }
+
+  @media (max-width: 400px) {
+    .card {
+      padding: 26px 20px 22px;
+      border-radius: 20px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <main class="card">
+
+    <h1>Ideal Weight Calculator for Women</h1>
+    <p class="sub">Estimate your ideal weight range using the classic Robinson formula.</p>
+
+    <div class="field">
+      <label for="height">Height</label>
+      <select id="height">
+        <option value="56">4'8" (142 cm)</option>
+        <option value="58">4'10" (147 cm)</option>
+        <option value="60">5'0" (152 cm)</option>
+        <option value="62">5'2" (157 cm)</option>
+        <option value="64" selected>5'4" (163 cm)</option>
+        <option value="66">5'6" (168 cm)</option>
+        <option value="68">5'8" (173 cm)</option>
+        <option value="70">5'10" (178 cm)</option>
+        <option value="72">6'0" (183 cm)</option>
+        <option value="74">6'2" (188 cm)</option>
+        <option value="76">6'4" (193 cm)</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="age">Age</label>
+      <div class="input-wrap">
+        <input id="age" type="number" inputmode="numeric" min="15" max="100" step="1" placeholder="30" autocomplete="off">
+        <span class="unit">yrs</span>
+      </div>
+    </div>
+
+    <button id="calculate" class="calc-btn" type="button">Calculate Ideal Weight</button>
+    <p class="error" id="error" role="alert"></p>
+
+    <section class="result" id="result" aria-live="polite">
+      <div class="stat-label">Your Ideal Weight Range</div>
+      <div class="range-big">
+        <span id="kgLow">—</span><span class="dash">–</span><span id="kgHigh">—</span><span class="unit">kg</span>
+      </div>
+      <div class="range-alt">
+        <span id="lbsLow">—</span> – <span id="lbsHigh">—</span> lbs
+      </div>
+      <p class="stat-desc" id="statDesc"></p>
+    </section>
+
+  </main>
+
+  <div style="max-width: 800px; margin: 40px auto; padding: 20px; color: #555; line-height: 1.6; background: #ffffff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.02);">
+    <h2>About Women's Ideal Weight</h2>
+    <p>
+      An ideal weight is not a single fixed number. For women, healthy weight
+      depends on skeletal frame, height, body composition, and age. A woman
+      with a small frame and one with a larger frame can both be healthy at
+      noticeably different weights for the same height. This is why the
+      Robinson formula and similar clinical equations offer a range rather
+      than an absolute target.
+    </p>
+    <p>
+      Traditional BMI is a useful population screening tool, but it cannot
+      distinguish muscle from fat, nor account for frame size or fat
+      distribution. A "normal" BMI does not automatically mean healthy, and a
+      slightly high BMI is not necessarily a health risk. Ideal weight should
+      be read alongside body composition, waist circumference, and overall
+      lifestyle. Because health data is personal, this calculator runs 100%
+      client-side in your browser — nothing is uploaded or stored on a server,
+      so your measurements stay private on your own device.
+    </p>
+  </div>
+
+<script>
+  (function () {
+    'use strict';
+
+    var heightEl   = document.getElementById('height');
+    var ageEl      = document.getElementById('age');
+    var calcBtn    = document.getElementById('calculate');
+    var errorEl    = document.getElementById('error');
+    var resultEl   = document.getElementById('result');
+    var kgLowEl    = document.getElementById('kgLow');
+    var kgHighEl   = document.getElementById('kgHigh');
+    var lbsLowEl   = document.getElementById('lbsLow');
+    var lbsHighEl  = document.getElementById('lbsHigh');
+    var statDescEl = document.getElementById('statDesc');
+
+    var LBS_PER_KG = 2.20462262;
+
+    function formatHeight(inches) {
+      var ft = Math.floor(inches / 12);
+      var rem = inches % 12;
+      return ft + "'" + rem + '"';
+    }
+
+    function showError(message, el) {
+      errorEl.textContent = message;
+      resultEl.classList.remove('visible');
+      if (el) {
+        el.classList.add('invalid');
+        el.focus();
+      }
+    }
+
+    function clearError() {
+      errorEl.textContent = '';
+      ageEl.classList.remove('invalid');
+    }
+
+    function calculate() {
+      clearError();
+      resultEl.classList.remove('visible');
+
+      var heightInches = parseInt(heightEl.value, 10);
+      if (!isFinite(heightInches) || heightInches <= 0) {
+        showError('Please select a valid height.', heightEl);
+        return;
+      }
+
+      var age = parseInt(ageEl.value, 10);
+      if (!isFinite(age) || age < 15 || age > 100) {
+        showError('Please enter an age between 15 and 100.', ageEl);
+        return;
+      }
+
+      /* Robinson formula (women): 49 kg + 1.7 kg per inch over 5 feet */
+      var idealKg = 49 + 1.7 * (heightInches - 60);
+
+      if (!isFinite(idealKg) || idealKg <= 0) {
+        showError('Could not calculate. Please check your inputs.', null);
+        return;
+      }
+
+      var lowKg  = idealKg * 0.9;
+      var highKg = idealKg * 1.1;
+
+      kgLowEl.textContent   = lowKg.toFixed(1);
+      kgHighEl.textContent  = highKg.toFixed(1);
+      lbsLowEl.textContent  = (lowKg * LBS_PER_KG).toFixed(1);
+      lbsHighEl.textContent = (highKg * LBS_PER_KG).toFixed(1);
+
+      statDescEl.textContent =
+        'Based on your height of ' + formatHeight(heightInches) +
+        ' and age ' + age +
+        ', your ideal weight range is estimated with the Robinson formula. ' +
+        'This is a general reference, not a medical target.';
+
+      resultEl.classList.add('visible');
+    }
+
+    calcBtn.addEventListener('click', calculate);
+
+    ageEl.addEventListener('input', function () {
+      if (ageEl.classList.contains('invalid')) {
+        ageEl.classList.remove('invalid');
+        errorEl.textContent = '';
+      }
+    });
+
+    heightEl.addEventListener('change', function () {
+      errorEl.textContent = '';
+    });
+
+    ageEl.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        calculate();
+      }
+    });
+
+  })();
+</script>
+</body>
+</html>

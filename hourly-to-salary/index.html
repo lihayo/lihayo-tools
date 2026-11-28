@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hourly to Salary Calculator — Convert Hourly Wage to Annual Salary</title>
+<meta name="description" content="Free hourly to salary calculator. Convert your hourly wage into yearly, monthly, bi-weekly and weekly pay. Supports overtime and adjustable paid weeks. 100% client-side.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Hourly to Salary Calculator",
+      "url": "https://app.lihayo.com/hourly-to-salary/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "description": "Convert your hourly wage into yearly, monthly, bi-weekly and weekly salary. Supports overtime and adjustable paid weeks. All calculations run locally in the browser.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Instant hourly to salary conversion",
+        "Yearly, monthly, bi-weekly and weekly breakdown",
+        "Overtime hours and multiplier support",
+        "Adjustable paid weeks per year",
+        "100% client-side and privacy-friendly",
+        "No signup required"
+      ],
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many working weeks are in a year?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most full-time employees are paid for 52 weeks per year. If you take 2 weeks of unpaid leave, set Paid weeks per year to 50. The calculator multiplies your weekly pay by the number of paid weeks you enter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you calculate overtime pay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Overtime pay is calculated as overtime hours × hourly rate × overtime multiplier. For example, 5 overtime hours at $20 per hour with a 1.5 multiplier equals $150 extra per week."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is $20 an hour a good salary?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Whether $20 an hour is good depends on your location, cost of living, and expenses. At 40 hours per week for 52 weeks, it equals $41,600 per year before taxes. That may be comfortable in some areas and tight in others. Use the calculator to see your own numbers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does this hourly to salary calculator work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It multiplies your hourly rate by weekly hours to get weekly pay, adds any overtime, then multiplies by paid weeks per year to estimate annual salary. Monthly, bi-weekly, and weekly figures are derived from the annual amount."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my salary data safe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. This calculator runs 100% in your browser. Your inputs are never uploaded, transmitted, or stored on any server, so your financial data stays private."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --ink: #0b1b33;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --soft: #f8fafc;
+    --accent: #059669;
+    --accent-dark: #047857;
+    --accent-soft: #ecfdf5;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 32px 16px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: radial-gradient(1100px 550px at 50% -10%, #e6f7f0 0%, #f4f9f7 55%, #ffffff 100%);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .card {
+    padding: 30px 26px 26px;
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 30px 70px -35px rgba(11, 27, 51, 0.35),
+                0 0 0 1px rgba(11, 27, 51, 0.04);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(22px, 5.2vw, 26px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+
+  .sub {
+    margin: 8px 0 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  .privacy-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+    border-radius: 999px;
+  }
+
+  .privacy-badge svg {
+    width: 13px;
+    height: 13px;
+    flex: none;
+  }
+
+  .inputs {
+    display: grid;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .field { min-width: 0; }
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #334155;
+  }
+
+  .input-wrap { position: relative; }
+
+  .input-wrap input {
+    width: 100%;
+    padding: 13px 14px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--soft);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    outline: none;
+    appearance: textfield;
+    -moz-appearance: textfield;
+    transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .input-wrap input::-webkit-outer-spin-button,
+  .input-wrap input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .input-wrap input:focus {
+    background: #ffffff;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.12);
+  }
+
+  .input-wrap input.invalid {
+    border-color: #dc2626;
+    background: #fff5f5;
+  }
+
+  .input-wrap.has-prefix input { padding-left: 28px; }
+
+  .prefix {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    transform: translateY(-50%);
+    font-size: 14px;
+    font-weight: 600;
+    color: #94a3b8;
+    pointer-events: none;
+  }
+
+  .hint {
+    margin: 5px 0 0;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #94a3b8;
+  }
+
+  .overtime-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .results {
+    margin-top: 24px;
+    padding: 24px 20px 20px;
+    min-height: 260px;
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    border: 1px solid #eef2f7;
+    border-radius: 20px;
+  }
+
+  .results-grid {
+    display: grid;
+    gap: 14px;
+  }
+
+  .result-item {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .result-item .label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #94a3b8;
+    flex: none;
+  }
+
+  .result-item .value {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    word-break: break-word;
+  }
+
+  .result-item.main {
+    padding-bottom: 16px;
+    border-bottom: 1px dashed #e2e8f0;
+    margin-bottom: 2px;
+    align-items: center;
+  }
+
+  .result-item.main .value {
+    font-size: clamp(28px, 7.5vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+  }
+
+  .error {
+    min-height: 18px;
+    margin: 12px 0 0;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #dc2626;
+    text-align: center;
+  }
+
+  .seo-content {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+    color: #555;
+    line-height: 1.6;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+  }
+
+  .seo-content h2 {
+    margin-top: 0;
+    font-size: 18px;
+    color: var(--ink);
+  }
+
+  .seo-content details {
+    margin-top: 12px;
+    padding: 12px 16px;
+    background: #f8fafc;
+    border: 1px solid #eef2f7;
+    border-radius: 10px;
+  }
+
+  .seo-content summary {
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 14px;
+  }
+
+  .seo-content details p {
+    margin: 8px 0 0;
+    font-size: 13.5px;
+  }
+
+  .seo-content details + details { margin-top: 8px; }
+
+  @media (max-width: 400px) {
+    .card {
+      padding: 24px 18px 20px;
+      border-radius: 20px;
+    }
+
+    .overtime-group {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <main class="card">
+
+    <h1>Hourly to Salary Calculator</h1>
+    <p class="sub">Convert your hourly wage into yearly, monthly, bi-weekly and weekly pay. Results update instantly.</p>
+
+    <div class="privacy-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+      </svg>
+      100% Client-Side. Your salary data never leaves your browser.
+    </div>
+
+    <section class="inputs">
+
+      <div class="field">
+        <label for="hourly">Hourly Rate</label>
+        <div class="input-wrap has-prefix">
+          <span class="prefix">$</span>
+          <input id="hourly" type="number" inputmode="decimal" min="0" step="0.01" value="20" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="hours">Hours per Week</label>
+        <div class="input-wrap">
+          <input id="hours" type="number" inputmode="decimal" min="0" max="168" step="0.5" value="40" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="weeks">Paid Weeks per Year</label>
+        <div class="input-wrap">
+          <input id="weeks" type="number" inputmode="decimal" min="1" max="52" step="1" value="52" autocomplete="off">
+        </div>
+        <p class="hint">Set to 50 if you have 2 weeks of unpaid leave.</p>
+      </div>
+
+      <div class="overtime-group">
+        <div class="field">
+          <label for="otHours">Overtime Hours per Week</label>
+          <div class="input-wrap">
+            <input id="otHours" type="number" inputmode="decimal" min="0" max="168" step="0.5" value="0" autocomplete="off">
+          </div>
+        </div>
+        <div class="field">
+          <label for="otMultiplier">Overtime Multiplier</label>
+          <div class="input-wrap">
+            <input id="otMultiplier" type="number" inputmode="decimal" min="1" step="0.1" value="1.5" autocomplete="off">
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="results" aria-live="polite">
+      <div class="results-grid">
+        <div class="result-item main">
+          <span class="label">Yearly</span>
+          <span class="value" id="yearly">$41,600.00</span>
+        </div>
+        <div class="result-item">
+          <span class="label">Monthly</span>
+          <span class="value" id="monthly">$3,466.67</span>
+        </div>
+        <div class="result-item">
+          <span class="label">Bi-weekly</span>
+          <span class="value" id="biweekly">$1,600.00</span>
+        </div>
+        <div class="result-item">
+          <span class="label">Weekly</span>
+          <span class="value" id="weekly">$800.00</span>
+        </div>
+      </div>
+    </section>
+
+    <p class="error" id="error" role="alert"></p>
+
+  </main>
+
+</div>
+
+<div class="seo-content">
+  <h2>About This Hourly to Salary Calculator</h2>
+  <p>
+    Wondering “$20 an hour is how much a year”? This annual salary calculator
+    converts any hourly wage into a clear yearly, monthly, bi-weekly, and
+    weekly income. Simply enter your hourly rate, weekly hours, and paid weeks
+    per year — the results update instantly as you type. You can also add
+    overtime hours and adjust the overtime multiplier to see how extra shifts
+    affect your total compensation.
+  </p>
+  <p>
+    Unlike many online tools, everything runs 100% client-side in your browser.
+    No account, no signup, no tracking, and your salary data never leaves your
+    device. Whether you are comparing job offers, budgeting, or negotiating a
+    raise, this hourly to salary calculator gives you fast, private, and
+    accurate estimates. Results are pre-tax and for planning only; actual
+    take-home pay depends on taxes, deductions, and benefits.
+  </p>
+
+  <details>
+    <summary>How many working weeks are in a year?</summary>
+    <p>Most full-time employees are paid for 52 weeks per year. If you take 2 weeks of unpaid leave, set “Paid weeks per year” to 50. The calculator multiplies your weekly pay by the number of paid weeks you enter.</p>
+  </details>
+
+  <details>
+    <summary>How do you calculate overtime pay?</summary>
+    <p>Overtime pay is calculated as overtime hours × hourly rate × overtime multiplier. For example, 5 overtime hours at $20 per hour with a 1.5 multiplier equals $150 extra per week.</p>
+  </details>
+
+  <details>
+    <summary>Is $20 an hour a good salary?</summary>
+    <p>Whether $20 an hour is good depends on your location, cost of living, and expenses. At 40 hours per week for 52 weeks, it equals $41,600 per year before taxes. That may be comfortable in some areas and tight in others. Use the calculator to see your own numbers.</p>
+  </details>
+
+  <details>
+    <summary>How does this hourly to salary calculator work?</summary>
+    <p>It multiplies your hourly rate by weekly hours to get weekly pay, adds any overtime, then multiplies by paid weeks per year to estimate annual salary. Monthly, bi-weekly, and weekly figures are derived from the annual amount.</p>
+  </details>
+
+  <details>
+    <summary>Is my salary data safe?</summary>
+    <p>Yes. This calculator runs 100% in your browser. Your inputs are never uploaded, transmitted, or stored on any server, so your financial data stays private.</p>
+  </details>
+</div>
+
+<script>
+  (function () {
+    'use strict';
+
+    var hourlyInput = document.getElementById('hourly');
+    var hoursInput = document.getElementById('hours');
+    var weeksInput = document.getElementById('weeks');
+    var otHoursInput = document.getElementById('otHours');
+    var otMultiplierInput = document.getElementById('otMultiplier');
+
+    var yearlyEl = document.getElementById('yearly');
+    var monthlyEl = document.getElementById('monthly');
+    var biweeklyEl = document.getElementById('biweekly');
+    var weeklyEl = document.getElementById('weekly');
+    var errorEl = document.getElementById('error');
+
+    var currencyFormatter = new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+    var allInputs = [hourlyInput, hoursInput, weeksInput, otHoursInput, otMultiplierInput];
+
+    function parseNumber(value) {
+      var n = parseFloat(value);
+      return isFinite(n) ? n : NaN;
+    }
+
+    function clearInvalid() {
+      allInputs.forEach(function (el) { el.classList.remove('invalid'); });
+    }
+
+    function setResultsEmpty() {
+      yearlyEl.textContent = '—';
+      monthlyEl.textContent = '—';
+      biweeklyEl.textContent = '—';
+      weeklyEl.textContent = '—';
+    }
+
+    function update() {
+      errorEl.textContent = '';
+      clearInvalid();
+
+      var hourlyRaw = hourlyInput.value.trim();
+      var hoursRaw = hoursInput.value.trim();
+      var weeksRaw = weeksInput.value.trim();
+      var otHoursRaw = otHoursInput.value.trim();
+      var otMultiplierRaw = otMultiplierInput.value.trim();
+
+      if (hourlyRaw === '' || hoursRaw === '' || weeksRaw === '') {
+        setResultsEmpty();
+        return;
+      }
+
+      var hourly = parseNumber(hourlyRaw);
+      var hours = parseNumber(hoursRaw);
+      var weeks = parseNumber(weeksRaw);
+      var otHours = otHoursRaw === '' ? 0 : parseNumber(otHoursRaw);
+      var otMultiplier = otMultiplierRaw === '' ? 1.5 : parseNumber(otMultiplierRaw);
+
+      var invalid = false;
+
+      if (isNaN(hourly) || hourly < 0) {
+        hourlyInput.classList.add('invalid');
+        invalid = true;
+      }
+      if (isNaN(hours) || hours < 0 || hours > 168) {
+        hoursInput.classList.add('invalid');
+        invalid = true;
+      }
+      if (isNaN(weeks) || weeks < 1 || weeks > 52) {
+        weeksInput.classList.add('invalid');
+        invalid = true;
+      }
+      if (isNaN(otHours) || otHours < 0 || otHours > 168) {
+        otHoursInput.classList.add('invalid');
+        invalid = true;
+      }
+      if (isNaN(otMultiplier) || otMultiplier < 1) {
+        otMultiplierInput.classList.add('invalid');
+        invalid = true;
+      }
+
+      if (invalid) {
+        errorEl.textContent = 'Please enter valid numbers. Hours must be 0–168, weeks 1–52, and multiplier at least 1.';
+        setResultsEmpty();
+        return;
+      }
+
+      var regularWeekly = hourly * hours;
+      var overtimeWeekly = otHours * hourly * otMultiplier;
+      var totalWeekly = regularWeekly + overtimeWeekly;
+      var yearly = totalWeekly * weeks;
+
+      if (!isFinite(yearly)) {
+        errorEl.textContent = 'Calculation error. Please check your inputs.';
+        setResultsEmpty();
+        return;
+      }
+
+      var monthly = yearly / 12;
+      var biweekly = yearly / 26;
+      var weekly = yearly / 52;
+
+      yearlyEl.textContent = currencyFormatter.format(yearly);
+      monthlyEl.textContent = currencyFormatter.format(monthly);
+      biweeklyEl.textContent = currencyFormatter.format(biweekly);
+      weeklyEl.textContent = currencyFormatter.format(weekly);
+    }
+
+    allInputs.forEach(function (el) {
+      el.addEventListener('input', update);
+      el.addEventListener('change', update);
+    });
+
+    update();
+
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>$50,000 Loan Calculator — Monthly Payment &amp; Interest Chart</title>
+<meta name="description" content="Free $50,000 loan calculator with a dynamic interest chart. Estimate your monthly payment, total interest, and amortization schedule instantly. 100% private.">
+<link rel="canonical" href="https://app.lihayo.com/50000-loan-calculator/">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "$50,000 Loan Calculator",
+      "url": "https://app.lihayo.com/50000-loan-calculator/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "description": "A free loan calculator pre-filled for $50,000. Compare 3-, 5-, and 7-year terms, see the principal-versus-interest chart, and review a full amortization schedule. Runs entirely in the browser.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Pre-filled $50,000 loan amount",
+        "Principal versus interest chart",
+        "3, 5, and 7 year term comparison",
+        "Monthly payment, total interest, and total repayment",
+        "Full month-by-month amortization schedule",
+        "100% client-side, no data transmitted"
+      ],
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the monthly payment on a $50,000 loan?",
+          "acceptedAnswer": { "@type": "Answer", "text": "At 7% APR over five years, a $50,000 loan costs about $990 per month and roughly $9,400 in total interest. At three years the payment rises to about $1,544 but total interest falls to about $5,580. At seven years the payment drops to about $755 while interest rises to about $13,420." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a $50,000 personal loan big enough for a roof replacement?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Usually yes. A full asphalt shingle roof replacement on a typical single-family home runs $9,000 to $20,000, and larger homes or tile and metal systems can reach $40,000. A $50,000 loan covers the high end with room for structural repairs, but confirm your contractor quote before borrowing the full amount." }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use a personal loan or a HELOC for $50,000?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A HELOC typically carries a lower rate because it is secured by your home, but it puts the house at risk and often comes with variable rates and closing costs. An unsecured personal loan has a fixed rate and no collateral requirement but costs more in interest. Choose based on how much risk you can absorb, not only on the rate." }
+        },
+        {
+          "@type": "Question",
+          "name": "How much of my first payment goes to interest?",
+          "acceptedAnswer": { "@type": "Answer", "text": "At 7% APR over five years, the first payment of $990 splits into roughly $292 of interest and $698 of principal. By month 36 the interest portion falls to about $130. Interest is charged on the remaining balance, so it is heaviest in the early years." }
+        },
+        {
+          "@type": "Question",
+          "name": "What credit score do I need for a $50,000 unsecured loan?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Most lenders offering $50,000 unsecured look for a score in the mid-600s at minimum, and the best advertised rates usually require 720 or above. Below that range, expect either a higher rate or a requirement to pledge collateral." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I pay off a $50,000 loan early?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Most personal loans allow early repayment with no penalty, and because the balance is large, extra principal in the first two years saves the most. Check your agreement for an origination fee or a prepayment clause before making extra payments." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root { --ink: #0f172a; --muted: #64748b; --line: #e2e8f0; --soft: #f8fafc; --accent: #2563eb; --accent-dark: #1d4ed8; --accent-soft: #eff6ff; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; min-height: 100vh; padding: 32px 16px 48px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: radial-gradient(1100px 550px at 50% -10%, #eaf1ff 0%, #f6f8fc 55%, #ffffff 100%); color: var(--ink); }
+  .app { width: 100%; max-width: 620px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 22px; }
+  .back-link { display: inline-block; margin-bottom: 14px; font-size: 12.5px; font-weight: 600; color: var(--accent-dark); text-decoration: none; }
+  .back-link:hover { text-decoration: underline; }
+  h1 { margin: 0; font-size: clamp(22px, 5.4vw, 27px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; }
+  .sub { margin: 8px auto 0; max-width: 440px; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+  .privacy-badge { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; padding: 6px 12px; font-size: 12px; font-weight: 600; color: var(--accent-dark); background: var(--accent-soft); border-radius: 999px; }
+  .privacy-badge svg { width: 13px; height: 13px; flex: none; }
+  .card { padding: 26px 24px 24px; background: #ffffff; border-radius: 22px; box-shadow: 0 26px 60px -35px rgba(15, 23, 42, 0.35), 0 0 0 1px rgba(15, 23, 42, 0.04); }
+  .card + .card { margin-top: 18px; }
+  .card-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; letter-spacing: -0.015em; }
+  .card-desc { margin: 0 0 18px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+  .fields { display: grid; gap: 16px; }
+  .field { min-width: 0; }
+  label { display: block; margin-bottom: 6px; font-size: 12.5px; font-weight: 600; color: #334155; }
+  .input-wrap { position: relative; }
+  .input-wrap input { width: 100%; padding: 12px 13px; font-family: inherit; font-size: 15px; font-weight: 600; color: var(--ink); background: var(--soft); border: 1.5px solid var(--line); border-radius: 11px; outline: none; appearance: none; -webkit-appearance: none; transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease; }
+  .input-wrap input:focus { background: #ffffff; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12); }
+  .input-wrap input.invalid { border-color: #dc2626; background: #fff5f5; }
+  .input-wrap.has-prefix input { padding-left: 27px; }
+  .input-wrap.has-suffix input { padding-right: 38px; }
+  .prefix, .suffix { position: absolute; top: 50%; transform: translateY(-50%); font-size: 13px; font-weight: 600; color: #94a3b8; pointer-events: none; }
+  .prefix { left: 13px; }
+  .suffix { right: 13px; }
+  input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+  input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .segmented { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; background: #f1f5f9; border-radius: 12px; }
+  .segmented button { padding: 11px 6px; font-family: inherit; font-size: 13.5px; font-weight: 700; color: var(--muted); background: transparent; border: none; border-radius: 9px; cursor: pointer; transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease; }
+  .segmented button:hover { color: #334155; }
+  .segmented button.active { color: var(--ink); background: #ffffff; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1); }
+  .error { min-height: 16px; margin: 12px 0 0; font-size: 12.5px; line-height: 1.4; color: #dc2626; }
+  .results { margin-top: 22px; padding: 20px 18px 16px; background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%); border: 1px solid #eef2f7; border-radius: 16px; }
+  .results-grid { display: grid; gap: 12px; }
+  .result-item { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .result-item .label { font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #94a3b8; flex: none; }
+  .result-item .value { font-size: 17px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; word-break: break-word; }
+  .result-item.main { padding-bottom: 14px; border-bottom: 1px dashed #e2e8f0; align-items: center; }
+  .result-item.main .value { font-size: clamp(26px, 7vw, 32px); font-weight: 800; letter-spacing: -0.03em; color: var(--accent); }
+  .chart-container { position: relative; height: 240px; width: 100%; margin: 10px 0 6px; }
+  .table-wrap { max-height: 420px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; -webkit-overflow-scrolling: touch; }
+  .amort { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 460px; }
+  .amort thead th { position: sticky; top: 0; z-index: 1; background: #f8fafc; padding: 10px 12px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; text-align: right; border-bottom: 1px solid var(--line); }
+  .amort thead th:first-child { text-align: left; }
+  .amort tbody td { padding: 9px 12px; text-align: right; color: #334155; border-bottom: 1px solid #f1f5f9; }
+  .amort tbody td:first-child { text-align: left; color: #94a3b8; }
+  .amort tbody tr:last-child td { border-bottom: none; }
+  .amort tbody tr:hover td { background: #fafbfc; }
+  .table-note { margin: 10px 0 0; font-size: 11.5px; line-height: 1.5; color: #94a3b8; }
+  .seo-content { max-width: 800px; margin: 40px auto; padding: 20px; color: #555; line-height: 1.6; background: #ffffff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02); }
+  .seo-content h2 { margin-top: 28px; font-size: 18px; color: var(--ink); }
+  .seo-content h2:first-child { margin-top: 0; }
+  .seo-content h2.related-title { margin-top: 28px; padding-top: 20px; border-top: 1px solid #eef2f7; }
+  .seo-content a { color: var(--accent-dark); }
+  .seo-content details { margin-top: 12px; padding: 12px 16px; background: #f8fafc; border: 1px solid #eef2f7; border-radius: 10px; }
+  .seo-content summary { font-weight: 600; color: var(--ink); cursor: pointer; font-size: 14px; }
+  .seo-content details p { margin: 8px 0 0; font-size: 13.5px; }
+  .seo-content details + details { margin-top: 8px; }
+  .seo-content table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }
+  .seo-content table th, .seo-content table td { padding: 10px 12px; border: 1px solid #e2e8f0; }
+  .seo-content table th { background: #f8fafc; text-align: left; }
+  .seo-content table td:nth-child(n+2) { text-align: right; }
+  @media (max-width: 420px) {
+    body { padding: 22px 14px 40px; }
+    .card { padding: 22px 18px 20px; border-radius: 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="back-link" href="https://app.lihayo.com/">&larr; Back to Lihayo Tools</a>
+    <h1>$50,000 Loan Calculator</h1>
+    <p class="sub">Estimate your monthly payment and see a visual breakdown of principal vs. interest.</p>
+    <div class="privacy-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+      </svg>
+      100% Client-Side. Your data never leaves your browser.
+    </div>
+  </header>
+  <section class="card">
+    <h2 class="card-title">Loan Details</h2>
+    <p class="card-desc">Adjust the amount, rate, or term and the results update instantly.</p>
+    <div class="fields">
+      <div class="field">
+        <label for="amount">Loan Amount</label>
+        <div class="input-wrap has-prefix">
+          <span class="prefix">$</span>
+          <input id="amount" type="number" inputmode="decimal" min="0" step="100" value="50000" autocomplete="off">
+        </div>
+      </div>
+      <div class="field">
+        <label for="rate">Annual Interest Rate</label>
+        <div class="input-wrap has-suffix">
+          <input id="rate" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="7.0" autocomplete="off">
+          <span class="suffix">%</span>
+        </div>
+      </div>
+      <div class="field">
+        <label>Loan Term</label>
+        <div class="segmented" role="radiogroup" aria-label="Loan term in years">
+          <button type="button" data-term="3" role="radio" aria-checked="false">3 years</button>
+          <button type="button" data-term="5" class="active" role="radio" aria-checked="true">5 years</button>
+          <button type="button" data-term="7" role="radio" aria-checked="false">7 years</button>
+        </div>
+      </div>
+    </div>
+    <p class="error" id="error" role="alert"></p>
+    <div class="results" aria-live="polite">
+      <div class="results-grid">
+        <div class="result-item main">
+          <span class="label">Monthly Payment</span>
+          <span class="value" id="monthlyValue">&mdash;</span>
+        </div>
+        <div class="result-item">
+          <span class="label">Total Interest</span>
+          <span class="value" id="interestValue">&mdash;</span>
+        </div>
+        <div class="result-item">
+          <span class="label">Total Repayment</span>
+          <span class="value" id="totalValue">&mdash;</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="card">
+    <h2 class="card-title">Principal vs. Interest</h2>
+    <p class="card-desc">See how much of your total payment goes toward the principal and how much is interest.</p>
+    <div class="chart-container">
+      <canvas id="loanChart"></canvas>
+    </div>
+  </section>
+  <section class="card">
+    <h2 class="card-title">Amortization Schedule</h2>
+    <p class="card-desc">A month-by-month breakdown of principal, interest, and remaining balance.</p>
+    <div class="table-wrap">
+      <table class="amort">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Payment</th>
+            <th scope="col">Principal</th>
+            <th scope="col">Interest</th>
+            <th scope="col">Balance</th>
+          </tr>
+        </thead>
+        <tbody id="amortBody"></tbody>
+      </table>
+    </div>
+    <p class="table-note">Amounts are rounded to the nearest cent. The final payment may differ slightly to fully clear the balance.</p>
+  </section>
+</div>
+
+<div style="margin: 30px auto; max-width: 800px; padding: 20px; background: #eff6ff; border-radius: 12px; border: 1px solid #bfdbfe; text-align: center;">
+    <h3 style="margin-top: 0; color: #1e3a8a; font-size: 18px;">Check Your Loan Eligibility First</h3>
+    <p style="font-size: 14px; color: #3b82f6; margin-bottom: 15px;">Lenders use your Debt-to-Income (DTI) ratio to determine if you qualify. Find out if you are in the safe zone.</p>
+    <a href="https://app.lihayo.com/dti-calculator/" style="display: inline-block; padding: 12px 24px; background: #2563eb; color: white; text-decoration: none; font-weight: bold; border-radius: 8px;">Calculate Your DTI Now &rarr;</a>
+</div>
+
+<div class="seo-content">
+  <h2>What a $50,000 Loan Is Actually Used For</h2>
+  <p>
+    At $50,000 you have crossed out of the small-personal-loan category and into territory where the money usually attaches to something physical. In practice, four uses dominate this bracket: roof replacement, HVAC system replacement, kitchen remodeling, and bathroom remodeling. A fifth — debt consolidation — shows up often but deserves separate scrutiny because it does not create an asset.
+  </p>
+  <p>
+    The distinction matters because a $50,000 loan is a five-to-seven-year commitment. If the money goes into something that raises your home's value or removes a recurring failure risk, the loan is doing two jobs at once. If it goes into a depreciating purchase, you are simply spreading a cost over time and paying interest for the privilege.
+  </p>
+
+  <h2>Home Improvements That Hold Value vs. Those That Don't</h2>
+  <p>
+    Cost recovered at resale varies widely by project. The figures below are typical national ranges and will differ by region, but the ranking is consistent.
+  </p>
+  <table>
+    <thead>
+      <tr><th>Project</th><th>Typical Cost</th><th>Cost Recovered at Resale</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Garage door replacement</td><td>$4,000–$6,000</td><td>90–100%</td></tr>
+      <tr><td>Asphalt roof replacement</td><td>$9,000–$20,000</td><td>60–65%</td></tr>
+      <tr><td>HVAC replacement</td><td>$6,000–$14,000</td><td>60–70%</td></tr>
+      <tr><td>Mid-range kitchen remodel</td><td>$25,000–$45,000</td><td>70–80%</td></tr>
+      <tr><td>Mid-range bathroom remodel</td><td>$12,000–$25,000</td><td>65–70%</td></tr>
+      <tr><td>In-ground pool</td><td>$35,000–$65,000</td><td>40–50%</td></tr>
+    </tbody>
+  </table>
+  <p>
+    The practical rule: if the project appears in the top half of this table, financing it with a $50,000 loan is defensible. If it appears in the bottom half, ask whether the enjoyment is worth the interest. A pool that recovers 45% still costs 55% of its price plus five years of interest — that is real money being spent for leisure.
+  </p>
+
+  <h2>What $50,000 Costs at Different Rates</h2>
+  <p>
+    All figures below assume a five-year term. At this principal, each percentage point of APR is worth roughly $470 in total interest.
+  </p>
+  <table>
+    <thead>
+      <tr><th>APR</th><th>Monthly (5 years)</th><th>Total Interest</th><th>Total Repayment</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>6.0%</td><td>$967</td><td>$8,020</td><td>$58,020</td></tr>
+      <tr><td>7.0%</td><td>$990</td><td>$9,412</td><td>$59,412</td></tr>
+      <tr><td>9.0%</td><td>$1,038</td><td>$12,280</td><td>$62,280</td></tr>
+      <tr><td>11.0%</td><td>$1,087</td><td>$15,240</td><td>$65,240</td></tr>
+      <tr><td>15.0%</td><td>$1,190</td><td>$21,420</td><td>$71,420</td></tr>
+    </tbody>
+  </table>
+  <p>
+    Rates shown are illustrative examples, not offers. A six-point swing between a strong-credit quote and a subprime quote adds over $13,000 to the cost of this loan. That gap is almost always larger than any discount you could negotiate on the project itself — which is why shopping the loan matters more than shopping the contractor.
+  </p>
+
+  <h2>3-Year vs. 5-Year vs. 7-Year</h2>
+  <p>
+    At a typical 7% APR, here is what each term costs over its full run:
+  </p>
+  <table>
+    <thead>
+      <tr><th>Term</th><th>Monthly</th><th>Total Interest</th><th>Interest Difference</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>3 years</td><td>$1,544</td><td>$5,584</td><td>−$3,828 vs. 5-year</td></tr>
+      <tr><td>5 years</td><td>$990</td><td>$9,412</td><td>baseline</td></tr>
+      <tr><td>7 years</td><td>$755</td><td>$13,420</td><td>+$4,008 vs. 5-year</td></tr>
+    </tbody>
+  </table>
+  <p>
+    For most borrowers at this amount, five years is the sweet spot. The three-year payment of $1,544 is a hard ask for a household already absorbing a major repair, and the seven-year option costs $4,008 more in interest to save $235 a month. If you can genuinely afford $1,544, take the three-year term — the $3,828 in interest savings is a guaranteed return. If you cannot, take five years and do not stretch to seven unless the payment difference is the only thing keeping you solvent.
+  </p>
+
+  <h2>Why the First Three Years Cost the Most</h2>
+  <p>
+    Interest is charged on the outstanding balance, not on the original amount. In month one of a five-year $50,000 loan at 7%, the balance is $50,000, so the interest charge is $292 and only $698 of your $990 payment touches principal. By month 36 the balance is down to roughly $22,300 and the interest charge has fallen to about $130.
+  </p>
+  <p>
+    This is why an extra $100 per month in year one is worth far more than the same $100 in year four. Applied early, it removes principal that would otherwise have been charged interest for the remaining 59 months. Applied late, it only saves a handful of months of interest. If you expect a bonus or tax refund within the first two years, plan to direct it at the principal rather than at the monthly payment.
+  </p>
+
+  <h2>Personal Loan vs. HELOC at $50,000</h2>
+  <p>
+    This is the decision that matters most at this amount, and it is not purely a rate question.
+  </p>
+  <table>
+    <thead>
+      <tr><th>Factor</th><th>Unsecured Personal Loan</th><th>HELOC</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Rate</td><td>Fixed, higher</td><td>Usually lower, often variable</td></tr>
+      <tr><td>Collateral</td><td>None</td><td>Your home</td></tr>
+      <tr><td>Closing costs</td><td>Origination fee only</td><td>Appraisal, title, filing</td></tr>
+      <tr><td>Risk if income drops</td><td>Unsecured debt</td><td>Risk of losing the home</td></tr>
+      <tr><td>Best fit</td><td>Stable income, one-time project</td><td>Strong equity, phased project</td></tr>
+    </tbody>
+  </table>
+  <p>
+    The lower HELOC rate is real, but it converts an unsecured obligation into a secured one. If a job loss or medical event interrupts your income, the consequence of missing payments is not a credit hit — it is foreclosure. For a one-time, well-defined project, the fixed payment of a personal loan is usually the more conservative choice even at a higher rate.
+  </p>
+
+  <h2>When $50,000 Is the Wrong Number</h2>
+  <p>
+    Three cases where you should stop and reconsider.
+  </p>
+  <p>
+    <strong>You only need $30,000.</strong> Borrowing to the round number is a common and expensive habit. The extra $20,000 costs roughly $3,760 in interest over five years at 7% and will sit in your checking account earning nothing. Borrow what the invoice says, not what the loan tier says.
+  </p>
+  <p>
+    <strong>You are consolidating credit card debt without changing the behavior.</strong> Consolidation only works if the cards stay at zero afterward. If the balances rebuild within a year, you have converted unsecured revolving debt into a fixed installment obligation while keeping the spending pattern — a worse position than where you started.
+  </p>
+  <p>
+    <strong>You cannot absorb a $990 payment for 60 straight months.</strong> Work the number against your actual take-home pay after existing obligations. A lender approving you is not the same as your budget tolerating the payment. If the payment would push your debt-to-income ratio above 43%, run the numbers through the <a href="https://app.lihayo.com/dti-calculator/">DTI calculator</a> before signing anything.
+  </p>
+
+  <h2>Frequently Asked Questions</h2>
+  <details>
+    <summary>What is the monthly payment on a $50,000 loan?</summary>
+    <p>At 7% APR over five years, about $990 per month with roughly $9,412 in total interest. At three years the payment rises to about $1,544 but total interest falls to about $5,584. At seven years the payment drops to about $755 while interest rises to about $13,420.</p>
+  </details>
+  <details>
+    <summary>Is $50,000 enough for a roof replacement?</summary>
+    <p>For most single-family homes, yes. Asphalt shingle replacement typically runs $9,000 to $20,000, while tile or metal systems on larger homes can reach $40,000. A $50,000 loan covers the upper range with room for decking or structural repairs, but borrow against your actual contractor quote rather than the maximum available.</p>
+  </details>
+  <details>
+    <summary>Should I choose a personal loan or a HELOC?</summary>
+    <p>A HELOC is usually cheaper because it is secured by your home, but it carries variable-rate risk and puts the house on the line. An unsecured personal loan has a fixed rate and no collateral requirement. For a single defined project with stable income, the fixed payment of a personal loan is generally the safer structure.</p>
+  </details>
+  <details>
+    <summary>How much of my first payment is interest?</summary>
+    <p>At 7% APR over five years, the first payment of $990 splits into roughly $292 of interest and $698 of principal. By month 36 the interest portion has fallen to about $130. Early payments are interest-heavy because interest is charged on the remaining balance, which starts at its highest.</p>
+  </details>
+  <details>
+    <summary>What credit score do I need for a $50,000 unsecured loan?</summary>
+    <p>Most lenders look for a score in the mid-600s at minimum, and the best advertised rates usually require 720 or above. Below that range, expect either a higher rate or a requirement to pledge collateral. Compare at least three quotes.</p>
+  </details>
+  <details>
+    <summary>Can I pay off a $50,000 loan early?</summary>
+    <p>Most personal loans permit early repayment with no penalty, and extra principal in the first two years saves the most because interest is charged on the remaining balance. Check your agreement for an origination fee or a prepayment clause before making extra payments.</p>
+  </details>
+
+  <h2 class="related-title">Related Loan Calculators</h2>
+  <p>
+    <a href="https://app.lihayo.com/10000-loan-calculator/">$10,000 Loan</a> &middot;
+    <a href="https://app.lihayo.com/15000-loan-calculator/">$15,000 Loan</a> &middot;
+    <a href="https://app.lihayo.com/20000-loan-calculator/">$20,000 Loan</a> &middot;
+    <a href="https://app.lihayo.com/25000-loan-calculator/">$25,000 Loan</a> &middot;
+    <a href="https://app.lihayo.com/30000-loan-calculator/">$30,000 Loan</a> &middot;
+    <a href="https://app.lihayo.com/100000-loan-calculator/">$100,000 Loan</a>
+  </p>
+  <p style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #eef2f7; font-size: 12.5px; color: #94a3b8;">
+    <strong style="color:#64748b;">Disclaimer:</strong> This calculator provides estimates for informational and educational purposes only. It does not constitute financial, legal, or professional advice. Actual loan terms, interest rates, and fees vary by lender. Consult a qualified financial advisor before making any borrowing decision.
+  </p>
+  <p style="font-size: 12.5px; color: #94a3b8;">Written by the Lihayo Tools Team. Last updated: November 17, 2026. See our <a href="https://app.lihayo.com/methodology/">methodology</a> for how these figures are calculated.</p>
+</div>
+</body>
+</html>

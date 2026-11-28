@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>QR Code Generator — 100% Client-side</title>
+<style>
+  :root {
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --accent: #2563eb;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  /* 修改了这里的布局，让工具卡片和文字说明能上下排列 */
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 24px 16px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: radial-gradient(1200px 600px at 50% -10%, #eaf1ff 0%, #f5f7fb 55%, #ffffff 100%);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 480px;
+    margin-top: 5vh; /* 顶部留白 */
+    padding: 32px 28px 26px;
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 30px 70px -35px rgba(15, 23, 42, 0.45),
+                0 0 0 1px rgba(15, 23, 42, 0.04);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(22px, 5.5vw, 26px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+
+  .sub {
+    margin: 8px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 12px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #047857;
+    background: #ecfdf5;
+    border-radius: 999px;
+    letter-spacing: 0.01em;
+  }
+
+  .badge::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: #10b981;
+  }
+
+  .field { margin-top: 22px; }
+
+  label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+  }
+
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 88px;
+    padding: 13px 14px;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: #f8fafc;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    outline: none;
+    resize: vertical;
+    transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  textarea::placeholder { color: #94a3b8; }
+
+  textarea:focus {
+    background: #ffffff;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+  }
+
+  .row {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  button {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.06s ease, box-shadow 0.15s ease;
+  }
+
+  .gen-btn {
+    flex: 1 1 auto;
+    padding: 14px 16px;
+    color: #ffffff;
+    background: var(--accent);
+  }
+
+  .gen-btn:hover { background: #1d4ed8; }
+  .gen-btn:active { transform: scale(0.985); }
+
+  .gen-btn:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.35);
+    outline-offset: 2px;
+  }
+
+  .download-btn {
+    flex: 0 0 auto;
+    padding: 14px 18px;
+    color: var(--ink);
+    background: #f1f5f9;
+    border: 1.5px solid var(--line);
+  }
+
+  .download-btn:hover { background: #e2e8f0; }
+
+  .download-btn[hidden] { display: none; }
+
+  .qr-area {
+    margin-top: 24px;
+    padding: 22px;
+    min-height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8fafc;
+    border: 1.5px dashed var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .qr-area.is-ready {
+    background: #ffffff;
+    border-style: solid;
+  }
+
+  .qr-area canvas,
+  .qr-area img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+  }
+
+  .placeholder {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #94a3b8;
+    text-align: center;
+  }
+
+  .placeholder .big {
+    margin-bottom: 4px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #64748b;
+  }
+
+  .error {
+    min-height: 18px;
+    margin: 14px 0 0;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #dc2626;
+    text-align: center;
+  }
+
+  .foot {
+    margin: 18px 0 0;
+    font-size: 12px;
+    line-height: 1.55;
+    text-align: center;
+    color: #94a3b8;
+  }
+
+  @media (max-width: 400px) {
+    .card {
+      padding: 26px 20px 22px;
+      border-radius: 20px;
+    }
+
+    .row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<main class="card">
+  <h1>QR Code Generator</h1>
+  <p class="sub">Type any text or URL and get a QR code instantly. Everything runs in your browser.</p>
+  <span class="badge">100% client-side &middot; nothing uploaded</span>
+
+  <div class="field">
+    <label for="input">Text or URL</label>
+    <textarea id="input" placeholder="https://example.com" spellcheck="false" autocomplete="off"></textarea>
+  </div>
+
+  <div class="row">
+    <button id="generate" class="gen-btn" type="button">Generate QR Code</button>
+    <button id="download" class="download-btn" type="button" hidden>Download PNG</button>
+  </div>
+
+  <p class="error" id="error" role="alert"></p>
+
+  <div class="qr-area" id="qrArea">
+    <div class="placeholder">
+      <div class="big">Your QR code will appear here</div>
+      <div>Enter some text above to get started.</div>
+    </div>
+  </div>
+
+  <p class="foot">Generated locally. No servers, no tracking, no signup.</p>
+</main>
+
+<!-- 👇 SEO 文本完美插入在这里 👇 -->
+<div style="max-width: 800px; margin: 40px auto; padding: 20px; color: #555; line-height: 1.6; background: #ffffff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.02);">
+  <h2>About QR Codes</h2>
+  <p>
+    A QR (Quick Response) code is a two-dimensional barcode that stores text, URLs, or other data in a pattern readable by smartphone cameras. Scanning it quickly opens a website or displays information without typing. QR codes are commonly used for event tickets, product labels, menus, and payments. Generating QR codes locally in your browser is safer than using traditional online tools. Many online generators send your input, including private URLs, to a remote server where it may be logged or exposed. This tool runs 100% client-side, so your text or URL never leaves your device and is never uploaded, avoiding URL leakage and keeping sensitive links private. Your data is not stored after you close the tab. To use it, type or paste your text or URL, click Generate QR Code, and scan the result with your phone. No signup, no server, and no tracking.
+  </p>
+</div>
+<!-- 👆 SEO 文本插入结束 👆 -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  (function () {
+    'use strict';
+
+    var inputEl     = document.getElementById('input');
+    var generateBtn = document.getElementById('generate');
+    var downloadBtn = document.getElementById('download');
+    var qrArea      = document.getElementById('qrArea');
+    var errorEl     = document.getElementById('error');
+
+    var currentCanvas = null;
+
+    function showError(msg) {
+      errorEl.textContent = msg || '';
+    }
+
+    function clearQrArea() {
+      qrArea.innerHTML = '';
+      qrArea.classList.remove('is-ready');
+      currentCanvas = null;
+      downloadBtn.hidden = true;
+      downloadBtn.onclick = null;
+    }
+
+    function renderPlaceholder() {
+      clearQrArea();
+      qrArea.innerHTML =
+        '<div class="placeholder">' +
+          '<div class="big">Your QR code will appear here</div>' +
+          '<div>Enter some text above to get started.</div>' +
+        '</div>';
+    }
+
+    function isLibraryReady() {
+      return typeof window.QRCode === 'function' &&
+             window.QRCode.CorrectLevel !== undefined;
+    }
+
+    function setupCanvasDownload(canvas) {
+      downloadBtn.hidden = false;
+      downloadBtn.onclick = function () {
+        var a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = 'qrcode.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      };
+    }
+
+    function setupImageDownload(img) {
+      downloadBtn.hidden = false;
+      downloadBtn.onclick = function () {
+        var a = document.createElement('a');
+        a.href = img.src;
+        a.download = 'qrcode.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      };
+    }
+
+    function generate() {
+      showError('');
+
+      var value = inputEl.value.trim();
+
+      if (!value) {
+        renderPlaceholder();
+        showError('Please enter some text or a URL.');
+        inputEl.focus();
+        return;
+      }
+
+      if (!isLibraryReady()) {
+        showError('QR library failed to load. Check your connection and refresh.');
+        return;
+      }
+
+      clearQrArea();
+
+      var size = Math.min(280, Math.max(180, (qrArea.clientWidth || 320) - 80));
+
+      var holder = document.createElement('div');
+      holder.style.display = 'flex';
+      holder.style.alignItems = 'center';
+      holder.style.justifyContent = 'center';
+      qrArea.appendChild(holder);
+
+      try {
+        new window.QRCode(holder, {
+          text: value,
+          width: size,
+          height: size,
+          colorDark: '#0f172a',
+          colorLight: '#ffffff',
+          correctLevel: window.QRCode.CorrectLevel.M
+        });
+      } catch (err) {
+        renderPlaceholder();
+        showError('Could not generate a QR code. Try shorter input.');
+        return;
+      }
+
+      var canvas = holder.querySelector('canvas');
+      var img    = holder.querySelector('img');
+
+      if (canvas) {
+        currentCanvas = canvas;
+        qrArea.classList.add('is-ready');
+        setupCanvasDownload(canvas);
+      } else if (img) {
+        qrArea.classList.add('is-ready');
+        setupImageDownload(img);
+      } else {
+        renderPlaceholder();
+        showError('Could not render the QR code output.');
+      }
+    }
+
+    generateBtn.addEventListener('click', generate);
+
+    inputEl.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        generate();
+      }
+    });
+
+    inputEl.addEventListener('input', function () {
+      if (errorEl.textContent) showError('');
+    });
+
+    window.addEventListener('load', function () {
+      if (!isLibraryReady()) {
+        showError('QR library could not be loaded. Check your connection and refresh.');
+      }
+    });
+  })();
+</script>
+</body>
+</html>

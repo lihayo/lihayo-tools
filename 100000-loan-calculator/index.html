@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>$100,000 Loan Calculator — Monthly Payment &amp; Amortization</title>
+<meta name="description" content="Free $100,000 loan calculator. Estimate monthly payments, total interest, and amortization for large loans like home additions, business funding, or major investments.">
+<link rel="canonical" href="https://app.lihayo.com/100000-loan-calculator/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "$100,000 Loan Calculator",
+      "url": "https://app.lihayo.com/100000-loan-calculator/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "description": "A free loan calculator pre-filled for a $100,000 loan. Estimate monthly payments, total interest, and a full amortization schedule for 5-, 7-, or 10-year terms. All calculations run locally in the browser.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Pre-filled $100,000 loan amount",
+        "Adjustable annual interest rate",
+        "5, 7, and 10 year term options",
+        "Monthly payment, total interest, and total repayment",
+        "Full amortization schedule",
+        "100% client-side and privacy-friendly"
+      ],
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the monthly payment on a $100,000 loan?",
+          "acceptedAnswer": { "@type": "Answer", "text": "At 7% APR over five years, a $100,000 loan costs about $1,980 per month and roughly $18,800 in total interest. At seven years the payment drops to about $1,510 while interest rises to about $26,840. At ten years the payment falls to about $1,161 but interest climbs to about $39,400." }
+        },
+        {
+          "@type": "Question",
+          "name": "What can a $100,000 loan be used for?",
+          "acceptedAnswer": { "@type": "Answer", "text": "At this size the common uses are a major home addition, starting or scaling a business, or consolidating a large amount of high-interest debt. Some borrowers use it for a major life investment, but that decision should be weighed against the full interest cost over the term." }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I borrow $100,000 personally or through my business?",
+          "acceptedAnswer": { "@type": "Answer", "text": "If the loan funds a business, borrowing in the business name keeps the debt off your personal credit and may offer tax-deductible interest. The trade-off is usually a personal guarantee, which makes you liable anyway. For a home project, a personal loan or a HELOC is the standard route. Do not mix the two without speaking to an accountant." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a HELOC a better option at $100,000?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Often, yes, if you have sufficient home equity. A HELOC or home equity loan at this amount typically carries a lower rate than an unsecured personal loan and the interest may be tax-deductible when the funds are used for home improvement. The cost is that your home secures the debt, so a job loss or income interruption carries far higher consequences." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do lenders evaluate a $100,000 loan application?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Lenders scrutinize income, debt-to-income ratio, credit score, employment history, and assets. At this amount you will likely need to provide extensive documentation, and many unsecured lenders cap out below $100,000 — meaning a HELOC, a secured loan, or a business loan becomes the realistic path." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I pay off a $100,000 loan early to save interest?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Because the principal is so large, early repayment can save tens of thousands of dollars in interest, with the largest savings coming from extra principal in the first two years. Always confirm your lender does not charge a prepayment penalty before making extra payments." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root { --ink: #0f172a; --muted: #64748b; --line: #e2e8f0; --soft: #f8fafc; --accent: #2563eb; --accent-dark: #1d4ed8; --accent-soft: #eff6ff; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; min-height: 100vh; padding: 32px 16px 48px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: radial-gradient(1100px 550px at 50% -10%, #eaf1ff 0%, #f6f8fc 55%, #ffffff 100%); color: var(--ink); }
+  .app { width: 100%; max-width: 580px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 22px; }
+  .back-link { display: inline-block; margin-bottom: 14px; font-size: 12.5px; font-weight: 600; color: var(--accent-dark); text-decoration: none; }
+  .back-link:hover { text-decoration: underline; }
+  h1 { margin: 0; font-size: clamp(22px, 5.4vw, 27px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; }
+  .sub { margin: 8px auto 0; max-width: 440px; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+  .privacy-badge { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; padding: 6px 12px; font-size: 12px; font-weight: 600; color: var(--accent-dark); background: var(--accent-soft); border-radius: 999px; }
+  .privacy-badge svg { width: 13px; height: 13px; flex: none; }
+  .card { padding: 26px 24px 24px; background: #ffffff; border-radius: 22px; box-shadow: 0 26px 60px -35px rgba(15, 23, 42, 0.35), 0 0 0 1px rgba(15, 23, 42, 0.04); }
+  .card + .card { margin-top: 18px; }
+  .card-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; letter-spacing: -0.015em; }
+  .card-desc { margin: 0 0 18px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+  .fields { display: grid; gap: 16px; }
+  .field { min-width: 0; }
+  label { display: block; margin-bottom: 6px; font-size: 12.5px; font-weight: 600; color: #334155; }
+  .input-wrap { position: relative; }
+  .input-wrap input { width: 100%; padding: 12px 13px; font-family: inherit; font-size: 15px; font-weight: 600; color: var(--ink); background: var(--soft); border: 1.5px solid var(--line); border-radius: 11px; outline: none; appearance: none; -webkit-appearance: none; transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease; }
+  .input-wrap input:focus { background: #ffffff; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12); }
+  .input-wrap input.invalid { border-color: #dc2626; background: #fff5f5; }
+  .input-wrap.has-prefix input { padding-left: 27px; }
+  .input-wrap.has-suffix input { padding-right: 38px; }
+  .prefix, .suffix { position: absolute; top: 50%; transform: translateY(-50%); font-size: 13px; font-weight: 600; color: #94a3b8; pointer-events: none; }
+  .prefix { left: 13px; }
+  .suffix { right: 13px; }
+  input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+  input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .segmented { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; background: #f1f5f9; border-radius: 12px; }
+  .segmented button { padding: 11px 6px; font-family: inherit; font-size: 13.5px; font-weight: 700; color: var(--muted); background: transparent; border: none; border-radius: 9px; cursor: pointer; transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease; }
+  .segmented button:hover { color: #334155; }
+  .segmented button.active { color: var(--ink); background: #ffffff; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1); }
+  .error { min-height: 16px; margin: 12px 0 0; font-size: 12.5px; line-height: 1.4; color: #dc2626; }
+  .results { margin-top: 22px; padding: 20px 18px 16px; background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%); border: 1px solid #eef2f7; border-radius: 16px; }
+  .results-grid { display: grid; gap: 12px; }
+  .result-item { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .result-item .label { font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #94a3b8; flex: none; }
+  .result-item .value { font-size: 17px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; word-break: break-word; }
+  .result-item.main { padding-bottom: 14px; border-bottom: 1px dashed #e2e8f0; align-items: center; }
+  .result-item.main .value { font-size: clamp(26px, 7vw, 32px); font-weight: 800; letter-spacing: -0.03em; color: var(--accent); }
+  .table-wrap { max-height: 420px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; -webkit-overflow-scrolling: touch; }
+  .amort { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 460px; }
+  .amort thead th { position: sticky; top: 0; z-index: 1; background: #f8fafc; padding: 10px 12px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; text-align: right; border-bottom: 1px solid var(--line); }
+  .amort thead th:first-child { text-align: left; }
+  .amort tbody td { padding: 9px 12px; text-align: right; color: #334155; border-bottom: 1px solid #f1f5f9; }
+  .amort tbody td:first-child { text-align: left; color: #94a3b8; }
+  .amort tbody tr:last-child td { border-bottom: none; }
+  .amort tbody tr:hover td { background: #fafbfc; }
+  .table-note { margin: 10px 0 0; font-size: 11.5px; line-height: 1.5; color: #94a3b8; }
+  .seo-content { max-width: 800px; margin: 40px auto; padding: 20px; color: #555; line-height: 1.6; background: #ffffff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02); }
+  .seo-content h2 { margin-top: 28px; font-size: 18px; color: var(--ink); }
+  .seo-content h2:first-child { margin-top: 0; }
+  .seo-content h2.related-title { margin-top: 28px; padding-top: 20px; border-top: 1px solid #eef2f7; }
+  .seo-content a { color: var(--accent-dark); }
+  .seo-content details { margin-top: 12px; padding: 12px 16px; background: #f8fafc; border: 1px solid #eef2f7; border-radius: 10px; }
+  .seo-content summary { font-weight: 600; color: var(--ink); cursor: pointer; font-size: 14px; }
+  .seo-content details p { margin: 8px 0 0; font-size: 13.5px; }
+  .seo-content details + details { margin-top: 8px; }
+  .seo-content table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }
+  .seo-content table th, .seo-content table td { padding: 10px 12px; border: 1px solid #e2e8f0; }
+  .seo-content table th { background: #f8fafc; text-align: left; }
+  .seo-content table td:nth-child(n+2) { text-align: right; }
+  @media (max-width: 420px) {
+    body { padding: 22px 14px 40px; }
+    .card { padding: 22px 18px 20px; border-radius: 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="back-link" href="https://app.lihayo.com/">&larr; Back to Lihayo Tools</a>
+    <h1>$100,000 Loan Calculator</h1>
+    <p class="sub">Estimate the monthly payment, total interest, and total repayment for a $100,000 loan.</p>
+    <div class="privacy-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+      </svg>
+      100% Client-Side. Your data never leaves your browser.
+    </div>
+  </header>
+  <section class="card">
+    <h2 class="card-title">Loan Details</h2>
+    <p class="card-desc">Adjust the amount, rate, or term and the results update instantly.</p>
+    <div class="fields">
+      <div class="field">
+        <label for="amount">Loan Amount</label>
+        <div class="input-wrap has-prefix">
+          <span class="prefix">$</span>
+          <input id="amount" type="number" inputmode="decimal" min="0" step="1000" value="100000" autocomplete="off">
+        </div>
+      </div>
+      <div class="field">
+        <label for="rate">Annual Interest Rate</label>
+        <div class="input-wrap has-suffix">
+          <input id="rate" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="7.0" autocomplete="off">
+          <span class="suffix">%</span>
+        </div>
+      </div>
+      <div class="field">
+        <label>Loan Term</label>
+        <div class="segmented" role="radiogroup" aria-label="Loan term in years">
+          <button type="button" data-term="5" class="active" role="radio" aria-checked="true">5 years</button>
+          <button type="button" data-term="7" role="radio" aria-checked="false">7 years</button>
+          <button type="button" data-term="10" role="radio" aria-checked="false">10 years</button>
+        </div>
+      </div>
+    </div>
+    <p class="error" id="error" role="alert"></p>
+    <div class="results" aria-live="polite">
+      <div class="results-grid">
+        <div class="result-item main">
+          <span class="label">Monthly Payment</span>
+          <span class="value" id="monthlyValue">&mdash;</span>
+        </div>
+        <div class="result-item">
+          <span class="label">Total Interest</span>
+          <span class="value" id="interestValue">&mdash;</span>
+        </div>
+        <div class="result-item">
+          <span class="label">Total Repayment</span>
+          <span class="value" id="totalValue">&mdash;</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="card">
+    <h2 class="card-title">Amortization Schedule</h2>
+    <p class="card-desc">A month-by-month breakdown of principal, interest, and remaining balance.</p>
+    <div class="table-wrap">
+      <table class="amort">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Payment</th>
+            <th scope="col">Principal</th>
+            <th scope="col">Interest</th>
+            <th scope="col">Balance</th>
+          </tr>
+        </thead>
+        <tbody id="amortBody"></tbody>
+      </table>
+    </div>
+    <p class="table-note">Amounts are rounded to the nearest cent. The final payment may differ slightly to fully clear the balance.</p>
+  </section>
+</div>
+
+<div style="margin: 30px auto; max-width: 800px; padding: 20px; background: #eff6ff; border-radius: 12px; border: 1px solid #bfdbfe; text-align: center;">
+    <h3 style="margin-top: 0; color: #1e3a8a; font-size: 18px;">Check Your Loan Eligibility First</h3>
+    <p style="font-size: 14px; color: #3b82f6; margin-bottom: 15px;">Lenders use your Debt-to-Income (DTI) ratio to determine if you qualify. Find out if you are in the safe zone.</p>
+    <a href="https://app.lihayo.com/dti-calculator/" style="display: inline-block; padding: 12px 24px; background: #2563eb; color: white; text-decoration: none; font-weight: bold; border-radius: 8px;">Calculate Your DTI Now &rarr;</a>
+</div>
+
+<div class="seo-content">
+  <h2>What a $100,000 Loan Is Used For</h2>
+  <p>
+    A $100,000 loan is a serious financial instrument, and at this size it almost always attaches to an asset or to a business rather than to a consumption purchase. The common uses are a major home addition, starting or scaling a business, or consolidating a large amount of high-interest debt. Some borrowers use it for a major life investment, but that decision should be weighed against the full interest cost over the term.
+  </p>
+  <p>
+    The most important shift at this amount is that many unsecured lenders simply cap out below $100,000. In practice, borrowers looking for this sum often end up comparing a personal loan, a HELOC, and a business loan — three different products with different rates, different collateral requirements, and different consequences for missing payments. Treating them as interchangeable is a costly mistake.
+  </p>
+
+  <h2>Monthly Payment at Common Rates</h2>
+  <p>
+    All figures below assume a five-year term. At this principal, each percentage point of APR is worth roughly $940 in total interest.
+  </p>
+  <table>
+    <thead>
+      <tr><th>APR</th><th>Monthly (5 years)</th><th>Total Interest</th><th>Total Repayment</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>6.0%</td><td>$1,933</td><td>$16,000</td><td>$116,000</td></tr>
+      <tr><td>7.0%</td><td>$1,980</td><td>$18,800</td><td>$118,800</td></tr>
+      <tr><td>9.0%</td><td>$2,076</td><td>$24,560</td><td>$124,560</td></tr>
+      <tr><td>11.0%</td><td>$2,174</td><td>$30,480</td><td>$130,480</td></tr>
+      <tr><td>15.0%</td><td>$2,379</td><td>$42,840</td><td>$142,840</td></tr>
+    </tbody>
+  </table>
+  <p>
+    Rates shown are illustrative examples, not offers. The spread from 6% to 15% is nearly $27,000 in interest — more than many households earn in six months. At this size, rate shopping is not optional. Apply to at least three lenders and compare the APR in writing, not the monthly payment.
+  </p>
+
+  <h2>5-Year vs. 7-Year vs. 10-Year</h2>
+  <p>
+    At a typical 7% APR, here is what each term costs over its full run:
+  </p>
+  <table>
+    <thead>
+      <tr><th>Term</th><th>Monthly</th><th>Total Interest</th><th>Interest Difference</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>5 years</td><td>$1,980</td><td>$18,800</td><td>baseline</td></tr>
+      <tr><td>7 years</td><td>$1,510</td><td>$26,840</td><td>+$8,040 vs. 5-year</td></tr>
+      <tr><td>10 years</td><td>$1,161</td><td>$39,400</td><td>+$20,600 vs. 5-year</td></tr>
+    </tbody>
+  </table>
+  <p>
+    At this amount the term decision is material. Stretching to seven years saves $470 a month but costs $8,040 more in interest. Stretching to ten saves $819 a month but costs $20,600 more. The ten-year term is only defensible if $1,980 a month genuinely cannot fit your budget — and if that is true, you should question whether borrowing $100,000 is the right decision at all rather than restructuring the project to cost less.
+  </p>
+
+  <h2>Four Ways to Borrow $100,000</h2>
+  <p>
+    At this amount you are usually choosing between four structures, not just picking a lender.
+  </p>
+  <table>
+    <thead>
+      <tr><th>Option</th><th>Typical Rate</th><th>Collateral</th><th>Best Use</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Unsecured personal loan</td><td>Highest</td><td>None</td><td>Fast approval, no asset risk</td></tr>
+      <tr><td>HELOC</td><td>Lower, often variable</td><td>Home equity</td><td>Home improvement, phased projects</td></tr>
+      <tr><td>Home equity loan</td><td>Lower, usually fixed</td><td>Home equity</td><td>One-time home projects</td></tr>
+      <tr><td>SBA or business loan</td><td>Moderate</td><td>Business or guarantee</td><td>Business use, may require collateral</td></tr>
+    </tbody>
+  </table>
+  <p>
+    The unsecured personal loan is the cleanest structure but usually the most expensive, and many lenders will not go this high. A HELOC is cheaper but converts the debt into a secured obligation — a job loss then threatens the home rather than just the credit score. A business loan keeps the debt off your personal credit and the interest may be deductible, but typically requires a personal guarantee, which makes you liable anyway. The choice is about which risk you would rather carry, not about finding the lowest number.
+  </p>
+
+  <h2>Should You Borrow Personally or Through Your Business?</h2>
+  <p>
+    If the loan funds a business, borrowing in the business name has clear advantages: the debt stays off your personal credit, interest may be tax-deductible as a business expense, and your home is not automatically on the line. The trade-off is that most lenders will require a personal guarantee for a loan this size, which means you are liable regardless.
+  </p>
+  <p>
+    For a home project, a personal loan or a home equity product is the standard route. Do not mix the two — using a business loan for personal expenses can create tax and accounting problems that cost more than the rate difference saved. If you are unsure, speak with an accountant before signing.
+  </p>
+
+  <h2>Why the First Year Costs the Most</h2>
+  <p>
+    Interest is charged on the remaining balance, not on the original $100,000. In month one at 7% over five years, the balance is $100,000, so the interest charge is $583 and only $1,397 of your $1,980 payment touches principal. By month 48 the balance is down to roughly $13,500 and the interest charge has fallen to about $79.
+  </p>
+  <p>
+    Because the principal is so large, early overpayment has an unusually high return. An extra $500 in month one saves roughly $700 in future interest. The same $500 applied in month 100 saves only about $65. If the project comes in under budget or you receive a tax refund, applying it to principal is the highest-return use of that cash.
+  </p>
+
+  <h2>How Lenders Evaluate a $100,000 Application</h2>
+  <p>
+    At this amount, lenders look at more than your score. Expect scrutiny of income, debt-to-income ratio, employment history, assets, and documentation. A score of 720 with a DTI of 48% is often a weaker application than a score of 690 with a DTI of 30%.
+  </p>
+  <table>
+    <thead>
+      <tr><th>Factor</th><th>What Lenders Look For</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Credit score</td><td>Typically 700+ for unsecured; lower may work with collateral</td></tr>
+      <tr><td>Debt-to-income ratio</td><td>Usually under 43%; under 36% is materially better</td></tr>
+      <tr><td>Income stability</td><td>Two-plus years in the same role or field</td></tr>
+      <tr><td>Documentation</td><td>Tax returns, W-2s, bank statements, purpose of funds</td></tr>
+      <tr><td>Assets</td><td>Cash reserves strengthen the application significantly</td></tr>
+    </tbody>
+  </table>
+  <p>
+    Run your numbers through the <a href="https://app.lihayo.com/dti-calculator/">DTI calculator</a> before applying. A $1,980 monthly payment at 43% DTI implies a household income of roughly $55,000 a month before taxes — which is to say, this loan is sized for a household with substantial income, not for one stretching to make the payment work.
+  </p>
+
+  <h2>When $100,000 Is the Wrong Answer</h2>
+  <p>
+    Three cases where you should stop and reconsider.
+  </p>
+  <p>
+    <strong>You only need $60,000.</strong> Borrowing to the round number is expensive at this scale. The extra $40,000 costs roughly $7,500 in interest over five years at 7% and will sit in your account earning nothing. Borrow the actual amount required.
+  </p>
+  <p>
+    <strong>The purchase is discretionary and does not create an asset.</strong> A $100,000 loan for a consumption purchase at 9% costs $24,560 in interest over five years. If the purchase can be deferred and saved for, the saving is real and immediate.
+  </p>
+  <p>
+    <strong>You would need to stretch to ten years to afford the payment.</strong> If $1,980 a month is unaffordable, the answer is not to add five years of interest. It is to reduce the project scope, increase your down payment, or wait until income rises. A ten-year $100,000 loan at 7% costs $39,400 in interest — more than a third of the amount borrowed.
+  </p>
+
+  <h2>Frequently Asked Questions</h2>
+  <details>
+    <summary>What is the monthly payment on a $100,000 loan?</summary>
+    <p>At 7% APR over five years, about $1,980 per month with roughly $18,800 in total interest. At seven years the payment drops to about $1,510 while interest rises to about $26,840. At ten years the payment falls to about $1,161 but interest climbs to about $39,400.</p>
+  </details>
+  <details>
+    <summary>What can a $100,000 loan be used for?</summary>
+    <p>The common uses are a major home addition, starting or scaling a business, or consolidating a large amount of high-interest debt. At this size the loan almost always attaches to an asset or a business rather than to a consumption purchase.</p>
+  </details>
+  <details>
+    <summary>Should I borrow personally or through my business?</summary>
+    <p>If the loan funds a business, borrowing in the business name keeps the debt off your personal credit and may offer tax-deductible interest. The trade-off is usually a personal guarantee, which makes you liable anyway. For a home project, a personal loan or a HELOC is the standard route. Do not mix the two without speaking to an accountant.</p>
+  </details>
+  <details>
+    <summary>Is a HELOC a better option at $100,000?</summary>
+    <p>Often, yes, if you have sufficient home equity. A HELOC at this amount typically carries a lower rate than an unsecured personal loan and the interest may be tax-deductible when used for home improvement. The cost is that your home secures the debt, so an income interruption carries far higher consequences.</p>
+  </details>
+  <details>
+    <summary>How do lenders evaluate a $100,000 application?</summary>
+    <p>Lenders scrutinize income, debt-to-income ratio, credit score, employment history, and assets. At this amount you will likely need extensive documentation, and many unsecured lenders cap out below $100,000 — meaning a HELOC, a secured loan, or a business loan becomes the realistic path.</p>
+  </details>
+  <details>
+    <summary>Can I pay off a $100,000 loan early?</summary>
+    <p>Yes. Because the principal is so large, early repayment can save tens of thousands of dollars in interest, with the largest savings coming from extra principal in the first two years. Always confirm your lender does not charge a prepayment penalty before making extra payments.</p>
+  </details>
+
+  <h2 class="related-title">Related Loan Calculators</h2>
+  <p>
+    <a href="https://app.lihayo.com/10000-loan-calculator/">$10,000 Loan</a> &middot;
+    <a href="https://app.lihayo.com/15000-loan-calculator/">$15,000 Loan</a> &middot;
+    <a href="https://app.lihayo.com/20000-loan-calculator/">$20,000 Loan</a> &middot;
+    <a href="https://app.lihayo.com/25000-loan-calculator/">$25,000 Loan</a> &middot;
+    <a href="https://app.lihayo.com/30000-loan-calculator/">$30,000 Loan</a> &middot;
+    <a href="https://app.lihayo.com/50000-loan-calculator/">$50,000 Loan</a>
+  </p>
+  <p style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #eef2f7; font-size: 12.5px; color: #94a3b8;">
+    <strong style="color:#64748b;">Disclaimer:</strong> This calculator provides estimates for informational and educational purposes only. It does not constitute financial, legal, or professional advice. Actual loan terms, interest rates, and fees vary by lender. Consult a qualified financial advisor before making any borrowing decision.
+  </p>
+  <p style="font-size: 12.5px; color: #94a3b8;">Written by the Lihayo Tools Team. Last updated: November 17, 2026. See our <a href="https://app.lihayo.com/methodology/">methodology</a> for how these figures are calculated.</p>
+</div>
+</body>
+</html>

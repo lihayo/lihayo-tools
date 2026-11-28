@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Word Counter & Text Statistics Tool | Lihayo Tools</title>
+  <meta name="description" content="Free online Word Counter and Text Statistics tool. Instantly count words, characters, sentences, paragraphs, and estimated reading time. Supports English, Chinese, Japanese, Korean, and multilingual text. 100% private and client-side.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://app.lihayo.com/word-counter/">
+
+  <meta property="og:title" content="Word Counter & Text Statistics | Lihayo Tools">
+  <meta property="og:description" content="Count words, characters, sentences, paragraphs, and reading time instantly. Private, free, and multilingual.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://app.lihayo.com/word-counter/">
+  <meta property="og:site_name" content="Lihayo Tools">
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #eff6ff;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --background: #f8fafc;
+      --white: #ffffff;
+      --green: #15803d;
+      --green-light: #f0fdf4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-secondary);
+      background: var(--background);
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, textarea { font: inherit; }
+    button { cursor: pointer; }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 18px 60px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 36px 22px;
+      margin-bottom: 24px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 5px 12px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      color: var(--text);
+      font-size: clamp(28px, 5vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .hero-description {
+      max-width: 720px;
+      margin: 0 auto;
+      font-size: 16px;
+    }
+
+    .quick-answer {
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 24px;
+    }
+
+    .quick-answer h2 {
+      font-size: 17px;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .quick-answer p { margin: 0; color: #1e40af; font-size: 14px; }
+
+    .tool-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02);
+    }
+
+    .tool-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .tool-header h2 { color: var(--text); font-size: 22px; font-weight: 700; }
+
+    .privacy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--green-light);
+      color: var(--green);
+      border: 1px solid #bbf7d0;
+      border-radius: 30px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .privacy-dot { width: 7px; height: 7px; background: var(--green); border-radius: 50%; }
+
+    .textarea-wrapper { position: relative; }
+
+    #text-input {
+      display: block;
+      width: 100%;
+      min-height: 300px;
+      resize: vertical;
+      padding: 18px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      outline: none;
+      color: var(--text);
+      background: #ffffff;
+      font-size: 15px;
+      line-height: 1.8;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    #text-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    #text-input::placeholder { color: #94a3b8; }
+
+    .textarea-footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      align-items: center;
+    }
+
+    .input-hint { color: var(--text-muted); font-size: 12px; }
+    .action-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--white);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .btn:hover { background: var(--background); border-color: #cbd5e1; }
+
+    .stats-heading { color: var(--text); font-size: 20px; font-weight: 700; margin: 28px 0 16px; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 16px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .stat-card:hover { border-color: #bfdbfe; transform: translateY(-1px); }
+
+    .stat-label {
+      display: block;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      display: block;
+      color: var(--text);
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      overflow-wrap: anywhere;
+    }
+
+    .stat-description { color: var(--text-muted); font-size: 11px; margin-top: 6px; }
+
+    .content-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 22px;
+    }
+
+    .content-card h2 {
+      color: var(--text);
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.4;
+      margin-bottom: 16px;
+    }
+
+    .content-card h3 { color: var(--text); font-size: 16px; font-weight: 700; margin: 22px 0 10px; }
+    .content-card p { margin-bottom: 14px; }
+    .content-card p:last-child { margin-bottom: 0; }
+
+    .formula-box {
+      background: var(--primary-light);
+      border: 1px solid #dbeafe;
+      border-radius: 10px;
+      padding: 18px;
+      margin: 18px 0;
+      color: var(--primary-dark);
+      font-size: 15px;
+      font-weight: 600;
+      overflow-x: auto;
+    }
+
+    .info-list { padding-left: 22px; margin: 14px 0; }
+    .info-list li { margin-bottom: 8px; }
+
+    .faq-item { border-bottom: 1px solid var(--border); padding: 16px 0; }
+    .faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .faq-item h3 { color: var(--text); font-size: 15px; margin: 0 0 8px; }
+    .faq-item p { font-size: 14px; margin: 0; }
+
+    .privacy-section {
+      background: var(--green-light);
+      border: 1px solid #bbf7d0;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .privacy-section h2 { color: #166534; font-size: 20px; margin-bottom: 10px; }
+    .privacy-section p { color: #166534; font-size: 14px; margin: 0; }
+
+    .footer { text-align: center; color: var(--text-muted); font-size: 13px; padding-top: 20px; }
+    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; margin-bottom: 12px; }
+
+    @media (max-width: 700px) {
+      .container { padding: 18px 12px 40px; }
+      .hero { padding: 28px 16px; }
+      .tool-card { padding: 18px 14px; }
+      #text-input { min-height: 240px; padding: 14px; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .stat-card { padding: 16px 12px; }
+      .content-card { padding: 22px 16px; }
+      .content-card h2 { font-size: 20px; }
+      .textarea-footer { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (max-width: 380px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .action-buttons { width: 100%; }
+      .action-buttons .btn { flex: 1; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Word Counter & Text Statistics",
+    "url": "https://app.lihayo.com/word-counter/",
+    "description": "A free online word counter and text statistics tool that counts words, characters, sentences, paragraphs, and estimated reading time. Supports English and CJK languages. All processing occurs locally in the browser.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How is reading time calculated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Estimated reading time is calculated using a reading speed of 200 words per minute. The total word count is divided by 200 and rounded up to the nearest whole minute."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does this tool count words in English and CJK languages?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "English words are counted as sequences of letters or numbers separated by whitespace or punctuation. Chinese, Japanese, and Korean characters are counted individually as words."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my text stored or sent to a server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. All text statistics are calculated 100% client-side in your browser. The text you enter is not sent to a server."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <main class="container">
+
+    <header class="hero">
+      <span class="eyebrow">Free Online Text Tool</span>
+      <h1>Word Counter &amp; Text Statistics</h1>
+      <p class="hero-description">
+        Count words, characters, sentences, paragraphs, and estimated reading time instantly.
+        Supports English, Chinese, Japanese, Korean, and multilingual text.
+        Simple, accurate, and privacy-first.
+      </p>
+    </header>
+
+    <section class="quick-answer" aria-labelledby="quick-answer-heading">
+      <h2 id="quick-answer-heading">Quick Answer</h2>
+      <p>
+        Paste or type your text into the Word Counter to instantly calculate
+        word count, character count, sentence count, paragraph count, and
+        estimated reading time. All calculations run locally in your browser.
+      </p>
+    </section>
+
+    <section class="tool-card" aria-labelledby="tool-heading">
+      <div class="tool-header">
+        <h2 id="tool-heading">Text Analyzer</h2>
+        <span class="privacy-badge">
+          <span class="privacy-dot"></span>
+          100% Client-Side
+        </span>
+      </div>
+
+      <div class="textarea-wrapper">
+        <textarea
+          id="text-input"
+          aria-label="Enter text to analyze"
+          placeholder="Start typing or paste your text here..."
+          spellcheck="true"
+        ></textarea>
+      </div>
+
+      <div class="textarea-footer">
+        <span class="input-hint">
+          Statistics update automatically as you type.
+        </span>
+
+        <div class="action-buttons">
+          <button type="button" class="btn" id="copy-btn">
+            Copy Text
+          </button>
+          <button type="button" class="btn" id="clear-btn">
+            Clear Text
+          </button>
+        </div>
+      </div>
+
+      <h2 class="stats-heading">Text Statistics</h2>
+
+      <div class="stats-grid" aria-live="polite" aria-atomic="true">
+        <div class="stat-card">
+          <span class="stat-label">Word Count</span>
+          <span class="stat-value" id="word-count">0</span>
+          <span class="stat-description">Total words detected</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Character Count (with spaces)</span>
+          <span class="stat-value" id="char-with-spaces">0</span>
+          <span class="stat-description">Includes all whitespace</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Character Count (without spaces)</span>
+          <span class="stat-value" id="char-without-spaces">0</span>
+          <span class="stat-description">Excludes whitespace</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Sentence Count</span>
+          <span class="stat-value" id="sentence-count">0</span>
+          <span class="stat-description">Detected sentences</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Paragraph Count</span>
+          <span class="stat-value" id="paragraph-count">0</span>
+          <span class="stat-description">Non-empty text blocks</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Estimated Reading Time</span>
+          <span class="stat-value" id="reading-time">0</span>
+          <span class="stat-description">Minutes at 200 words per minute</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="privacy-section">
+      <h2>Your Text Stays Private</h2>
+      <p>
+        This tool processes your text 100% client-side in your browser.
+        Your content is not uploaded, transmitted, or sent to a server for
+        calculation.
+      </p>
+    </section>
+
+    <section class="content-card" aria-labelledby="counting-method-heading">
+      <h2 id="counting-method-heading">How We Count Words and Characters</h2>
+
+      <p>
+        Lihayo Tools uses multilingual text analysis logic to provide
+        consistent statistics across English and CJK languages.
+      </p>
+
+      <h3>English Word Counting</h3>
+      <p>
+        English words are identified as sequences of letters or numbers
+        separated by whitespace or punctuation.
+      </p>
+      <div class="formula-box">
+        English Word Count = Number of Detected Word Tokens
+      </div>
+
+      <h3>Chinese, Japanese, and Korean Word Counting</h3>
+      <p>
+        Chinese, Japanese, and Korean (CJK) text often does not use spaces.
+        For this reason, the calculator counts each CJK ideograph as a word unit.
+      </p>
+      <div class="formula-box">
+        Mixed-Language Word Count = CJK Character Units + Non-CJK Word Tokens
+      </div>
+
+      <h3>Character Count</h3>
+      <ul class="info-list">
+        <li>
+          <strong>Character Count (with spaces):</strong>
+          Counts all Unicode code points in the text, including spaces.
+        </li>
+        <li>
+          <strong>Character Count (without spaces):</strong>
+          Counts all Unicode code points after whitespace characters are removed.
+        </li>
+      </ul>
+
+      <h3>Sentence Count</h3>
+      <p>
+        Sentences are detected using common sentence-ending punctuation,
+        including periods, question marks, and exclamation marks.
+      </p>
+
+      <h3>Paragraph Count</h3>
+      <p>
+        Paragraphs are counted as non-empty blocks separated by one or
+        more blank lines.
+      </p>
+    </section>
+
+    <section class="content-card" aria-labelledby="statistics-matter-heading">
+      <h2 id="statistics-matter-heading">Why Text Statistics Matter</h2>
+
+      <h3>Reading Time and User Experience</h3>
+      <p>
+        Estimated reading time helps readers understand how much time
+        they may need to finish an article, report, or blog post.
+      </p>
+
+      <h3>SEO and Content Optimization</h3>
+      <p>
+        Word and character counts can support search engine optimization
+        (SEO) by helping content creators organize their writing.
+      </p>
+
+      <h3>Academic and Professional Writing</h3>
+      <p>
+        Students, researchers, and professionals often work with strict
+        word limits for essays, abstracts, proposals, and applications.
+      </p>
+    </section>
+
+    <section class="content-card" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently Asked Questions</h2>
+
+      <div class="faq-item">
+        <h3>How is reading time calculated?</h3>
+        <p>
+          Reading time is estimated using a reading speed of 200 words
+          per minute.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How does this tool count words in English and CJK languages?</h3>
+        <p>
+          English words are identified as letter or number sequences.
+          Chinese, Japanese, and Korean characters are counted individually.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Is my text stored or sent to a server?</h3>
+        <p>
+          No. All text analysis is performed 100% client-side in your browser.
+        </p>
+      </div>
+    </section>
+
+    <section class="content-card">
+      <h2>About Lihayo Tools</h2>
+      <p>
+        Lihayo Tools provides free, accessible, and practical online
+        utilities designed to simplify everyday digital tasks.
+      </p>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+
+      <p>
+        © <span id="current-year"></span> Lihayo Tools. All rights reserved.
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const textInput = document.getElementById("text-input");
+      const wordCountElement = document.getElementById("word-count");
+      const charWithSpacesElement = document.getElementById("char-with-spaces");
+      const charWithoutSpacesElement = document.getElementById("char-without-spaces");
+      const sentenceCountElement = document.getElementById("sentence-count");
+      const paragraphCountElement = document.getElementById("paragraph-count");
+      const readingTimeElement = document.getElementById("reading-time");
+      const copyButton = document.getElementById("copy-btn");
+      const clearButton = document.getElementById("clear-btn");
+
+      const CJK_GLOBAL_REGEX = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/gu;
+      const NON_CJK_WORD_REGEX = /[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu;
+      const SENTENCE_END_REGEX = /[.!?。！？]+(?:["'’”»)\]}]+)?/gu;
+
+      function countWords(text) {
+        if (!text.trim()) return 0;
+        let totalWords = 0;
+        let remainingText = text;
+
+        const cjkMatches = remainingText.match(CJK_GLOBAL_REGEX);
+        if (cjkMatches) {
+          totalWords += cjkMatches.length;
+          remainingText = remainingText.replace(CJK_GLOBAL_REGEX, " ");
+        }
+
+        const nonCjkMatches = remainingText.match(NON_CJK_WORD_REGEX);
+        if (nonCjkMatches) {
+          totalWords += nonCjkMatches.length;
+        }
+        return totalWords;
+      }
+
+      function countCharactersWithSpaces(text) {
+        return Array.from(text).length;
+      }
+
+      function countCharactersWithoutSpaces(text) {
+        return Array.from(text.replace(/\s/gu, "")).length;
+      }
+
+      function countSentences(text) {
+        const trimmedText = text.trim();
+        if (!trimmedText) return 0;
+        const sentenceMatches = trimmedText.match(SENTENCE_END_REGEX);
+        if (sentenceMatches) return sentenceMatches.length;
+        return countWords(trimmedText) > 0 ? 1 : 0;
+      }
+
+      function countParagraphs(text) {
+        const trimmedText = text.trim();
+        if (!trimmedText) return 0;
+        return trimmedText.split(/\n\s*\n+/u).filter(function (paragraph) {
+          return paragraph.trim().length > 0;
+        }).length;
+      }
+
+      function calculateReadingTime(words) {
+        if (words === 0) return 0;
+        return Math.max(1, Math.ceil(words / 200));
+      }
+
+      function formatNumber(number) {
+        return number.toLocaleString("en-US");
+      }
+
+      function updateStatistics() {
+        const text = textInput.value;
+        const words = countWords(text);
+        const charactersWithSpaces = countCharactersWithSpaces(text);
+        const charactersWithoutSpaces = countCharactersWithoutSpaces(text);
+        const sentences = countSentences(text);
+        const paragraphs = countParagraphs(text);
+        const readingTime = calculateReadingTime(words);
+
+        wordCountElement.textContent = formatNumber(words);
+        charWithSpacesElement.textContent = formatNumber(charactersWithSpaces);
+        charWithoutSpacesElement.textContent = formatNumber(charactersWithoutSpaces);
+        sentenceCountElement.textContent = formatNumber(sentences);
+        paragraphCountElement.textContent = formatNumber(paragraphs);
+        readingTimeElement.textContent = formatNumber(readingTime);
+      }
+
+      textInput.addEventListener("input", updateStatistics);
+
+      clearButton.addEventListener("click", function () {
+        textInput.value = "";
+        updateStatistics();
+        textInput.focus();
+      });
+
+      copyButton.addEventListener("click", async function () {
+        const text = textInput.value;
+        if (!text) {
+          copyButton.textContent = "Nothing to Copy";
+          setTimeout(function () { copyButton.textContent = "Copy Text"; }, 1500);
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(text);
+          copyButton.textContent = "Copied!";
+        } catch (error) {
+          textInput.focus();
+          textInput.select();
+          try {
+            document.execCommand("copy");
+            copyButton.textContent = "Copied!";
+          } catch (copyError) {
+            copyButton.textContent = "Copy Failed";
+          }
+        }
+        setTimeout(function () { copyButton.textContent = "Copy Text"; }, 1500);
+      });
+
+      document.getElementById("current-year").textContent = new Date().getFullYear();
+      updateStatistics();
+    })();
+  </script>
+</body>
+</html>

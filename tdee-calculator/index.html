@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TDEE &amp; Calorie Deficit Calculator</title>
+<meta name="description" content="Free TDEE calculator. Estimate your Total Daily Energy Expenditure with the Mifflin-St Jeor equation and find your calorie deficit for fat loss. 100% client-side.">
+
+<!-- 👇 刚刚补上的 AI 引擎结构化代码（JSON-LD） 👇 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "TDEE & Calorie Deficit Calculator",
+  "description": "A free, 100% client-side calculator to find your Total Daily Energy Expenditure and calorie deficit for weight loss.",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<style>
+  :root {
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --accent: #2563eb;
+    --accent-dark: #1d4ed8;
+    --soft: #f8fafc;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: radial-gradient(1200px 600px at 50% -10%, #eaf1ff 0%, #f5f7fb 55%, #ffffff 100%);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ---------- Card ---------- */
+
+  .card {
+    width: 100%;
+    max-width: 460px;
+    padding: 32px 28px 28px;
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 30px 70px -35px rgba(15, 23, 42, 0.45),
+                0 0 0 1px rgba(15, 23, 42, 0.04);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(21px, 5.4vw, 25px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+
+  .sub {
+    margin: 8px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .field { margin-top: 18px; }
+
+  .field:first-of-type { margin-top: 24px; }
+
+  label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+  }
+
+  /* ---------- Segmented controls ---------- */
+
+  .segmented {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 4px;
+    background: #f1f5f9;
+    border-radius: 12px;
+  }
+
+  .segmented button {
+    padding: 10px 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    background: transparent;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .segmented button:hover { color: #334155; }
+
+  .segmented button.active {
+    color: var(--ink);
+    background: #ffffff;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+  }
+
+  .segmented button:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.35);
+    outline-offset: 1px;
+  }
+
+  /* ---------- Inputs ---------- */
+
+  .input-wrap { position: relative; }
+
+  .input-wrap input {
+    width: 100%;
+    padding: 14px 54px 14px 14px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+    background: var(--soft);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    outline: none;
+    transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .input-wrap input::placeholder { color: #94a3b8; font-weight: 400; }
+
+  .input-wrap input:focus {
+    background: #ffffff;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+  }
+
+  .input-wrap input.invalid {
+    border-color: #dc2626;
+    background: #fff5f5;
+  }
+
+  .unit {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    font-size: 13px;
+    font-weight: 600;
+    color: #94a3b8;
+    pointer-events: none;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .input-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .field-group[hidden] { display: none; }
+
+  /* ---------- Activity ---------- */
+
+  .activity {
+    display: grid;
+    gap: 6px;
+  }
+
+  .activity-item {
+    display: block;
+    width: 100%;
+    padding: 10px 13px;
+    text-align: left;
+    font-family: inherit;
+    background: var(--soft);
+    border: 1.5px solid var(--line);
+    border-radius: 11px;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .activity-item:hover { background: #f1f5f9; }
+
+  .activity-item:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.35);
+    outline-offset: 1px;
+  }
+
+  .act-title {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+  }
+
+  .act-desc {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #94a3b8;
+  }
+
+  .activity-item.active {
+    background: #eff6ff;
+    border-color: var(--accent);
+  }
+
+  .activity-item.active .act-title { color: #1d4ed8; }
+  .activity-item.active .act-desc { color: #3b82f6; }
+
+  /* ---------- Button ---------- */
+
+  .calc-btn {
+    width: 100%;
+    margin-top: 24px;
+    padding: 15px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    background: var(--accent);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.06s ease;
+  }
+
+  .calc-btn:hover { background: var(--accent-dark); }
+  .calc-btn:active { transform: scale(0.985); }
+
+  .calc-btn:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.35);
+    outline-offset: 2px;
+  }
+
+  .error {
+    min-height: 18px;
+    margin: 12px 0 0;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #dc2626;
+    text-align: center;
+  }
+
+  /* ---------- Result ---------- */
+
+  .result {
+    margin-top: 22px;
+    padding: 24px 20px 18px;
+    background: var(--soft);
+    border: 1px solid #eef2f7;
+    border-radius: 18px;
+    display: none;
+  }
+
+  .result.visible { display: block; }
+
+  .stat-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #94a3b8;
+    text-align: center;
+  }
+
+  .stat-value {
+    margin-top: 4px;
+    font-size: clamp(34px, 10vw, 42px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-value.accent { color: #15803d; }
+
+  .stat-unit {
+    margin-left: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: #94a3b8;
+  }
+
+  .stat-desc {
+    margin-top: 6px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .divider {
+    height: 1px;
+    margin: 18px 0;
+    background: #e8eef6;
+  }
+
+  .stat-foot {
+    margin-top: 14px;
+    font-size: 12px;
+    line-height: 1.55;
+    color: #94a3b8;
+    text-align: center;
+  }
+
+  .stat-foot:empty { display: none; }
+
+  @media (max-width: 400px) {
+    .card {
+      padding: 26px 20px 22px;
+      border-radius: 20px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <main class="card">
+
+    <h1>TDEE &amp; Calorie Deficit Calculator</h1>
+    <p class="sub">Estimate how many calories you burn each day and find a sensible deficit for fat loss.</p>
+
+    <div class="field">
+      <label>Sex</label>
+      <div class="segmented" role="group" aria-label="Sex">
+        <button type="button" data-sex="male" class="active">Male</button>
+        <button type="button" data-sex="female">Female</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="age">Age</label>
+      <div class="input-wrap">
+        <input id="age" type="number" inputmode="numeric" min="15" max="100" step="1" placeholder="30" autocomplete="off">
+        <span class="unit">yrs</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Measurement units</label>
+      <div class="segmented" role="group" aria-label="Measurement units">
+        <button type="button" data-unit="metric" class="active">Metric</button>
+        <button type="button" data-unit="imperial">Imperial</button>
+      </div>
+    </div>
+
+    <div class="field-group" data-fields="metric">
+      <div class="field">
+        <label for="heightCm">Height</label>
+        <div class="input-wrap">
+          <input id="heightCm" type="number" inputmode="decimal" min="0" step="0.1" placeholder="175" autocomplete="off">
+          <span class="unit">cm</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="weightKg">Weight</label>
+        <div class="input-wrap">
+          <input id="weightKg" type="number" inputmode="decimal" min="0" step="0.1" placeholder="72" autocomplete="off">
+          <span class="unit">kg</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="field-group" data-fields="imperial" hidden>
+      <div class="field">
+        <label>Height</label>
+        <div class="input-row">
+          <div class="input-wrap">
+            <input id="heightFt" type="number" inputmode="decimal" min="0" step="1" placeholder="5" autocomplete="off">
+            <span class="unit">ft</span>
+          </div>
+          <div class="input-wrap">
+            <input id="heightIn" type="number" inputmode="decimal" min="0" step="0.1" placeholder="9" autocomplete="off">
+            <span class="unit">in</span>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="weightLbs">Weight</label>
+        <div class="input-wrap">
+          <input id="weightLbs" type="number" inputmode="decimal" min="0" step="0.1" placeholder="159" autocomplete="off">
+          <span class="unit">lbs</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Activity level</label>
+      <div class="activity" role="radiogroup" aria-label="Activity level">
+        <button type="button" class="activity-item active" data-activity="1.2" role="radio" aria-checked="true">
+          <span class="act-title">Sedentary</span>
+          <span class="act-desc">Little or no exercise, desk job</span>
+        </button>
+        <button type="button" class="activity-item" data-activity="1.375" role="radio" aria-checked="false">
+          <span class="act-title">Lightly active</span>
+          <span class="act-desc">Light exercise 1–3 days per week</span>
+        </button>
+        <button type="button" class="activity-item" data-activity="1.55" role="radio" aria-checked="false">
+          <span class="act-title">Moderately active</span>
+          <span class="act-desc">Moderate exercise 3–5 days per week</span>
+        </button>
+        <button type="button" class="activity-item" data-activity="1.725" role="radio" aria-checked="false">
+          <span class="act-title">Very active</span>
+          <span class="act-desc">Hard exercise 6–7 days per week</span>
+        </button>
+      </div>
+    </div>
+
+    <button id="calculate" class="calc-btn" type="button">Calculate TDEE</button>
+    <p class="error" id="error" role="alert"></p>
+
+    <section class="result" id="result" aria-live="polite">
+      <div class="stat-label">Your TDEE</div>
+      <div class="stat-value"><span id="tdeeVal">—</span><span class="stat-unit">kcal</span></div>
+      <div class="stat-desc">Calories needed to maintain your current weight</div>
+
+      <div class="divider"></div>
+
+      <div class="stat-label">Fat loss target</div>
+      <div class="stat-value accent"><span id="deficitVal">—</span><span class="stat-unit">kcal</span></div>
+      <div class="stat-desc">About 500 kcal below TDEE for roughly 0.5 kg (1 lb) of loss per week</div>
+
+      <div class="stat-foot" id="statFoot"></div>
+    </section>
+
+  </main>
+
+  <div style="max-width: 800px; margin: 40px auto; padding: 20px; color: #555; line-height: 1.6; background: #ffffff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.02);">
+    <h2>About TDEE &amp; Calorie Deficit</h2>
+    <p>
+      TDEE, or Total Daily Energy Expenditure, is the total number of calories
+      your body burns in a day, combining your Basal Metabolic Rate (BMR) with
+      all physical activity. BMR represents the energy your body needs at rest
+      to maintain vital functions such as breathing, circulation, and cell
+      repair. This calculator estimates BMR using the Mifflin-St Jeor equation,
+      then multiplies it by an activity factor to produce your TDEE.
+    </p>
+    <p>
+      Fat loss requires a calorie deficit: consuming fewer calories than your
+      TDEE so the body draws on stored energy. A deficit of roughly 500
+      calories per day typically supports steady, sustainable progress without
+      extreme restriction. Larger deficits are harder to maintain and can
+      compromise energy, muscle mass, and overall health. Because health data
+      is sensitive, this calculator runs 100% client-side in your browser —
+      nothing is uploaded or stored on a server, so your information stays
+      private on your own device.
+    </p>
+  </div>
+
+<script>
+  (function () {
+    'use strict';
+
+    var els = {
+      age:         document.getElementById('age'),
+      sexButtons:  document.querySelectorAll('[data-sex]'),
+      unitButtons: document.querySelectorAll('[data-unit]'),
+      metric:      document.querySelector('[data-fields="metric"]'),
+      imperial:    document.querySelector('[data-fields="imperial"]'),
+      heightCm:    document.getElementById('heightCm'),
+      weightKg:    document.getElementById('weightKg'),
+      heightFt:    document.getElementById('heightFt'),
+      heightIn:    document.getElementById('heightIn'),
+      weightLbs:   document.getElementById('weightLbs'),
+      activities:  document.querySelectorAll('[data-activity]'),
+      calculate:   document.getElementById('calculate'),
+      error:       document.getElementById('error'),
+      result:      document.getElementById('result'),
+      tdeeVal:     document.getElementById('tdeeVal'),
+      deficitVal:  document.getElementById('deficitVal'),
+      statFoot:    document.getElementById('statFoot')
+    };
+
+    var state = {
+      sex:      'male',
+      unit:     'metric',
+      activity: 1.2
+    };
+
+    var LIMITS = {
+      age:      { min: 15, max: 100 },
+      heightM:  { min: 1.0, max: 2.3 },
+      weightKg: { min: 25, max: 300 }
+    };
+
+    /* ---------- Helpers ---------- */
+
+    function readNumber(el) {
+      var raw = el.value.trim();
+      if (raw === '') return null;
+      var n = parseFloat(raw);
+      return isFinite(n) ? n : null;
+    }
+
+    function clearError() {
+      els.error.textContent = '';
+      [els.age, els.heightCm, els.weightKg, els.heightFt, els.heightIn, els.weightLbs]
+        .forEach(function (el) { el.classList.remove('invalid'); });
+    }
+
+    function showError(message, el) {
+      els.error.textContent = message;
+      if (el) {
+        el.classList.add('invalid');
+        el.focus();
+      }
+    }
+
+    function hideResult() {
+      els.result.classList.remove('visible');
+    }
+
+    function setActive(buttons, attr, value) {
+      buttons.forEach(function (btn) {
+        btn.classList.toggle('active', btn.getAttribute(attr) === String(value));
+      });
+    }
+
+    function getAge() {
+      var n = readNumber(els.age);
+      return n === null ? null : Math.round(n);
+    }
+
+    function getHeightMeters() {
+      if (state.unit === 'metric') {
+        var cm = readNumber(els.heightCm);
+        return cm === null ? null : cm / 100;
+      }
+      var ft = readNumber(els.heightFt);
+      var inch = readNumber(els.heightIn);
+      if (ft === null && inch === null) return null;
+      var totalInches = (ft === null ? 0 : ft) * 12 + (inch === null ? 0 : inch);
+      return totalInches * 0.0254;
+    }
+
+    function getWeightKg() {
+      if (state.unit === 'metric') {
+        return readNumber(els.weightKg);
+      }
+      var lbs = readNumber(els.weightLbs);
+      return lbs === null ? null : lbs * 0.45359237;
+    }
+
+    /* ---------- Validation ---------- */
+
+    function validate(age, heightM, weightKg) {
+      if (age === null) {
+        return { message: 'Please enter your age.', el: els.age };
+      }
+      if (age < LIMITS.age.min || age > LIMITS.age.max) {
+        return { message: 'Please enter an age between 15 and 100.', el: els.age };
+      }
+
+      if (heightM === null || heightM <= 0) {
+        return {
+          message: 'Please enter a valid height.',
+          el: state.unit === 'metric' ? els.heightCm : els.heightFt
+        };
+      }
+      if (heightM < LIMITS.heightM.min || heightM > LIMITS.heightM.max) {
+        return {
+          message: 'Height is outside the expected range (100–230 cm / about 3 ft 3 in – 7 ft 7 in).',
+          el: state.unit === 'metric' ? els.heightCm : els.heightFt
+        };
+      }
+
+      if (weightKg === null || weightKg <= 0) {
+        return {
+          message: 'Please enter a valid weight.',
+          el: state.unit === 'metric' ? els.weightKg : els.weightLbs
+        };
+      }
+      if (weightKg < LIMITS.weightKg.min || weightKg > LIMITS.weightKg.max) {
+        return {
+          message: 'Weight is outside the expected range (25–300 kg / 55–660 lbs).',
+          el: state.unit === 'metric' ? els.weightKg : els.weightLbs
+        };
+      }
+
+      return null;
+    }
+
+    /* ---------- Calculation ---------- */
+
+    function calculate() {
+      clearError();
+      hideResult();
+
+      var age = getAge();
+      var heightM = getHeightMeters();
+      var weightKg = getWeightKg();
+
+      var problem = validate(age, heightM, weightKg);
+      if (problem) {
+        showError(problem.message, problem.el);
+        return;
+      }
+
+      var heightCm = heightM * 100;
+
+      /* Mifflin-St Jeor equation */
+      var bmr = 10 * weightKg + 6.25 * heightCm - 5 * age + (state.sex === 'male' ? 5 : -161);
+
+      if (!isFinite(bmr) || bmr <= 0) {
+        showError('Could not calculate your BMR. Please check your inputs.', null);
+        return;
+      }
+
+      var tdee = bmr * state.activity;
+      var deficit = tdee - 500;
+
+      var tdeeRounded = Math.round(tdee);
+      var deficitRounded = Math.round(deficit);
+      var bmrRounded = Math.round(bmr);
+
+      els.tdeeVal.textContent = tdeeRounded;
+      els.deficitVal.textContent = deficitRounded;
+
+      var foot = 'Estimated BMR: ' + bmrRounded + ' kcal/day.';
+
+      if (deficit < bmr) {
+        foot += ' Your deficit target is below your BMR — consider a smaller deficit or consult a professional.';
+      }
+
+      els.statFoot.textContent = foot;
+      els.result.classList.add('visible');
+    }
+
+    /* ---------- Sex ---------- */
+
+    els.sexButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.sex = btn.getAttribute('data-sex');
+        setActive(els.sexButtons, 'data-sex', state.sex);
+        clearError();
+        hideResult();
+      });
+    });
+
+    /* ---------- Activity ---------- */
+
+    els.activities.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.activity = parseFloat(btn.getAttribute('data-activity')) || 1.2;
+        els.activities.forEach(function (other) {
+          var on = other === btn;
+          other.classList.toggle('active', on);
+          other.setAttribute('aria-checked', on ? 'true' : 'false');
+        });
+        clearError();
+        hideResult();
+      });
+    });
+
+    /* ---------- Units ---------- */
+
+    function convertOnUnitSwitch(next) {
+      var heightM = getHeightMeters();
+      var weightKg = getWeightKg();
+
+      state.unit = next;
+      setActive(els.unitButtons, 'data-unit', next);
+      els.metric.hidden = next !== 'metric';
+      els.imperial.hidden = next !== 'imperial';
+
+      els.heightCm.value = '';
+      els.weightKg.value = '';
+      els.heightFt.value = '';
+      els.heightIn.value = '';
+      els.weightLbs.value = '';
+
+      if (heightM !== null && heightM > 0) {
+        if (next === 'metric') {
+          els.heightCm.value = Math.round(heightM * 100 * 10) / 10;
+        } else {
+          var totalInches = heightM / 0.0254;
+          var ft = Math.floor(totalInches / 12);
+          var inch = Math.round((totalInches - ft * 12) * 10) / 10;
+          if (inch >= 12) { ft += 1; inch = 0; }
+          if (ft > 0) els.heightFt.value = ft;
+          if (inch > 0) els.heightIn.value = inch;
+        }
+      }
+
+      if (weightKg !== null && weightKg > 0) {
+        if (next === 'metric') {
+          els.weightKg.value = Math.round(weightKg * 10) / 10;
+        } else {
+          els.weightLbs.value = Math.round(weightKg * 2.20462262 * 10) / 10;
+        }
+      }
+
+      clearError();
+      hideResult();
+    }
+
+    els.unitButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var next = btn.getAttribute('data-unit');
+        if (next === state.unit) return;
+        convertOnUnitSwitch(next);
+      });
+    });
+
+    /* ---------- Wiring ---------- */
+
+    els.calculate.addEventListener('click', calculate);
+
+    [els.age, els.heightCm, els.weightKg, els.heightFt, els.heightIn, els.weightLbs]
+      .forEach(function (el) {
+        el.addEventListener('input', function () {
+          if (el.classList.contains('invalid')) {
+            el.classList.remove('invalid');
+            els.error.textContent = '';
+          }
+        });
+        el.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            calculate();
+          }
+        });
+      });
+
+  })();
+</script>
+</body>
+</html>

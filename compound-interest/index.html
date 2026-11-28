@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compound Interest Calculator</title>
+<meta name="description" content="Free compound interest calculator. Estimate future value, total principal, and total interest. 100% client-side — your financial data never leaves your browser.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Compound Interest Calculator",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "description": "A free, browser-based compound interest calculator that estimates future value, total principal, and total interest. All calculations run locally; no data is uploaded or stored.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "Compound interest calculation",
+    "Multiple compound frequencies",
+    "Future value, total principal, and total interest",
+    "100% client-side and privacy-friendly",
+    "No signup required"
+  ],
+  "isAccessibleForFree": true
+}
+</script>
+<style>
+  :root {
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --soft: #f8fafc;
+    --accent: #2563eb;
+    --accent-dark: #1d4ed8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: radial-gradient(1100px 550px at 50% -10%, #eaf1ff 0%, #f6f8fc 55%, #ffffff 100%);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 440px;
+    padding: 30px 26px 26px;
+    background: #ffffff;
+    border-radius: 22px;
+    box-shadow: 0 30px 70px -35px rgba(15, 23, 42, 0.4),
+                0 0 0 1px rgba(15, 23, 42, 0.04);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(21px, 5.2vw, 24px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+
+  .sub {
+    margin: 6px 0 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 24px;
+  }
+
+  .field { min-width: 0; }
+
+  .field.wide { grid-column: 1 / -1; }
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #334155;
+  }
+
+  .input-wrap { position: relative; }
+
+  .input-wrap input,
+  .input-wrap select {
+    width: 100%;
+    padding: 13px 12px;
+    font-family: inherit;
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--soft);
+    border: 1.5px solid var(--line);
+    border-radius: 11px;
+    outline: none;
+    transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .input-wrap input {
+    appearance: textfield;
+    -moz-appearance: textfield;
+  }
+
+  .input-wrap input::-webkit-outer-spin-button,
+  .input-wrap input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .input-wrap input:focus,
+  .input-wrap select:focus {
+    background: #ffffff;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+  }
+
+  .input-wrap input.invalid,
+  .input-wrap select.invalid {
+    border-color: #dc2626;
+    background: #fff5f5;
+  }
+
+  .input-wrap.has-prefix input { padding-left: 26px; }
+  .input-wrap.has-suffix input { padding-right: 38px; }
+
+  .prefix,
+  .suffix {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #94a3b8;
+    pointer-events: none;
+  }
+
+  .prefix { left: 12px; }
+  .suffix { right: 12px; }
+
+  select {
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 14px;
+    padding-right: 34px;
+  }
+
+  .calc-btn {
+    width: 100%;
+    margin-top: 22px;
+    padding: 17px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+    background: var(--accent);
+    border: none;
+    border-radius: 13px;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.06s ease;
+  }
+
+  .calc-btn:hover { background: var(--accent-dark); }
+  .calc-btn:active { transform: scale(0.985); }
+
+  .calc-btn:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.35);
+    outline-offset: 2px;
+  }
+
+  .error {
+    min-height: 17px;
+    margin: 10px 0 0;
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: #dc2626;
+    text-align: center;
+  }
+
+  .result {
+    margin-top: 18px;
+    padding: 26px 20px 20px;
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    border: 1px solid #eef2f7;
+    border-radius: 18px;
+    text-align: center;
+    display: none;
+  }
+
+  .result.visible { display: block; }
+
+  .result-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #94a3b8;
+  }
+
+  .future-value {
+    margin-top: 4px;
+    font-size: clamp(38px, 11vw, 48px);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
+  .breakdown {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed #e2e8f0;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #94a3b8;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .breakdown strong {
+    font-weight: 600;
+    color: #64748b;
+  }
+
+  .breakdown .sep {
+    margin: 0 6px;
+    color: #cbd5e1;
+  }
+
+  .footnote {
+    margin: 10px 0 0;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #b6c1d1;
+  }
+
+  @media (max-width: 380px) {
+    .card {
+      padding: 24px 18px 20px;
+      border-radius: 18px;
+    }
+
+    .fields { gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+  <main class="card">
+
+    <h1>Compound Interest Calculator</h1>
+    <p class="sub">See how your money can grow over time. Nothing leaves your browser.</p>
+
+    <div class="fields">
+
+      <div class="field wide">
+        <label for="principal">Initial Deposit</label>
+        <div class="input-wrap has-prefix">
+          <span class="prefix">$</span>
+          <input id="principal" type="number" inputmode="decimal" min="0" step="100" value="10000" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="rate">Annual Interest Rate</label>
+        <div class="input-wrap has-suffix">
+          <input id="rate" type="number" inputmode="decimal" min="0" step="0.01" value="7" autocomplete="off">
+          <span class="suffix">%</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="years">Years to Grow</label>
+        <div class="input-wrap has-suffix">
+          <input id="years" type="number" inputmode="numeric" min="0" step="1" value="10" autocomplete="off">
+          <span class="suffix">yrs</span>
+        </div>
+      </div>
+
+      <div class="field wide">
+        <label for="frequency">Compound Frequency</label>
+        <div class="input-wrap">
+          <select id="frequency">
+            <option value="1">Annually (1×/year)</option>
+            <option value="2">Semi-annually (2×/year)</option>
+            <option value="4">Quarterly (4×/year)</option>
+            <option value="12" selected>Monthly (12×/year)</option>
+            <option value="52">Weekly (52×/year)</option>
+            <option value="365">Daily (365×/year)</option>
+          </select>
+        </div>
+      </div>
+
+    </div>
+
+    <button id="calculate" class="calc-btn" type="button">Calculate</button>
+    <p class="error" id="error" role="alert"></p>
+
+    <section class="result" id="result" aria-live="polite">
+      <div class="result-label">Future Value</div>
+      <div class="future-value" id="futureVal">—</div>
+      <div class="breakdown">
+        <strong>Total Principal</strong> <span id="principalVal">—</span>
+        <span class="sep">·</span>
+        <strong>Total Interest</strong> <span id="interestVal">—</span>
+      </div>
+      <p class="footnote">Assumes no additional deposits or withdrawals. Results are estimates.</p>
+    </section>
+
+  </main>
+
+  <div style="max-width: 800px; margin: 40px auto; padding: 20px; color: #555; line-height: 1.6; background: #ffffff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.02);">
+    <h2>About Compound Interest</h2>
+    <p>
+      Compound interest is interest earned on both your original deposit and
+      the interest that has already accumulated. Unlike simple interest, which
+      grows in a straight line, compound interest grows exponentially: each
+      period's interest joins the principal, so the next period earns interest
+      on a larger base. The effect is small at first and dramatic over long
+      horizons, which is why time is often described as your greatest asset in
+      investing. Starting earlier with a modest amount can outperform starting
+      later with a larger one.
+    </p>
+    <p>
+      The formula is FV = P × (1 + r/n)^(n×t), where P is principal, r is the
+      annual rate, n is compounding frequency, and t is years. This calculator
+      runs 100% client-side in your browser. Your deposit, rate, and term are
+      never uploaded, transmitted, or stored on a server — no account, no
+      signup, no tracking. Financial data is sensitive, and keeping the math on
+      your own device means your numbers stay private. Results are estimates
+      for planning only and do not account for taxes, fees, or inflation.
+    </p>
+  </div>
+
+<script>
+  (function () {
+    'use strict';
+
+    var principalEl = document.getElementById('principal');
+    var rateEl      = document.getElementById('rate');
+    var yearsEl     = document.getElementById('years');
+    var freqEl      = document.getElementById('frequency');
+    var calcBtn     = document.getElementById('calculate');
+    var errorEl     = document.getElementById('error');
+    var resultEl    = document.getElementById('result');
+    var futureEl    = document.getElementById('futureVal');
+    var principalOutEl = document.getElementById('principalVal');
+    var interestEl  = document.getElementById('interestVal');
+
+    var allInputs = [principalEl, rateEl, yearsEl, freqEl];
+
+    function readNumber(el) {
+      var raw = el.value.trim();
+      if (raw === '') return null;
+      var n = parseFloat(raw.replace(/,/g, ''));
+      return isFinite(n) ? n : null;
+    }
+
+    function money(n) {
+      return '$' + n.toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function clearError() {
+      errorEl.textContent = '';
+      allInputs.forEach(function (el) { el.classList.remove('invalid'); });
+    }
+
+    function fail(message, el) {
+      errorEl.textContent = message;
+      resultEl.classList.remove('visible');
+      if (el) {
+        el.classList.add('invalid');
+        el.focus();
+      }
+    }
+
+    function calculate() {
+      clearError();
+
+      var principal = readNumber(principalEl);
+      var rate      = readNumber(rateEl);
+      var years     = readNumber(yearsEl);
+      var freq      = parseInt(freqEl.value, 10);
+
+      if (principal === null || principal < 0) {
+        return fail('Please enter a valid initial deposit.', principalEl);
+      }
+      if (rate === null || rate < 0 || rate > 100) {
+        return fail('Please enter an interest rate between 0 and 100.', rateEl);
+      }
+      if (years === null || years < 0 || years > 100) {
+        return fail('Please enter a number of years between 0 and 100.', yearsEl);
+      }
+      if (!isFinite(freq) || freq < 1) {
+        return fail('Please select a valid compound frequency.', freqEl);
+      }
+
+      var future;
+
+      if (principal === 0) {
+        future = 0;
+      } else if (rate === 0) {
+        future = principal;
+      } else {
+        var r = rate / 100;
+        future = principal * Math.pow(1 + r / freq, freq * years);
+      }
+
+      if (!isFinite(future) || future < 0) {
+        return fail('Could not calculate. Please check your inputs.', null);
+      }
+
+      var totalInterest = future - principal;
+
+      futureEl.textContent        = money(future);
+      principalOutEl.textContent  = money(principal);
+      interestEl.textContent      = money(totalInterest);
+
+      resultEl.classList.add('visible');
+    }
+
+    calcBtn.addEventListener('click', calculate);
+
+    allInputs.forEach(function (el) {
+      el.addEventListener('input', function () {
+        if (el.classList.contains('invalid')) {
+          el.classList.remove('invalid');
+          errorEl.textContent = '';
+        }
+      });
+      el.addEventListener('change', function () {
+        if (el.classList.contains('invalid')) {
+          el.classList.remove('invalid');
+          errorEl.textContent = '';
+        }
+      });
+    });
+
+    [principalEl, rateEl, yearsEl].forEach(function (el) {
+      el.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          calculate();
+        }
+      });
+    });
+
+  })();
+</script>
+</body>
+</html>

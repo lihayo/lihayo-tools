@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8fafc">
+<title>$15,000 Loan Calculator | Instant Monthly Payment & Interest Chart</title>
+<meta name="description" content="Find out your 15k personal loan monthly payment instantly. See total interest and amortization schedule. No sign-up, 100% privacy-first.">
+<link rel="canonical" href="https://app.lihayo.com/15000-loan-calculator/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "$15,000 Loan Calculator",
+  "url": "https://app.lihayo.com/15000-loan-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+:root { --bg: #f8fafc; --surface: #ffffff; --primary: #2563eb; --primary-dark: #1d4ed8; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --green: #16a34a; --green-light: #f0fdf4; --blue-light: #eff6ff; --radius: 18px; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; font-size: 15px; }
+button, input, select { font: inherit; }
+.container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 24px 16px 60px; }
+header { text-align: center; margin: 12px 0 30px; }
+.eyebrow { display: inline-block; color: var(--primary); font-size: 12px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; margin-bottom: 10px; }
+h1 { font-size: clamp(26px, 5vw, 38px); line-height: 1.2; letter-spacing: -1.1px; margin: 0 0 14px; font-weight: 800; }
+.header-description { max-width: 680px; margin: 0 auto; color: var(--muted); font-size: 15px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 5px 24px rgba(15, 23, 42, 0.04); padding: 24px; margin-bottom: 22px; }
+.section-heading { font-size: 19px; font-weight: 750; letter-spacing: -0.3px; margin: 0 0 20px; }
+.calculator-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 22px; align-items: start; }
+.input-card { position: sticky; top: 16px; }
+.field { margin-bottom: 20px; }
+.field:last-child { margin-bottom: 0; }
+.label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+.field-label { font-size: 13px; font-weight: 700; color: #334155; }
+.input-wrap { position: relative; }
+.input-prefix { position: absolute; top: 50%; left: 14px; transform: translateY(-50%); color: #64748b; font-size: 16px; pointer-events: none; }
+.input-suffix { position: absolute; top: 50%; right: 14px; transform: translateY(-50%); color: #64748b; font-size: 14px; pointer-events: none; }
+input[type="number"], select { width: 100%; height: 50px; border: 1px solid #cbd5e1; border-radius: 11px; background: #fff; color: var(--text); font-size: 16px; padding: 0 14px; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+input.has-prefix { padding-left: 31px; }
+input.has-suffix { padding-right: 40px; }
+input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10); }
+input[readonly] { background: #f1f5f9; color: #64748b; cursor: not-allowed; }
+.result-card { padding: 24px; }
+.result-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.result-label { font-size: 13px; color: var(--muted); font-weight: 650; }
+.monthly-payment { font-size: clamp(32px, 6vw, 46px); line-height: 1.2; letter-spacing: -1.5px; font-weight: 800; color: var(--primary); margin: 6px 0 8px; }
+.payment-subtitle { color: var(--muted); font-size: 12px; }
+.result-badge { flex-shrink: 0; background: #eff6ff; color: #1d4ed8; padding: 7px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; }
+.stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+.stat-box { background: #f8fafc; border: 1px solid #edf2f7; border-radius: 13px; padding: 15px; min-width: 0; }
+.stat-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+.stat-value { font-size: clamp(18px, 4vw, 23px); font-weight: 800; letter-spacing: -0.5px; margin-top: 5px; }
+.privacy-line { text-align: center; font-size: 12px; color: #64748b; margin: 16px 0 22px; }
+.privacy-line strong { color: #15803d; font-weight: 700; }
+.table-card { margin-top: 22px; }
+.table-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.table-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { min-height: 40px; padding: 9px 14px; border: 1px solid #cbd5e1; border-radius: 9px; background: white; color: #334155; font-size: 12px; font-weight: 700; cursor: pointer; transition: background 0.2s; }
+.btn:hover { background: #f1f5f9; }
+.btn-primary { background: #2563eb; color: white; border-color: #2563eb; }
+.btn-primary:hover { background: #1d4ed8; }
+.table-scroll { width: 100%; overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 11px; max-height: 400px; }
+table { width: 100%; min-width: 540px; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+thead { background: #f8fafc; position: sticky; top: 0; }
+th { padding: 13px 12px; text-align: right; font-weight: 750; color: #475569; white-space: nowrap; border-bottom: 1px solid #e2e8f0; }
+th:first-child, td:first-child { text-align: left; }
+td { padding: 12px; text-align: right; border-top: 1px solid #f1f5f9; color: #334155; white-space: nowrap; }
+td.interest-cell { color: #b45309; }
+td.principal-cell { color: #2563eb; }
+.content-section { margin-top: 28px; background: #fff; padding: 24px; border-radius: 16px; border: 1px solid #e2e8f0; }
+.content-section h2 { font-size: 22px; line-height: 1.3; margin: 0 0 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; }
+.content-section h3 { font-size: 17px; margin: 24px 0 10px; color: var(--primary-dark); }
+.content-section p { color: #475569; font-size: 14.5px; line-height: 1.85; margin: 0 0 16px; }
+.content-section ul { color: #475569; font-size: 14.5px; line-height: 1.8; padding-left: 22px; margin-bottom: 16px; }
+.formula-box { background: #eff6ff; border: 1px solid #bfdbfe; padding: 16px; border-radius: 10px; font-family: monospace; font-size: 16px; text-align: center; color: #1d4ed8; margin: 16px 0; font-weight: bold; }
+.internal-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.internal-link { display: block; padding: 16px; border: 1px solid #dbeafe; background: #eff6ff; border-radius: 12px; text-decoration: none; color: #1d4ed8; font-size: 13px; font-weight: 750; }
+.internal-link:hover { background: #dbeafe; }
+.disclaimer { margin-top: 30px; border-top: 1px solid #e2e8f0; padding-top: 20px; color: #94a3b8; font-size: 12px; line-height: 1.8; }
+footer { text-align: center; color: #94a3b8; font-size: 12px; padding: 22px 0 0; }
+@media (max-width: 760px) {
+  .calculator-grid { grid-template-columns: 1fr; }
+  .input-card { position: static; }
+  .internal-links { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="eyebrow">Personal Finance Calculator</div>
+  <h1>$15,000 Personal Loan Calculator</h1>
+  <p class="header-description">
+    Estimate your monthly payment, total interest, and complete repayment timeline. 
+    Explore how extra monthly payments can help you pay off your loan sooner.
+  </p>
+</header>
+
+<main>
+<div class="calculator-grid">
+  <section class="card input-card">
+    <h2 class="section-heading">Loan Details</h2>
+    <div class="field">
+      <div class="label-row"><label class="field-label" for="loanAmount">Loan Amount</label></div>
+      <div class="input-wrap">
+        <span class="input-prefix">$</span>
+        <input class="has-prefix" type="number" id="loanAmount" value="15000" readonly>
+      </div>
+    </div>
+    <div class="field">
+      <div class="label-row"><label class="field-label" for="interestRate">Interest Rate (APR)</label></div>
+      <div class="input-wrap">
+        <input class="has-suffix" type="number" id="interestRate" value="8" min="0" max="100" step="0.1" inputmode="decimal">
+        <span class="input-suffix">%</span>
+      </div>
+    </div>
+    <div class="field">
+      <div class="label-row"><label class="field-label" for="loanTerm">Loan Term</label></div>
+      <select id="loanTerm">
+        <option value="3">3 Years (36 Months)</option>
+        <option value="5" selected>5 Years (60 Months)</option>
+        <option value="7">7 Years (84 Months)</option>
+      </select>
+    </div>
+    <div class="field">
+      <div class="label-row"><label class="field-label" for="extraPayment">Extra Monthly Payment</label></div>
+      <div class="input-wrap">
+        <span class="input-prefix">$</span>
+        <input class="has-prefix" type="number" id="extraPayment" value="0" min="0" max="10000" step="50" inputmode="decimal">
+      </div>
+      <div style="background:#f0fdf4; border:1px solid #dcfce7; padding:12px; border-radius:8px; font-size:12px; color:#166534; margin-top:12px;">
+        <strong>Tip:</strong> Even small additional payments reduce principal and lower total interest.
+      </div>
+    </div>
+  </section>
+
+  <div>
+    <section class="card result-card">
+      <div class="result-header">
+        <div>
+          <div class="result-label">Estimated Monthly Payment</div>
+          <div class="monthly-payment" id="monthlyPayment">$0.00</div>
+          <div class="payment-subtitle">Principal + interest + extra payment</div>
+        </div>
+        <div class="result-badge">LIVE ESTIMATE</div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Total Interest</div>
+          <div class="stat-value" id="totalInterest">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Total Repayment</div>
+          <div class="stat-value" id="totalRepayment">$0.00</div>
+        </div>
+      </div>
+    </section>
+    <div class="privacy-line"><strong>100% client-side.</strong> No data leaves your browser.</div>
+  </div>
+</div>
+
+<section class="card table-card">
+  <div class="table-header">
+    <h2 class="section-heading" style="margin:0">Amortization Schedule</h2>
+    <div class="table-actions">
+      <button class="btn" id="toggleSchedule" type="button">View Full Schedule</button>
+      <button class="btn btn-primary" id="downloadCsv" type="button">Download CSV</button>
+    </div>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Month</th><th>Payment</th><th>Principal</th><th>Interest</th><th>Balance</th></tr></thead>
+      <tbody id="scheduleBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Takeads affiliate recommendation module -->
+<div style="margin: 30px auto; max-width: 800px; padding: 24px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 16px; text-align: center; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.08);">
+  <h3 style="margin-top: 0; color: #166534; font-size: 20px; font-weight: 800;">Compare Your Personalized Loan Rates</h3>
+  <p style="font-size: 15px; color: #15803d; margin-bottom: 20px; line-height: 1.6;">Don't settle for the first offer. Check if you pre-qualify for lower rates without affecting your credit score.</p>
+  <a href="https://tatrck.com/h/0Hu30_ZJ0e6H?model=cpa&s=15k-loan" target="_blank" rel="noopener noreferrer sponsored" style="display: inline-block; padding: 14px 32px; background: #16a34a; color: white; text-decoration: none; font-weight: 800; font-size: 16px; border-radius: 10px; box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25); transition: background 0.2s, transform 0.1s;">
+    Check Your Eligibility Now &rarr;
+  </a>
+  <p style="font-size: 11px; color: #94a3b8; margin-top: 18px; margin-bottom: 0;">Sponsored by Takeads. We may earn a commission if you apply.</p>
+</div>
+
+<section class="content-section">
+  <h2>$15,000 Personal Loan: What You Need to Know</h2>
+  <p>A $15,000 personal loan sits at a useful size: it covers a single large expense with a defined end date, and at five years the payment usually stays under $310. It is large enough to solve a real financial problem but small enough that most borrowers with fair credit can qualify without putting up collateral.</p>
+  
+  <h3>Three Common Uses for a $15,000 Personal Loan</h3>
+  <ul>
+    <li><strong>Dental work, vet bills, or a medical procedure:</strong> A root canal and crown, a torn-ACL surgery for a dog, or an outpatient procedure with a high deductible all land in the $3,000 to $8,000 range. The remainder funds follow-up visits and the recovery period when income might dip.</li>
+    <li><strong>Professional certification or single semester:</strong> Many professional certifications and one semester of in-state tuition fall between $5,000 and $15,000. This is the category where the loan has the clearest path to paying for itself if the income gain exceeds the loan cost.</li>
+    <li><strong>Car replacement after a major repair:</strong> A solid transmission rebuild can run $4,000 to $6,000, while a used car in the $14,000 to $18,000 range covers most daily drivers. $15,000 sits right in the band where a short-term loan makes more sense than rolling the cost onto a high-interest credit card.</li>
+  </ul>
+
+  <div class="internal-links">
+    <a class="internal-link" href="/dti-calculator/">Not sure how much you can afford? → Check your DTI ratio</a>
+    <a class="internal-link" href="/10000-loan-calculator/">Need a smaller amount? → Explore $10,000 loan calculator</a>
+    <a class="internal-link" href="/20000-loan-calculator/">Need a larger amount? → Explore $20,000 loan calculator</a>
+    <a class="internal-link" href="/loan/">Explore all loan calculators</a>
+  </div>
+
+  <h2>Frequently Asked Questions</h2>
+  <h3>What is the monthly payment on a $15,000 loan?</h3>
+  <p>At 8% APR over 5 years, the estimated principal and interest payment is approximately $304.14 per month, excluding fees.</p>
+  <h3>What credit score do I need for a $15,000 loan?</h3>
+  <p>Most lenders look for a score around 640 at minimum, with the better rates requiring 700 or above. Below that range, expect a higher rate or a collateral requirement.</p>
+  <h3>Can I pay off a $15,000 loan early?</h3>
+  <p>Most personal loans allow early repayment with no penalty. Overpayments in the first two years save the most because interest is charged on the remaining balance.</p>
+</section>
+
+<div class="disclaimer">
+  <strong>Disclaimer:</strong> This calculator is provided for educational and informational purposes only. It does not constitute financial, investment, legal, or lending advice. Calculations are estimates based on the inputs provided and a fixed-rate amortization model. Always review your loan agreement and consult a qualified financial professional when appropriate.
+</div>
+<footer>Personal Loan Calculator · Free Financial Tools · 2026</footer>
+</main>
+</div>
+
+<script>
+"use strict";
+const $ = function(id) { return document.getElementById(id); };
+const currencyFormatter = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+function formatCurrency(value) { return currencyFormatter.format(value); }
+let isFullSchedule = false;
+let currentSchedule = [];
+
+function calculateMonthlyPayment(principal, annualRate, months) {
+  const monthlyRate = annualRate / 100 / 12;
+  if (monthlyRate === 0) return principal / months;
+  return (principal * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -months));
+}
+
+function generateSchedule(principal, annualRate, termMonths, extraPayment) {
+  const monthlyRate = annualRate / 100 / 12;
+  const scheduledPayment = calculateMonthlyPayment(principal, annualRate, termMonths);
+  let balance = principal;
+  let totalInterest = 0;
+  let totalPayments = 0;
+  const schedule = [];
+
+  for (let month = 1; month <= 1200; month++) {
+    if (balance <= 0.001) break;
+    const interest = balance * monthlyRate;
+    const scheduledPrincipal = Math.min(balance, Math.max(0, scheduledPayment - interest));
+    const extraPrincipal = Math.min(Math.max(0, balance - scheduledPrincipal), extraPayment);
+    const principalPaid = Math.min(balance, scheduledPrincipal + extraPrincipal);
+    const actualPayment = interest + principalPaid; 
+
+    balance = Math.max(0, balance - principalPaid);
+    totalInterest += interest;
+    totalPayments += actualPayment;
+
+    schedule.push({ month, payment: actualPayment, principal: principalPaid, interest, balance });
+  }
+  return { schedule, scheduledPayment, totalInterest, totalPayments };
+}
+
+function update() {
+  const amount = Number($("loanAmount").value);
+  const rate = Number($("interestRate").value);
+  const term = Number($("loanTerm").value);
+  const extra = Number($("extraPayment").value) || 0;
+
+  if (!Number.isFinite(amount) || !Number.isFinite(rate) || !Number.isFinite(term)) return;
+
+  const result = generateSchedule(amount, rate, term * 12, extra);
+  currentSchedule = result.schedule;
+
+  $("monthlyPayment").textContent = formatCurrency(result.schedule.length > 0 ? result.schedule[0].payment : 0);
+  $("totalInterest").textContent = formatCurrency(result.totalInterest);
+  $("totalRepayment").textContent = formatCurrency(amount + result.totalInterest);
+
+  renderTable();
+}
+
+function renderTable() {
+  const tbody = $("scheduleBody");
+  tbody.innerHTML = "";
+  const rows = isFullSchedule ? currentSchedule : currentSchedule.slice(0, 12);
+  
+  rows.forEach(row => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${row.month}</td>
+      <td>${formatCurrency(row.payment)}</td>
+      <td class="principal-cell">${formatCurrency(row.principal)}</td>
+      <td class="interest-cell">${formatCurrency(row.interest)}</td>
+      <td>${formatCurrency(row.balance)}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  $("toggleSchedule").textContent = isFullSchedule ? "Show Less" : "View Full Schedule";
+}
+
+$("toggleSchedule").addEventListener("click", () => {
+  isFullSchedule = !isFullSchedule;
+  renderTable();
+});
+
+$("downloadCsv").addEventListener("click", () => {
+  let csv = "Month,Payment,Principal,Interest,Balance\n";
+  const formatCsvNumber = (num) => (Math.round((num + Number.EPSILON) * 100) / 100).toFixed(2);
+  currentSchedule.forEach(row => {
+    csv += `${row.month},${formatCsvNumber(row.payment)},${formatCsvNumber(row.principal)},${formatCsvNumber(row.interest)},${formatCsvNumber(row.balance)}\n`;
+  });
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const url = window.URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.setAttribute('href', url);
+  a.setAttribute('download', '15000-loan-amortization.csv');
+  a.click();
+});
+
+["interestRate", "loanTerm", "extraPayment"].forEach(id => {
+  $(id).addEventListener("input", update);
+});
+update();
+</script>
+</body>
+</html>

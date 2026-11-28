@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#eef1f6" />
+<meta name="msvalidate.01" content="60C5C7848CA7C84FCDA6E93B0D2B5D55" />
+<title>Case Converter</title>
+<style>
+  :root{ --bg-1:#ffffff; --bg-2:#eef1f6; --card:#ffffff; --text:#111318; --muted:#8b909b; --border:#e7e9ee; --accent:#111318; --radius:18px; }
+  *{ box-sizing:border-box; }
+  html,body{ height:100%; }
+  body{ margin:0; min-height:100%; display:flex; padding:32px 20px; font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--text); background:radial-gradient(1000px 520px at 50% -15%, var(--bg-1) 0%, var(--bg-2) 62%, #e6eaf1 100%); background-attachment:fixed; -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent; }
+  .wrap{ margin:auto; width:100%; max-width:680px; }
+  header{ margin-bottom:18px; text-align:center; }
+  h1{ margin:0 0 6px; font-size:clamp(17px,4.6vw,20px); font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+  header p{ margin:0; font-size:13.5px; color:var(--muted); }
+  .card{ background:var(--card); border:1px solid var(--border); border-radius:var(--radius); box-shadow:0 1px 2px rgba(16,24,40,.04), 0 24px 48px -28px rgba(16,24,40,.30); overflow:hidden; }
+  .card-head{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 12px 10px 18px; border-bottom:1px solid var(--border); background:linear-gradient(#fcfcfd,#f8f9fb); }
+  .label{ font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .copy{ display:inline-flex; align-items:center; justify-content:center; min-width:104px; padding:8px 14px; font:inherit; font-size:13px; font-weight:650; color:var(--text); background:#fff; border:1px solid var(--border); border-radius:999px; cursor:pointer; transition:background .16s, color .16s, border-color .16s, transform .16s; }
+  .copy:hover{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  .copy:active{ transform:scale(.97); }
+  .copy.done{ background:#0f9d58; border-color:#0f9d58; color:#fff; }
+  textarea{ display:block; width:100%; min-height:240px; padding:16px 18px; border:0; outline:none; resize:vertical; font:inherit; font-size:16px; line-height:1.65; color:var(--text); background:#fff; caret-color:#111318; }
+  textarea::placeholder{ color:#b3b8c2; }
+  .actions{ display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+  .actions button{ flex:1 1 140px; padding:13px 16px; font:inherit; font-size:14px; font-weight:650; letter-spacing:.01em; color:var(--text); background:#fff; border:1px solid var(--border); border-radius:14px; cursor:pointer; box-shadow:0 1px 2px rgba(16,24,40,.04); transition:background .16s, color .16s, border-color .16s, transform .16s, box-shadow .16s; }
+  .actions button:hover{ background:var(--accent); border-color:var(--accent); color:#fff; transform:translateY(-1px); box-shadow:0 10px 22px -12px rgba(16,24,40,.55); }
+  .actions button:active{ transform:translateY(0) scale(.995); }
+  button:focus-visible{ outline:2px solid #111318; outline-offset:2px; }
+  @media (max-width:420px){ body{ padding:24px 14px; } .actions button{ flex:1 1 calc(50% - 5px); padding:12px 10px; font-size:13px; } textarea{ min-height:200px; } }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <header><h1>Case Converter</h1><p>Paste your text, pick a format, copy it back.</p></header>
+    <div class="card">
+      <div class="card-head"><span class="label">Your text</span><button id="copy" class="copy" type="button" aria-live="polite">Copy</button></div>
+      <textarea id="text" spellcheck="false" placeholder="Type or paste your text here…"></textarea>
+    </div>
+    <div class="actions">
+      <button type="button" data-case="upper">UPPERCASE</button>
+      <button type="button" data-case="lower">lowercase</button>
+      <button type="button" data-case="title">Title Case</button>
+      <button type="button" data-case="sentence">Sentence case</button>
+    </div>
+  </main>
+<script>
+(function () {
+  'use strict';
+  var textarea = document.getElementById('text'), copyBtn = document.getElementById('copy'), flashTimer = null;
+  var transforms = {
+    upper: function (s) { return s.toUpperCase(); },
+    lower: function (s) { return s.toLowerCase(); },
+    title: function (s) { return s.toLowerCase().replace(/(^|\s)(\S)/g, function (m, space, ch) { return space + ch.toUpperCase(); }); },
+    sentence: function (s) { return s.toLowerCase().replace(/(^\s*|(?:[.!?]|\n)\s*)([a-z\u00C0-\u024F])/g, function (m, pre, ch) { return pre + ch.toUpperCase(); }); }
+  };
+  document.querySelectorAll('[data-case]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var fn = transforms[btn.dataset.case]; if (!fn) return;
+      textarea.value = fn(textarea.value);
+      var len = textarea.value.length; textarea.setSelectionRange(len, len);
+    });
+  });
+  function flash(message) { copyBtn.textContent = message; copyBtn.classList.add('done'); clearTimeout(flashTimer); flashTimer = setTimeout(function () { copyBtn.textContent = 'Copy'; copyBtn.classList.remove('done'); }, 1400); }
+  function legacyCopy(text) { var helper = document.createElement('textarea'); helper.value = text; helper.setAttribute('readonly', ''); helper.style.position = 'fixed'; helper.style.top = '-1000px'; helper.style.left = '-1000px'; document.body.appendChild(helper); helper.select(); helper.setSelectionRange(0, text.length); var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; } document.body.removeChild(helper); return ok; }
+  function copyText(text) { if (navigator.clipboard && window.isSecureContext) { return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(text); }); } return Promise.resolve(legacyCopy(text)); }
+  copyBtn.addEventListener('click', function () { var text = textarea.value; if (!text) { flash('Nothing to copy'); return; } copyText(text).then(function (ok) { flash(ok ? 'Copied!' : 'Copy failed'); }); });
+})();
+</script>
+</body>
+</html>

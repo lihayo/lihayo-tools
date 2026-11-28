@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APR Calculator — Estimate Your True Annual Percentage Rate</title>
+<meta name="description" content="Free APR calculator. Estimate the true annual percentage rate of your loan by entering the loan amount, term, and monthly payment. 100% private.">
+<link rel="canonical" href="https://app.lihayo.com/apr-calculator/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "APR Calculator",
+      "url": "https://app.lihayo.com/apr-calculator/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "description": "A free APR calculator to find the true cost of a loan based on the principal, term, and monthly payment.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is APR?",
+          "acceptedAnswer": { "@type": "Answer", "text": "APR, or Annual Percentage Rate, represents the true yearly cost of borrowing. It includes both the interest rate and any lender fees, making it a more accurate measure of a loan's cost." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root { --ink: #0f172a; --muted: #64748b; --line: #e2e8f0; --soft: #f8fafc; --accent: #8b5cf6; --accent-dark: #7c3aed; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; padding: 32px 16px; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: radial-gradient(1100px 550px at 50% -10%, #f5f3ff 0%, #ffffff 100%); color: var(--ink); }
+  .app { width: 100%; max-width: 500px; margin: 0 auto; }
+  .back-link { display: inline-block; margin-bottom: 14px; font-size: 12.5px; font-weight: 600; color: var(--accent-dark); text-decoration: none; }
+  .back-link:hover { text-decoration: underline; }
+  h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; }
+  .sub { margin: 8px 0 20px; font-size: 13.5px; color: var(--muted); }
+  .card { padding: 26px; background: #fff; border-radius: 20px; box-shadow: 0 20px 50px -20px rgba(0,0,0,0.1); }
+  .field { margin-bottom: 16px; }
+  label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: #334155; }
+  .input-wrap { position: relative; }
+  .input-wrap input { width: 100%; padding: 12px 14px; font-size: 15px; font-weight: 600; background: var(--soft); border: 1.5px solid var(--line); border-radius: 10px; outline: none; }
+  .input-wrap input:focus { border-color: var(--accent); }
+  .prefix, .suffix { position: absolute; top: 50%; transform: translateY(-50%); font-size: 14px; color: #94a3b8; }
+  .prefix { left: 14px; } .suffix { right: 14px; }
+  .input-wrap.has-prefix input { padding-left: 28px; }
+  .input-wrap.has-suffix input { padding-right: 40px; }
+  .result { margin-top: 24px; padding: 20px; background: #faf5ff; border: 1px solid #e9d5ff; border-radius: 16px; text-align: center; }
+  .result-label { font-size: 12px; font-weight: 700; color: #9333ea; text-transform: uppercase; }
+  .result-value { font-size: 42px; font-weight: 800; color: var(--accent); margin-top: 4px; }
+  .seo-content { max-width: 800px; margin: 40px auto; padding: 20px; background: #fff; border-radius: 16px; color: #555; line-height: 1.6; }
+  .seo-content h2 { font-size: 18px; color: var(--ink); margin-top: 0; }
+  details { margin-top: 12px; padding: 12px 16px; background: #f8fafc; border-radius: 10px; }
+  summary { font-weight: 600; color: var(--ink); cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="app">
+  <a class="back-link" href="https://app.lihayo.com/">&larr; Back to Lihayo Tools</a>
+  <h1>APR Calculator</h1>
+  <p class="sub">Estimate the true annual percentage rate of your loan.</p>
+  <div class="card">
+    <div class="field">
+      <label>Loan Amount</label>
+      <div class="input-wrap has-prefix"><span class="prefix">$</span><input id="amount" type="number" value="20000" step="100"></div>
+    </div>
+    <div class="field">
+      <label>Loan Term (Months)</label>
+      <div class="input-wrap has-suffix"><input id="months" type="number" value="60" step="1"><span class="suffix">mo</span></div>
+    </div>
+    <div class="field">
+      <label>Monthly Payment</label>
+      <div class="input-wrap has-prefix"><span class="prefix">$</span><input id="payment" type="number" value="400" step="0.01"></div>
+    </div>
+    <div class="result">
+      <div class="result-label">Estimated APR</div>
+      <div class="result-value" id="aprValue">—</div>
+    </div>
+  </div>
+</div>
+
+<!-- Takeads affiliate recommendation module -->
+<div style="margin: 30px auto; max-width: 800px; padding: 24px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 16px; text-align: center; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.08);">
+  <h3 style="margin-top: 0; color: #166534; font-size: 20px; font-weight: 800;">Looking for a Better APR?</h3>
+  <p style="font-size: 15px; color: #15803d; margin-bottom: 20px; line-height: 1.6;">See personalized loan offers from top US lenders without impacting your credit score.</p>
+  <a href="https://tatrck.com/h/0Hu30_ZJ0e6H?model=cpa&s=apr" target="_blank" rel="noopener noreferrer sponsored" style="display: inline-block; padding: 14px 32px; background: #16a34a; color: white; text-decoration: none; font-weight: 800; font-size: 16px; border-radius: 10px; box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25); transition: background 0.2s, transform 0.1s;">
+    Compare Rates Now &rarr;
+  </a>
+  <p style="font-size: 11px; color: #94a3b8; margin-top: 18px; margin-bottom: 0;">Sponsored by Takeads. We may earn a commission if you apply.</p>
+</div>
+
+<div class="seo-content">
+  <h2>About APR (Annual Percentage Rate)</h2>
+  <p>The APR represents the true yearly cost of borrowing, including the interest rate and any lender fees. It is a more accurate measure of a loan's cost than the simple interest rate. This calculator uses the Newton-Raphson method to estimate your APR based on your monthly payment.</p>
+  <details><summary>How is APR different from interest rate?</summary><p>The interest rate only covers the principal, while APR includes both interest and any additional fees charged by the lender.</p></details>
+  <h2 style="margin-top:24px; font-size:18px;">Related Tools</h2>
+  <p>
+    <a href="https://app.lihayo.com/loan/">General Loan Calculator</a> &middot;
+    <a href="https://app.lihayo.com/dti-calculator/">DTI Calculator</a> &middot;
+    <a href="https://app.lihayo.com/">All Tools</a>
+  </p>
+</div>
+<script>
+  (function () {
+    var amountInput = document.getElementById('amount');
+    var monthsInput = document.getElementById('months');
+    var paymentInput = document.getElementById('payment');
+    var aprValue = document.getElementById('aprValue');
+
+    function calculateAPR() {
+      var P = parseFloat(amountInput.value);
+      var n = parseFloat(monthsInput.value);
+      var M = parseFloat(paymentInput.value);
+
+      if (isNaN(P) || P <= 0 || isNaN(n) || n <= 0 || isNaN(M) || M <= 0) {
+        aprValue.textContent = '—';
+        return;
+      }
+
+      var r = 0.01;
+      for (var i = 0; i < 100; i++) {
+        var num = P * r * Math.pow(1 + r, n) - M * (Math.pow(1 + r, n) - 1);
+        var den = P * (Math.pow(1 + r, n) + n * r * Math.pow(1 + r, n - 1)) - M * n * Math.pow(1 + r, n - 1);
+        var newR = r - num / den;
+        if (Math.abs(newR - r) < 0.000001) break;
+        r = newR;
+      }
+
+      if (r <= 0 || !isFinite(r)) {
+        aprValue.textContent = '—';
+        return;
+      }
+
+      var apr = r * 12 * 100;
+      aprValue.textContent = apr.toFixed(2) + '%';
+    }
+
+    amountInput.addEventListener('input', calculateAPR);
+    monthsInput.addEventListener('input', calculateAPR);
+    paymentInput.addEventListener('input', calculateAPR);
+    calculateAPR();
+  })();
+</script>
+</body>
+</html>

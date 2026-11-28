@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mortgage Calculator</title>
+<meta name="description" content="Free instant mortgage calculator. Estimate monthly payment, total interest, and total payment. 100% client-side — your financial data never leaves your browser.">
+<style>
+  :root {
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --soft: #f8fafc;
+    --accent: #2563eb;
+    --accent-dark: #1d4ed8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: radial-gradient(1100px 550px at 50% -10%, #eaf1ff 0%, #f6f8fc 55%, #ffffff 100%);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 440px;
+    padding: 30px 26px 26px;
+    background: #ffffff;
+    border-radius: 22px;
+    box-shadow: 0 30px 70px -35px rgba(15, 23, 42, 0.4),
+                0 0 0 1px rgba(15, 23, 42, 0.04);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(21px, 5.2vw, 24px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+
+  .sub {
+    margin: 6px 0 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 24px;
+  }
+
+  .field { min-width: 0; }
+
+  .field.wide { grid-column: 1 / -1; }
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #334155;
+  }
+
+  .input-wrap { position: relative; }
+
+  .input-wrap input {
+    width: 100%;
+    padding: 13px 12px;
+    font-family: inherit;
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--soft);
+    border: 1.5px solid var(--line);
+    border-radius: 11px;
+    outline: none;
+    appearance: textfield;
+    -moz-appearance: textfield;
+    transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .input-wrap input::-webkit-outer-spin-button,
+  .input-wrap input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .input-wrap input:focus {
+    background: #ffffff;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+  }
+
+  .input-wrap input.invalid {
+    border-color: #dc2626;
+    background: #fff5f5;
+  }
+
+  .input-wrap.has-prefix input { padding-left: 26px; }
+
+  .prefix,
+  .suffix {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #94a3b8;
+    pointer-events: none;
+  }
+
+  .prefix { left: 12px; }
+  .suffix { right: 12px; }
+
+  .input-wrap.has-suffix input { padding-right: 42px; }
+
+  .calc-btn {
+    width: 100%;
+    margin-top: 22px;
+    padding: 17px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+    background: var(--accent);
+    border: none;
+    border-radius: 13px;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.06s ease;
+  }
+
+  .calc-btn:hover { background: var(--accent-dark); }
+  .calc-btn:active { transform: scale(0.985); }
+
+  .calc-btn:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.35);
+    outline-offset: 2px;
+  }
+
+  .error {
+    min-height: 17px;
+    margin: 10px 0 0;
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: #dc2626;
+    text-align: center;
+  }
+
+  .result {
+    margin-top: 18px;
+    padding: 26px 20px 20px;
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    border: 1px solid #eef2f7;
+    border-radius: 18px;
+    text-align: center;
+    display: none;
+  }
+
+  .result.visible { display: block; }
+
+  .result-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #94a3b8;
+  }
+
+  .monthly {
+    margin-top: 4px;
+    font-size: clamp(42px, 12vw, 52px);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .monthly span {
+    font-size: 0.38em;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: #94a3b8;
+    margin-left: 4px;
+  }
+
+  .breakdown {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed #e2e8f0;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #94a3b8;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .breakdown strong {
+    font-weight: 600;
+    color: #64748b;
+  }
+
+  .breakdown .sep {
+    margin: 0 6px;
+    color: #cbd5e1;
+  }
+
+  .footnote {
+    margin: 10px 0 0;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #b6c1d1;
+  }
+
+  @media (max-width: 380px) {
+    .card {
+      padding: 24px 18px 20px;
+      border-radius: 18px;
+    }
+
+    .fields { gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+  <main class="card">
+
+    <h1>Mortgage Calculator</h1>
+    <p class="sub">Instant monthly payment estimate. Nothing leaves your browser.</p>
+
+    <div class="fields">
+
+      <div class="field wide">
+        <label for="price">Home Price</label>
+        <div class="input-wrap has-prefix">
+          <span class="prefix">$</span>
+          <input id="price" type="number" inputmode="decimal" min="0" step="1000" value="400000" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="field wide">
+        <label for="down">Down Payment</label>
+        <div class="input-wrap has-prefix">
+          <span class="prefix">$</span>
+          <input id="down" type="number" inputmode="decimal" min="0" step="1000" value="80000" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="rate">Interest Rate</label>
+        <div class="input-wrap has-suffix">
+          <input id="rate" type="number" inputmode="decimal" min="0" step="0.01" value="6.5" autocomplete="off">
+          <span class="suffix">%</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="term">Loan Term</label>
+        <div class="input-wrap has-suffix">
+          <input id="term" type="number" inputmode="numeric" min="1" step="1" value="30" autocomplete="off">
+          <span class="suffix">yrs</span>
+        </div>
+      </div>
+
+    </div>
+
+    <button id="calculate" class="calc-btn" type="button">Calculate Payment</button>
+    <p class="error" id="error" role="alert"></p>
+
+    <section class="result" id="result" aria-live="polite">
+      <div class="result-label">Monthly Payment</div>
+      <div class="monthly"><span id="monthlyVal">—</span><span>/mo</span></div>
+      <div class="breakdown">
+        <strong>Total Interest</strong> <span id="interestVal">—</span>
+        <span class="sep">·</span>
+        <strong>Total Payment</strong> <span id="totalVal">—</span>
+      </div>
+      <p class="footnote">Principal and interest only. Property taxes, insurance, and fees are not included.</p>
+    </section>
+
+  </main>
+
+  <div style="max-width: 800px; margin: 40px auto; padding: 20px; color: #555; line-height: 1.6; background: #ffffff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.02);">
+    <h2>About Mortgage Calculator</h2>
+    <p>
+      A mortgage calculator estimates the monthly payment on a home loan based
+      on the purchase price, down payment, interest rate, and loan term. Each
+      payment is split into two parts: principal, which reduces the amount you
+      borrowed, and interest, which is the lender's fee for the loan. Early
+      payments are mostly interest, while later payments are mostly principal.
+      Over the full term, the interest paid can add up to a large fraction of
+      the original loan, which is why comparing rates and terms before buying
+      matters so much.
+    </p>
+    <p>
+      This calculator runs 100% client-side in your browser. Your home price,
+      down payment, interest rate, and term are never uploaded, transmitted, or
+      stored on a server — no account, no signup, no tracking. Financial
+      details are highly sensitive, and keeping the math on your own device
+      means your numbers stay private. Results are estimates for planning only
+      and exclude taxes, insurance, HOA fees, and closing costs. Always confirm
+      final figures with your lender.
+    </p>
+  </div>
+
+<script>
+  (function () {
+    'use strict';
+
+    var priceEl    = document.getElementById('price');
+    var downEl     = document.getElementById('down');
+    var rateEl     = document.getElementById('rate');
+    var termEl     = document.getElementById('term');
+    var calcBtn    = document.getElementById('calculate');
+    var errorEl    = document.getElementById('error');
+    var resultEl   = document.getElementById('result');
+    var monthlyEl  = document.getElementById('monthlyVal');
+    var interestEl = document.getElementById('interestVal');
+    var totalEl    = document.getElementById('totalVal');
+
+    var allInputs = [priceEl, downEl, rateEl, termEl];
+
+    function readNumber(el) {
+      var raw = el.value.trim();
+      if (raw === '') return null;
+      var n = parseFloat(raw.replace(/,/g, ''));
+      return isFinite(n) ? n : null;
+    }
+
+    function money(n, decimals) {
+      return '$' + n.toLocaleString('en-US', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+    }
+
+    function clearError() {
+      errorEl.textContent = '';
+      allInputs.forEach(function (el) { el.classList.remove('invalid'); });
+    }
+
+    function fail(message, el) {
+      errorEl.textContent = message;
+      resultEl.classList.remove('visible');
+      if (el) {
+        el.classList.add('invalid');
+        el.focus();
+      }
+    }
+
+    function calculate() {
+      clearError();
+
+      var price = readNumber(priceEl);
+      var down  = readNumber(downEl);
+      var rate  = readNumber(rateEl);
+      var term  = readNumber(termEl);
+
+      if (price === null || price <= 0) {
+        return fail('Please enter a valid home price.', priceEl);
+      }
+      if (down === null || down < 0) {
+        return fail('Please enter a valid down payment.', downEl);
+      }
+      if (down >= price) {
+        return fail('Down payment must be less than the home price.', downEl);
+      }
+      if (rate === null || rate < 0 || rate > 30) {
+        return fail('Please enter an interest rate between 0 and 30.', rateEl);
+      }
+      if (term === null || term < 1 || term > 50) {
+        return fail('Please enter a loan term between 1 and 50 years.', termEl);
+      }
+
+      var principal = price - down;
+      var months = Math.round(term * 12);
+      var monthlyRate = rate / 100 / 12;
+      var monthly;
+
+      if (monthlyRate === 0) {
+        monthly = principal / months;
+      } else {
+        var factor = Math.pow(1 + monthlyRate, months);
+        monthly = principal * monthlyRate * factor / (factor - 1);
+      }
+
+      if (!isFinite(monthly) || monthly <= 0) {
+        return fail('Could not calculate a payment. Please check your inputs.', null);
+      }
+
+      var totalPaid = monthly * months;
+      var totalInterest = totalPaid - principal;
+
+      monthlyEl.textContent  = money(monthly, 0);
+      interestEl.textContent = money(totalInterest, 0);
+      totalEl.textContent    = money(totalPaid, 0);
+
+      resultEl.classList.add('visible');
+    }
+
+    calcBtn.addEventListener('click', calculate);
+
+    allInputs.forEach(function (el) {
+      el.addEventListener('input', function () {
+        if (el.classList.contains('invalid')) {
+          el.classList.remove('invalid');
+          errorEl.textContent = '';
+        }
+      });
+
+      el.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          calculate();
+        }
+      });
+    });
+
+  })();
+</script>
+</body>
+</html>
