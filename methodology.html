@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculation Methodology | Lihayo Tools</title>
+  <meta name="description" content="Explore the mathematical formulas behind Lihayo Tools, including loan amortization, BMI calculations, and percentage calculations. Learn how our tools ensure accurate, transparent, and private results.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://app.lihayo.com/methodology.html">
+  <meta property="og:title" content="Calculation Methodology | Lihayo Tools">
+  <meta property="og:description" content="Discover the formulas and calculation methods used by Lihayo Tools. Transparent, accurate, and privacy-focused calculations.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://app.lihayo.com/methodology.html">
+
+  <style>
+    :root {
+      --primary: #2563eb; --primary-dark: #1d4ed8; --primary-light: #eff6ff;
+      --text: #0f172a; --text-secondary: #475569; --text-muted: #64748b;
+      --border: #e2e8f0; --background: #f8fafc; --white: #ffffff; --success: #15803d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--background); color: var(--text-secondary); font-size: 15px; line-height: 1.8; -webkit-font-smoothing: antialiased; }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { color: var(--primary-dark); text-decoration: underline; }
+    .container { width: 100%; max-width: 1000px; margin: 0 auto; padding: 40px 20px 60px; }
+    .hero { text-align: center; margin-bottom: 40px; padding: 40px 24px; background: var(--white); border: 1px solid var(--border); border-radius: 20px; }
+    .hero-label { display: inline-block; padding: 5px 12px; margin-bottom: 16px; background: var(--primary-light); color: var(--primary); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 30px; }
+    h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.25; font-weight: 800; color: var(--text); letter-spacing: -0.03em; margin-bottom: 16px; }
+    .hero-description { max-width: 700px; margin: 0 auto; font-size: 16px; color: var(--text-secondary); }
+    .trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 30px; }
+    .trust-item { background: var(--background); border: 1px solid var(--border); border-radius: 12px; padding: 16px; text-align: center; }
+    .trust-item strong { display: block; color: var(--text); font-size: 14px; margin-bottom: 4px; }
+    .trust-item span { display: block; color: var(--text-muted); font-size: 12px; line-height: 1.5; }
+    .content-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 30px; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02); }
+    .section-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 22px; }
+    .section-number { flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; background: var(--primary-light); color: var(--primary); font-size: 16px; font-weight: 800; border-radius: 12px; }
+    h2 { font-size: 23px; line-height: 1.4; color: var(--text); font-weight: 700; letter-spacing: -0.02em; }
+    .section-subtitle { color: var(--text-muted); font-size: 13px; margin-top: 4px; }
+    h3 { color: var(--text); font-size: 16px; font-weight: 700; margin: 24px 0 12px; }
+    p { margin-bottom: 16px; }
+    .formula-box { background: var(--primary-light); border: 1px solid #dbeafe; border-radius: 12px; padding: 24px 18px; margin: 20px 0; text-align: center; overflow-x: auto; }
+    .formula { font-family: "Cambria Math", Cambria, Georgia, serif; font-size: clamp(18px, 3vw, 25px); font-weight: 600; color: var(--primary-dark); line-height: 1.8; white-space: nowrap; }
+    .formula-description { font-size: 13px; color: var(--text-muted); margin-top: 10px; margin-bottom: 0; }
+    .variable-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 20px 0; }
+    .variable-item { background: var(--background); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .variable-symbol { display: inline-block; font-family: Georgia, serif; font-size: 18px; font-weight: 700; color: var(--primary); margin-bottom: 5px; }
+    .variable-item p { font-size: 13px; margin: 0; line-height: 1.6; }
+    .note-box { background: #f8fafc; border-left: 4px solid var(--primary); border-radius: 0 8px 8px 0; padding: 16px; margin: 20px 0; font-size: 14px; }
+    .note-box strong { color: var(--text); }
+    .example-box { background: var(--background); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin: 20px 0; }
+    .example-title { color: var(--text); font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+    .example-calculation { font-family: "Cambria Math", Cambria, Georgia, serif; color: var(--primary-dark); font-size: 17px; font-weight: 600; overflow-wrap: anywhere; }
+    .example-result { display: inline-block; background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin-top: 12px; color: var(--success); font-size: 14px; font-weight: 700; }
+    .privacy-card { background: var(--white); border: 1px solid #bbf7d0; border-radius: 16px; padding: 26px; margin-bottom: 24px; }
+    .privacy-card h2 { font-size: 20px; color: var(--success); margin-bottom: 12px; }
+    .privacy-card p { margin-bottom: 0; }
+    .footer { text-align: center; padding: 30px 10px 0; color: var(--text-muted); font-size: 13px; }
+    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; margin-bottom: 16px; }
+    @media (max-width: 640px) {
+      .container { padding: 20px 14px 40px; }
+      .hero { padding: 30px 18px; margin-bottom: 24px; }
+      .trust-grid { grid-template-columns: 1fr; gap: 10px; }
+      .content-card { padding: 22px 18px; margin-bottom: 18px; }
+      .section-header { gap: 12px; }
+      h2 { font-size: 20px; }
+      .variable-list { grid-template-columns: 1fr; }
+      .formula-box { padding: 18px 12px; }
+      .privacy-card { padding: 22px 18px; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Calculation Methodology",
+    "description": "A transparent explanation of the mathematical formulas used by Lihayo Tools for loan amortization, BMI, and percentage calculations.",
+    "url": "https://app.lihayo.com/methodology.html",
+    "publisher": { "@type": "Organization", "name": "Lihayo Tools", "url": "https://app.lihayo.com/" }
+  }
+  </script>
+</head>
+
+<body>
+  <main class="container">
+    <header class="hero">
+      <span class="hero-label">Transparency & Accuracy</span>
+      <h1>Calculation Methodology</h1>
+      <p class="hero-description">
+        At Lihayo Tools, we believe every calculation should be transparent,
+        understandable, and reliable. This page explains the mathematical
+        formulas behind our tools and how we use them to generate results.
+      </p>
+      <div class="trust-grid">
+        <div class="trust-item"><strong>Verified Formulas</strong><span>Mathematical methods reviewed for accuracy</span></div>
+        <div class="trust-item"><strong>100% Client-Side</strong><span>Calculations run directly in your browser</span></div>
+        <div class="trust-item"><strong>Transparent Methods</strong><span>Clear formulas and variable explanations</span></div>
+      </div>
+    </header>
+
+    <section class="content-card">
+      <div class="section-header">
+        <div class="section-number">01</div>
+        <div><h2>Loan Amortization Formula</h2><p class="section-subtitle">Calculate fixed monthly payments for installment loans.</p></div>
+      </div>
+      <p>Our loan calculators use the standard fixed-rate amortization formula to determine the monthly payment required to repay a loan over a specified period. Each payment includes both principal and interest.</p>
+      <div class="formula-box">
+        <div class="formula">M = P × [r(1 + r)<sup>n</sup>] / [(1 + r)<sup>n</sup> − 1]</div>
+        <p class="formula-description">Standard fixed-rate monthly loan payment formula</p>
+      </div>
+      <h3>Variable Definitions</h3>
+      <div class="variable-list">
+        <div class="variable-item"><span class="variable-symbol">M</span><p>The monthly loan payment, including principal and interest.</p></div>
+        <div class="variable-item"><span class="variable-symbol">P</span><p>The original principal amount borrowed.</p></div>
+        <div class="variable-item"><span class="variable-symbol">r</span><p>The monthly interest rate, calculated as the annual interest rate divided by 12.</p></div>
+        <div class="variable-item"><span class="variable-symbol">n</span><p>The total number of monthly payments, calculated as the loan term in years multiplied by 12.</p></div>
+      </div>
+      <h3>Additional Loan Calculations</h3>
+      <div class="formula-box"><div class="formula">Total Payment = M × n</div></div>
+      <div class="formula-box"><div class="formula">Total Interest = (M × n) − P</div></div>
+      <div class="note-box"><strong>Special Case:</strong> When the interest rate is 0%, the monthly payment is calculated as P / n. This avoids division by zero and provides the correct result for interest-free loans.</div>
+      <div class="example-box">
+        <div class="example-title">Example Calculation</div>
+        <p>For a $10,000 loan at a 5% annual interest rate over 5 years:</p>
+        <div class="example-calculation">P = 10,000<br>r = 0.05 / 12<br>n = 5 × 12 = 60</div>
+        <div class="example-result">Estimated Monthly Payment: $188.71</div>
+      </div>
+    </section>
+
+    <section class="content-card">
+      <div class="section-header">
+        <div class="section-number">02</div>
+        <div><h2>Body Mass Index (BMI) Formula</h2><p class="section-subtitle">Calculate BMI using metric or imperial measurements.</p></div>
+      </div>
+      <p>Body Mass Index (BMI) is a numerical value calculated from a person's weight and height. It is commonly used as a screening measure to estimate weight status in adults.</p>
+      <h3>Metric Formula</h3>
+      <div class="formula-box">
+        <div class="formula">BMI = Weight (kg) / Height (m)<sup>2</sup></div>
+        <p class="formula-description">Weight in kilograms divided by height in meters squared</p>
+      </div>
+      <div class="example-box">
+        <div class="example-title">Metric Example</div>
+        <p>A person weighing 70 kg with a height of 1.75 m:</p>
+        <div class="example-calculation">BMI = 70 / (1.75 × 1.75)</div>
+        <div class="example-result">BMI = 22.86</div>
+      </div>
+      <h3>Imperial Formula</h3>
+      <div class="formula-box">
+        <div class="formula">BMI = 703 × Weight (lb) / Height (in)<sup>2</sup></div>
+        <p class="formula-description">Weight in pounds multiplied by 703, divided by height in inches squared</p>
+      </div>
+      <div class="note-box"><strong>Important:</strong> BMI is a screening tool and does not directly measure body fat or distinguish between muscle and fat mass. BMI interpretation may vary by age, sex, and population. It should not be used as a substitute for professional medical assessment.</div>
+    </section>
+
+    <section class="content-card">
+      <div class="section-header">
+        <div class="section-number">03</div>
+        <div><h2>Percentage Calculations</h2><p class="section-subtitle">Calculate percentages, increases, and decreases.</p></div>
+      </div>
+      <p>Percentage calculations express a value as a proportion of 100. Lihayo Tools uses standard arithmetic formulas to calculate percentages and percentage changes.</p>
+      <h3>Calculate X% of Y</h3>
+      <div class="formula-box"><div class="formula">Result = (X / 100) × Y</div></div>
+      <div class="example-box">
+        <div class="example-title">Example</div>
+        <p>Calculate 20% of 150:</p>
+        <div class="example-calculation">Result = (20 / 100) × 150</div>
+        <div class="example-result">Result = 30</div>
+      </div>
+      <h3>Percentage Change</h3>
+      <div class="formula-box"><div class="formula">Percentage Change = [(New Value − Original Value) / Original Value] × 100</div></div>
+      <div class="example-box">
+        <div class="example-title">Example: Percentage Increase</div>
+        <p>A price increases from $80 to $100:</p>
+        <div class="example-calculation">Percentage Change = [(100 − 80) / 80] × 100</div>
+        <div class="example-result">Percentage Change = +25%</div>
+      </div>
+    </section>
+
+    <section class="privacy-card">
+      <h2>Accuracy, Verification, and Privacy</h2>
+      <p>Lihayo Tools is committed to providing reliable and transparent calculations. Our tools are verified for accuracy using established mathematical formulas, test cases, and expected results. We review calculation logic to help ensure that outputs are consistent with the stated methods.<br><br>All calculations run 100% client-side in your browser. The numerical inputs you enter are processed locally by your device and are not sent to our servers for calculation.</p>
+    </section>
+
+    <section class="content-card">
+      <h2 style="font-size:20px;margin-bottom:14px;">Disclaimer</h2>
+      <p style="margin-bottom:0;">The information and calculations provided by Lihayo Tools are for informational and educational purposes only. Although we strive to maintain accuracy, we do not guarantee that every result will be suitable for every individual situation. Financial calculations depend on lender-specific terms, and BMI calculations are not medical diagnoses. Users should verify important results and seek qualified professional advice when appropriate.</p>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+      <p>© <span id="current-year"></span> Lihayo Tools. All rights reserved.</p>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("current-year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
