@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Date Calculator — Days Between Dates &amp; Add or Subtract Days</title>
+<title>Date Calculator 鈥?Days Between Dates &amp; Add or Subtract Days</title>
 <meta name="description" content="Free date calculator. Find the number of days between two dates, or add and subtract days from any date. Instant results, 100% client-side.">
 <script type="application/ld+json">
 {
@@ -12,7 +12,7 @@
     {
       "@type": "WebApplication",
       "name": "Date Calculator",
-      "url": "https://app.lihayo.com/date-calculator/",
+      "url": "https://lihayo.com/date-calculator/",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any",
       "description": "Free date calculator that finds the number of days and weeks between two dates, and adds or subtracts days from a given date. All calculations run locally in the browser.",
@@ -88,7 +88,7 @@
     </div>
     <div class="result">
       <div class="result-label">Difference</div>
-      <div class="result-main dim" id="diffDays">—</div>
+      <div class="result-main dim" id="diffDays">鈥?/div>
       <div class="result-sub" id="diffWeeks"></div>
       <div class="result-sub" id="diffNote"></div>
     </div>
@@ -111,7 +111,7 @@
     </div>
     <div class="result">
       <div class="result-label">Result Date</div>
-      <div class="result-main dim" id="offsetResult">—</div>
+      <div class="result-main dim" id="offsetResult">鈥?/div>
       <div class="result-sub" id="offsetSub"></div>
     </div>
   </section>
@@ -134,7 +134,7 @@
     function formatLongDate(date) { return date.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }); }
     function addDays(date, n) { var dt = new Date(date.getFullYear(), date.getMonth(), date.getDate()); dt.setDate(dt.getDate() + n); return dt; }
     function updateDifference() {
-      diffDays.textContent = '—'; diffDays.classList.add('dim'); diffWeeks.textContent = ''; diffNote.textContent = '';
+      diffDays.textContent = '鈥?; diffDays.classList.add('dim'); diffWeeks.textContent = ''; diffNote.textContent = '';
       if (!diffStart.value || !diffEnd.value) return;
       var start = parseInputValue(diffStart.value), end = parseInputValue(diffEnd.value);
       if (!start || !end) return;
@@ -148,7 +148,7 @@
       if (signedDiff < 0) diffNote.textContent = 'End date is earlier than start date.';
     }
     function updateOffset() {
-      offsetResult.textContent = '—'; offsetResult.classList.add('dim'); offsetSub.textContent = '';
+      offsetResult.textContent = '鈥?; offsetResult.classList.add('dim'); offsetSub.textContent = '';
       if (!offsetStart.value) return;
       var start = parseInputValue(offsetStart.value);
       if (!start) return;

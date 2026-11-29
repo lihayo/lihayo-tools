@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Loan Amortization Calculator – Monthly Schedule | Lihayo</title>
+<title>Loan Amortization Calculator 鈥?Monthly Schedule | Lihayo</title>
 <meta name="description" content="Generate a full loan amortization schedule. See monthly payments, principal, interest breakdown, and remaining balance instantly. 100% free and private.">
-<link rel="canonical" href="https://app.lihayo.com/amortization-calculator/">
+<link rel="canonical" href="https://lihayo.com/amortization-calculator/">
 
 <script type="application/ld+json">
 {
@@ -14,7 +14,7 @@
     {
       "@type": "WebApplication",
       "name": "Loan Amortization Calculator",
-      "url": "https://app.lihayo.com/amortization-calculator/",
+      "url": "https://lihayo.com/amortization-calculator/",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Any",
       "description": "Free loan amortization calculator that generates a full monthly schedule with payment, principal, interest, and remaining balance. Includes a doughnut chart of principal vs interest.",
@@ -48,7 +48,7 @@
           "name": "How is the monthly payment calculated?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The monthly payment is calculated using the standard amortization formula M = P × r × (1 + r)^n / ((1 + r)^n − 1), where P is the principal, r is the monthly interest rate (annual rate divided by 12), and n is the total number of monthly payments."
+            "text": "The monthly payment is calculated using the standard amortization formula M = P 脳 r 脳 (1 + r)^n / ((1 + r)^n 鈭?1), where P is the principal, r is the monthly interest rate (annual rate divided by 12), and n is the total number of monthly payments."
           }
         },
         {
@@ -530,15 +530,15 @@
       <div class="stats">
         <div class="stat primary">
           <div class="stat-label">Monthly Payment</div>
-          <div class="stat-value" id="monthlyValue">—</div>
+          <div class="stat-value" id="monthlyValue">鈥?/div>
         </div>
         <div class="stat">
           <div class="stat-label">Total Interest</div>
-          <div class="stat-value" id="interestValue">—</div>
+          <div class="stat-value" id="interestValue">鈥?/div>
         </div>
         <div class="stat">
           <div class="stat-label">Total Payment</div>
-          <div class="stat-value" id="totalValue">—</div>
+          <div class="stat-value" id="totalValue">鈥?/div>
         </div>
       </div>
 
@@ -586,7 +586,7 @@
       calculator generates a complete month-by-month schedule for any loan amount,
       interest rate, and term, and visualizes the principal-to-interest ratio with a
       doughnut chart. It also shows your monthly payment, total interest, and total
-      repayment at a glance. Everything runs locally in your browser — no signup, no
+      repayment at a glance. Everything runs locally in your browser 鈥?no signup, no
       uploads, no tracking, and no data ever leaves your device.
     </p>
   </div>
@@ -601,7 +601,7 @@
 
     <details>
       <summary>How is the monthly payment calculated?</summary>
-      <p>The monthly payment is calculated using the standard amortization formula M = P × r × (1 + r)^n / ((1 + r)^n − 1), where P is the principal, r is the monthly interest rate (annual rate divided by 12), and n is the total number of monthly payments.</p>
+      <p>The monthly payment is calculated using the standard amortization formula M = P 脳 r 脳 (1 + r)^n / ((1 + r)^n 鈭?1), where P is the principal, r is the monthly interest rate (annual rate divided by 12), and n is the total number of monthly payments.</p>
     </details>
 
     <details>
@@ -645,7 +645,7 @@
     });
 
     function formatMoney(n) {
-      if (!isFinite(n)) return '—';
+      if (!isFinite(n)) return '鈥?;
       return '$' + moneyFormatter.format(n);
     }
 
@@ -684,9 +684,9 @@
     }
 
     function clearResults() {
-      els.monthly.textContent = '—';
-      els.interest.textContent = '—';
-      els.total.textContent = '—';
+      els.monthly.textContent = '鈥?;
+      els.interest.textContent = '鈥?;
+      els.total.textContent = '鈥?;
       els.scheduleBody.innerHTML = '';
     }
 

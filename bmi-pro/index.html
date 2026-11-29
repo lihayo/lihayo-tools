@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>BMI Calculator — No ads, No signup, 100% local</title>
+<title>BMI Calculator 鈥?No ads, No signup, 100% local</title>
 <style>
   :root {
     --ink: #0f172a;
@@ -34,7 +34,7 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* 修改了这里的布局，让主体和 SEO 文本能上下排列 */
+  /* 淇敼浜嗚繖閲岀殑甯冨眬锛岃涓讳綋鍜?SEO 鏂囨湰鑳戒笂涓嬫帓鍒?*/
   body {
     display: flex;
     flex-direction: column;
@@ -45,7 +45,7 @@
   .app {
     width: 100%;
     max-width: 460px;
-    margin-top: 5vh; /* 顶部留白 */
+    margin-top: 5vh; /* 椤堕儴鐣欑櫧 */
     padding: 32px 28px 26px;
     background: #ffffff;
     border-radius: 24px;
@@ -392,7 +392,7 @@
 
   <section class="result" aria-live="polite">
     <div class="bmi-row">
-      <div class="bmi-value" id="bmiValue">—</div>
+      <div class="bmi-value" id="bmiValue">鈥?/div>
       <div class="bmi-category empty" id="bmiCategory">Enter your details</div>
     </div>
 
@@ -417,7 +417,7 @@
 
 </main>
 
-<!-- 👇 SEO 文本完美插入在这里 👇 -->
+<!-- 馃憞 SEO 鏂囨湰瀹岀編鎻掑叆鍦ㄨ繖閲?馃憞 -->
 <div style="max-width: 800px; margin: 40px auto; padding: 20px; color: #555; line-height: 1.6; background: #ffffff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.02);">
   <h2>About BMI</h2>
   <p>
@@ -430,7 +430,7 @@
     This calculator runs 100% client-side in your browser. Unlike traditional online tools that send your height and weight to a remote server, everything here is computed locally on your own device. Your personal measurements are never uploaded, stored, or shared, making this a safer and more private way to check your BMI.
   </p>
 </div>
-<!-- 👆 SEO 文本插入结束 👆 -->
+<!-- 馃憜 SEO 鏂囨湰鎻掑叆缁撴潫 馃憜 -->
 
 <script>
   (function () {
@@ -503,7 +503,7 @@
     }
 
     function setEmptyState(message) {
-      els.bmiValue.textContent = '—';
+      els.bmiValue.textContent = '鈥?;
       els.bmiValue.style.color = '#94a3b8';
       els.bmiCategory.textContent = message;
       els.bmiCategory.className = 'bmi-category empty';

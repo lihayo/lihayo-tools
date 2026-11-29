@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>APR Calculator — Estimate Your True Annual Percentage Rate</title>
+<title>APR Calculator 鈥?Estimate Your True Annual Percentage Rate</title>
 <meta name="description" content="Free APR calculator. Estimate the true annual percentage rate of your loan by entering the loan amount, term, and monthly payment. 100% private.">
-<link rel="canonical" href="https://app.lihayo.com/apr-calculator/">
+<link rel="canonical" href="https://lihayo.com/apr-calculator/">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -13,7 +13,7 @@
     {
       "@type": "WebApplication",
       "name": "APR Calculator",
-      "url": "https://app.lihayo.com/apr-calculator/",
+      "url": "https://lihayo.com/apr-calculator/",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Any",
       "description": "A free APR calculator to find the true cost of a loan based on the principal, term, and monthly payment.",
@@ -63,7 +63,7 @@
 </head>
 <body>
 <div class="app">
-  <a class="back-link" href="https://app.lihayo.com/">&larr; Back to Lihayo Tools</a>
+  <a class="back-link" href="https://lihayo.com/">&larr; Back to Lihayo Tools</a>
   <h1>APR Calculator</h1>
   <p class="sub">Estimate the true annual percentage rate of your loan.</p>
   <div class="card">
@@ -81,7 +81,7 @@
     </div>
     <div class="result">
       <div class="result-label">Estimated APR</div>
-      <div class="result-value" id="aprValue">—</div>
+      <div class="result-value" id="aprValue">鈥?/div>
     </div>
   </div>
 </div>
@@ -102,9 +102,9 @@
   <details><summary>How is APR different from interest rate?</summary><p>The interest rate only covers the principal, while APR includes both interest and any additional fees charged by the lender.</p></details>
   <h2 style="margin-top:24px; font-size:18px;">Related Tools</h2>
   <p>
-    <a href="https://app.lihayo.com/loan/">General Loan Calculator</a> &middot;
-    <a href="https://app.lihayo.com/dti-calculator/">DTI Calculator</a> &middot;
-    <a href="https://app.lihayo.com/">All Tools</a>
+    <a href="https://lihayo.com/loan/">General Loan Calculator</a> &middot;
+    <a href="https://lihayo.com/dti-calculator/">DTI Calculator</a> &middot;
+    <a href="https://lihayo.com/">All Tools</a>
   </p>
 </div>
 <script>
@@ -120,7 +120,7 @@
       var M = parseFloat(paymentInput.value);
 
       if (isNaN(P) || P <= 0 || isNaN(n) || n <= 0 || isNaN(M) || M <= 0) {
-        aprValue.textContent = '—';
+        aprValue.textContent = '鈥?;
         return;
       }
 
@@ -134,7 +134,7 @@
       }
 
       if (r <= 0 || !isFinite(r)) {
-        aprValue.textContent = '—';
+        aprValue.textContent = '鈥?;
         return;
       }
 

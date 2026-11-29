@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Auto Loan Calculator — Estimate Your Monthly Car Payment</title>
+<title>Auto Loan Calculator 鈥?Estimate Your Monthly Car Payment</title>
 <meta name="description" content="Free auto loan calculator. Estimate your monthly car payment by entering the vehicle price, down payment, trade-in value, interest rate, and term. 100% private.">
-<link rel="canonical" href="https://app.lihayo.com/auto-loan-calculator/">
+<link rel="canonical" href="https://lihayo.com/auto-loan-calculator/">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -13,7 +13,7 @@
     {
       "@type": "WebApplication",
       "name": "Auto Loan Calculator",
-      "url": "https://app.lihayo.com/auto-loan-calculator/",
+      "url": "https://lihayo.com/auto-loan-calculator/",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Any",
       "description": "A free auto loan calculator to estimate monthly car payments based on vehicle price, down payment, and loan term.",
@@ -84,7 +84,7 @@
 <body>
 <div class="app">
   <header>
-    <a class="back-link" href="https://app.lihayo.com/">&larr; Back to Lihayo Tools</a>
+    <a class="back-link" href="https://lihayo.com/">&larr; Back to Lihayo Tools</a>
     <h1>Auto Loan Calculator</h1>
     <p class="sub">Estimate your monthly car payment based on vehicle price, down payment, and terms.</p>
     <div class="privacy-badge">
@@ -123,15 +123,15 @@
       <div class="results-grid">
         <div class="result-item main">
           <span class="label">Monthly Payment</span>
-          <span class="value" id="monthly">$—</span>
+          <span class="value" id="monthly">$鈥?/span>
         </div>
         <div class="result-item">
           <span class="label">Total Interest</span>
-          <span class="value" id="interest">$—</span>
+          <span class="value" id="interest">$鈥?/span>
         </div>
         <div class="result-item">
           <span class="label">Total Loan Amount</span>
-          <span class="value" id="total">$—</span>
+          <span class="value" id="total">$鈥?/span>
         </div>
       </div>
     </div>
@@ -155,10 +155,10 @@
   <details><summary>Does a larger down payment lower my monthly payment?</summary><p>Yes. A larger down payment reduces the principal amount you need to borrow, which directly lowers your monthly payment and the total interest you will pay.</p></details>
   <h2 style="margin-top:24px; font-size:18px; color:var(--ink);">Related Tools</h2>
   <p>
-    <a href="https://app.lihayo.com/loan/">General Loan Calculator</a> &middot;
-    <a href="https://app.lihayo.com/dti-calculator/">DTI Calculator</a> &middot;
-    <a href="https://app.lihayo.com/apr-calculator/">APR Calculator</a> &middot;
-    <a href="https://app.lihayo.com/">All Tools</a>
+    <a href="https://lihayo.com/loan/">General Loan Calculator</a> &middot;
+    <a href="https://lihayo.com/dti-calculator/">DTI Calculator</a> &middot;
+    <a href="https://lihayo.com/apr-calculator/">APR Calculator</a> &middot;
+    <a href="https://lihayo.com/">All Tools</a>
   </p>
 </div>
 
@@ -181,9 +181,9 @@
       var rate = parseFloat(rateIn.value);
       
       if (isNaN(price) || isNaN(down) || isNaN(rate) || price <= 0 || down < 0 || rate < 0) {
-        monthlyEl.textContent = '$—';
-        interestEl.textContent = '$—';
-        totalEl.textContent = '$—';
+        monthlyEl.textContent = '$鈥?;
+        interestEl.textContent = '$鈥?;
+        totalEl.textContent = '$鈥?;
         return;
       }
 

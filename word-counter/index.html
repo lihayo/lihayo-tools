@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -7,12 +7,12 @@
   <title>Word Counter & Text Statistics Tool | Lihayo Tools</title>
   <meta name="description" content="Free online Word Counter and Text Statistics tool. Instantly count words, characters, sentences, paragraphs, and estimated reading time. Supports English, Chinese, Japanese, Korean, and multilingual text. 100% private and client-side.">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://app.lihayo.com/word-counter/">
+  <link rel="canonical" href="https://lihayo.com/word-counter/">
 
   <meta property="og:title" content="Word Counter & Text Statistics | Lihayo Tools">
   <meta property="og:description" content="Count words, characters, sentences, paragraphs, and reading time instantly. Private, free, and multilingual.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://app.lihayo.com/word-counter/">
+  <meta property="og:url" content="https://lihayo.com/word-counter/">
   <meta property="og:site_name" content="Lihayo Tools">
 
   <style>
@@ -317,7 +317,7 @@
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Word Counter & Text Statistics",
-    "url": "https://app.lihayo.com/word-counter/",
+    "url": "https://lihayo.com/word-counter/",
     "description": "A free online word counter and text statistics tool that counts words, characters, sentences, paragraphs, and estimated reading time. Supports English and CJK languages. All processing occurs locally in the browser.",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Any",
@@ -584,7 +584,7 @@
       </div>
 
       <p>
-        © <span id="current-year"></span> Lihayo Tools. All rights reserved.
+        漏 <span id="current-year"></span> Lihayo Tools. All rights reserved.
       </p>
     </footer>
 
@@ -605,8 +605,8 @@
       const clearButton = document.getElementById("clear-btn");
 
       const CJK_GLOBAL_REGEX = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/gu;
-      const NON_CJK_WORD_REGEX = /[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu;
-      const SENTENCE_END_REGEX = /[.!?。！？]+(?:["'’”»)\]}]+)?/gu;
+      const NON_CJK_WORD_REGEX = /[\p{L}\p{N}]+(?:['鈥橽-][\p{L}\p{N}]+)*/gu;
+      const SENTENCE_END_REGEX = /[.!?銆傦紒锛焆+(?:["'鈥欌€澛?\]}]+)?/gu;
 
       function countWords(text) {
         if (!text.trim()) return 0;

@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Debt-to-Income (DTI) Calculator — Check Your Loan Eligibility</title>
+<title>Debt-to-Income (DTI) Calculator 鈥?Check Your Loan Eligibility</title>
 <meta name="description" content="Free DTI calculator. Calculate your debt-to-income ratio instantly to see if you qualify for a mortgage or personal loan. 100% private.">
-<link rel="canonical" href="https://app.lihayo.com/dti-calculator/">
+<link rel="canonical" href="https://lihayo.com/dti-calculator/">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -13,7 +13,7 @@
     {
       "@type": "WebApplication",
       "name": "DTI Calculator",
-      "url": "https://app.lihayo.com/dti-calculator/",
+      "url": "https://lihayo.com/dti-calculator/",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Any",
       "description": "A free Debt-to-Income ratio calculator. Determine your DTI to see your loan eligibility.",
@@ -78,7 +78,7 @@
 <body>
 <div class="app">
   <header>
-    <a class="back-link" href="https://app.lihayo.com/">&larr; Back to Lihayo Tools</a>
+    <a class="back-link" href="https://lihayo.com/">&larr; Back to Lihayo Tools</a>
     <h1>DTI Calculator</h1>
     <p class="sub">Calculate your Debt-to-Income ratio to see if you qualify for a loan.</p>
   </header>
@@ -95,7 +95,7 @@
     </div>
     <div class="results">
       <div class="result-label">Your DTI Ratio</div>
-      <div class="result-value" id="dtiValue">—</div>
+      <div class="result-value" id="dtiValue">鈥?/div>
       <div class="diagnosis" id="diagnosis" style="display:none;"></div>
     </div>
   </main>
@@ -119,9 +119,9 @@
   <details><summary>What counts as debt?</summary><p>Include mortgage or rent, auto loans, student loans, minimum credit card payments, and personal loans.</p></details>
   <h2 style="margin-top:28px;padding-top:20px;border-top:1px solid #eef2f7;font-size:18px;color:var(--ink);">Related Tools</h2>
   <p>
-    <a href="https://app.lihayo.com/loan/">General Loan Calculator</a> &middot;
-    <a href="https://app.lihayo.com/50000-loan-calculator/">$50,000 Loan Calculator</a> &middot;
-    <a href="https://app.lihayo.com/">All Tools</a>
+    <a href="https://lihayo.com/loan/">General Loan Calculator</a> &middot;
+    <a href="https://lihayo.com/50000-loan-calculator/">$50,000 Loan Calculator</a> &middot;
+    <a href="https://lihayo.com/">All Tools</a>
   </p>
 </div>
 <script>
@@ -136,7 +136,7 @@
       var debt = parseFloat(debtInput.value);
       
       if (isNaN(income) || income <= 0 || isNaN(debt) || debt < 0) {
-        dtiValueEl.textContent = '—';
+        dtiValueEl.textContent = '鈥?;
         diagnosisEl.style.display = 'none';
         return;
       }

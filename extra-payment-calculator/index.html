@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Extra Payment Calculator – Save Interest &amp; Pay Off Early | Lihayo</title>
+<title>Extra Payment Calculator 鈥?Save Interest &amp; Pay Off Early | Lihayo</title>
 <meta name="description" content="See how extra monthly payments shorten your loan term and save you thousands in interest. Free, private, and ad-free.">
-<link rel="canonical" href="https://app.lihayo.com/extra-payment-calculator/">
+<link rel="canonical" href="https://lihayo.com/extra-payment-calculator/">
 
 <script type="application/ld+json">
 {
@@ -14,7 +14,7 @@
     {
       "@type": "WebApplication",
       "name": "Extra Payment Calculator",
-      "url": "https://app.lihayo.com/extra-payment-calculator/",
+      "url": "https://lihayo.com/extra-payment-calculator/",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Any",
       "description": "Calculate how much interest and time you can save by making extra monthly payments on a loan. Includes a side-by-side balance comparison chart.",
@@ -498,17 +498,17 @@
     <div class="stats-row">
       <div class="stat highlight">
         <div class="stat-label">New Payoff Time (Months)</div>
-        <div class="stat-value" id="newMonths">—</div>
+        <div class="stat-value" id="newMonths">鈥?/div>
         <div class="stat-note" id="newMonthsNote"></div>
       </div>
       <div class="stat savings">
         <div class="stat-label">Interest Saved</div>
-        <div class="stat-value" id="interestSaved">—</div>
+        <div class="stat-value" id="interestSaved">鈥?/div>
         <div class="stat-note" id="interestSavedNote"></div>
       </div>
       <div class="stat savings">
         <div class="stat-label">Time Saved</div>
-        <div class="stat-value" id="timeSaved">—</div>
+        <div class="stat-value" id="timeSaved">鈥?/div>
         <div class="stat-note" id="timeSavedNote"></div>
       </div>
     </div>
@@ -545,7 +545,7 @@
       further. This calculator lets you enter a loan amount, interest rate, term, and
       an extra monthly payment, then shows your new payoff time, total interest saved,
       and how many months you cut from the loan. The side-by-side balance chart makes
-      the difference easy to see at a glance. Everything runs 100% in your browser —
+      the difference easy to see at a glance. Everything runs 100% in your browser 鈥?
       no signup, no uploads, no tracking, and your financial data never leaves your
       device.
     </p>
@@ -622,12 +622,12 @@
     });
 
     function formatMoney(n) {
-      if (!isFinite(n)) return '—';
+      if (!isFinite(n)) return '鈥?;
       return '$' + moneyFmt.format(n);
     }
 
     function formatMoneyShort(n) {
-      if (!isFinite(n)) return '—';
+      if (!isFinite(n)) return '鈥?;
       return '$' + moneyShortFmt.format(n);
     }
 
@@ -658,11 +658,11 @@
     }
 
     function clearResults() {
-      els.newMonths.textContent = '—';
+      els.newMonths.textContent = '鈥?;
       els.newMonthsNote.textContent = '';
-      els.interestSaved.textContent = '—';
+      els.interestSaved.textContent = '鈥?;
       els.interestSavedNote.textContent = '';
-      els.timeSaved.textContent = '—';
+      els.timeSaved.textContent = '鈥?;
       els.timeSavedNote.textContent = '';
     }
 

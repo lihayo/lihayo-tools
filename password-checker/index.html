@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Password Strength Checker</title>
 
-<!-- Bing 验证代码 -->
+<!-- Bing 楠岃瘉浠ｇ爜 -->
 <meta name="msvalidate.01" content="60C5C7848CA7C84FCDA6E93B0D2B5D55" />
 
 <style>
@@ -272,7 +272,7 @@
   <div class="strength">
     <div class="strength-head">
       <span class="strength-title">Strength</span>
-      <span class="strength-value" id="strengthValue" aria-live="polite">—</span>
+      <span class="strength-value" id="strengthValue" aria-live="polite">鈥?/span>
     </div>
     <div class="bars" aria-hidden="true">
       <span class="bar"></span>
@@ -289,19 +289,19 @@
     </li>
     <li data-rule="lower">
       <span class="check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-      <span>Lowercase letter (a–z)</span>
+      <span>Lowercase letter (a鈥搝)</span>
     </li>
     <li data-rule="upper">
       <span class="check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-      <span>Uppercase letter (A–Z)</span>
+      <span>Uppercase letter (A鈥揨)</span>
     </li>
     <li data-rule="number">
       <span class="check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-      <span>Number (0–9)</span>
+      <span>Number (0鈥?)</span>
     </li>
     <li data-rule="symbol">
       <span class="check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-      <span>Special character (!@#$…)</span>
+      <span>Special character (!@#$鈥?</span>
     </li>
   </ul>
 </main>
@@ -324,7 +324,7 @@
   };
 
   const LEVELS = [
-    { label: "—",           color: "#94a3b8", segments: 0 },
+    { label: "鈥?,           color: "#94a3b8", segments: 0 },
     { label: "Weak",        color: "#ef4444", segments: 1 },
     { label: "Medium",      color: "#f59e0b", segments: 2 },
     { label: "Strong",      color: "#84cc16", segments: 3 },
