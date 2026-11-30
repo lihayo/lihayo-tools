@@ -105,7 +105,7 @@
       </div>
       <p>Our loan calculators use the standard fixed-rate amortization formula to determine the monthly payment required to repay a loan over a specified period. Each payment includes both principal and interest.</p>
       <div class="formula-box">
-        <div class="formula">M = P 脳 [r(1 + r)<sup>n</sup>] / [(1 + r)<sup>n</sup> 鈭?1]</div>
+        <div class="formula">M = P × [r(1 + r)<sup>n</sup>] / [(1 + r)<sup>n</sup> −1]</div>
         <p class="formula-description">Standard fixed-rate monthly loan payment formula</p>
       </div>
       <h3>Variable Definitions</h3>
@@ -116,13 +116,13 @@
         <div class="variable-item"><span class="variable-symbol">n</span><p>The total number of monthly payments, calculated as the loan term in years multiplied by 12.</p></div>
       </div>
       <h3>Additional Loan Calculations</h3>
-      <div class="formula-box"><div class="formula">Total Payment = M 脳 n</div></div>
-      <div class="formula-box"><div class="formula">Total Interest = (M 脳 n) 鈭?P</div></div>
+      <div class="formula-box"><div class="formula">Total Payment = M × n</div></div>
+      <div class="formula-box"><div class="formula">Total Interest = (M × n) −P</div></div>
       <div class="note-box"><strong>Special Case:</strong> When the interest rate is 0%, the monthly payment is calculated as P / n. This avoids division by zero and provides the correct result for interest-free loans.</div>
       <div class="example-box">
         <div class="example-title">Example Calculation</div>
         <p>For a $10,000 loan at a 5% annual interest rate over 5 years:</p>
-        <div class="example-calculation">P = 10,000<br>r = 0.05 / 12<br>n = 5 脳 12 = 60</div>
+        <div class="example-calculation">P = 10,000<br>r = 0.05 / 12<br>n = 5 × 12 = 60</div>
         <div class="example-result">Estimated Monthly Payment: $188.71</div>
       </div>
     </section>
@@ -141,12 +141,12 @@
       <div class="example-box">
         <div class="example-title">Metric Example</div>
         <p>A person weighing 70 kg with a height of 1.75 m:</p>
-        <div class="example-calculation">BMI = 70 / (1.75 脳 1.75)</div>
+        <div class="example-calculation">BMI = 70 / (1.75 × 1.75)</div>
         <div class="example-result">BMI = 22.86</div>
       </div>
       <h3>Imperial Formula</h3>
       <div class="formula-box">
-        <div class="formula">BMI = 703 脳 Weight (lb) / Height (in)<sup>2</sup></div>
+        <div class="formula">BMI = 703 × Weight (lb) / Height (in)<sup>2</sup></div>
         <p class="formula-description">Weight in pounds multiplied by 703, divided by height in inches squared</p>
       </div>
       <div class="note-box"><strong>Important:</strong> BMI is a screening tool and does not directly measure body fat or distinguish between muscle and fat mass. BMI interpretation may vary by age, sex, and population. It should not be used as a substitute for professional medical assessment.</div>
@@ -159,19 +159,19 @@
       </div>
       <p>Percentage calculations express a value as a proportion of 100. Lihayo Tools uses standard arithmetic formulas to calculate percentages and percentage changes.</p>
       <h3>Calculate X% of Y</h3>
-      <div class="formula-box"><div class="formula">Result = (X / 100) 脳 Y</div></div>
+      <div class="formula-box"><div class="formula">Result = (X / 100) × Y</div></div>
       <div class="example-box">
         <div class="example-title">Example</div>
         <p>Calculate 20% of 150:</p>
-        <div class="example-calculation">Result = (20 / 100) 脳 150</div>
+        <div class="example-calculation">Result = (20 / 100) × 150</div>
         <div class="example-result">Result = 30</div>
       </div>
       <h3>Percentage Change</h3>
-      <div class="formula-box"><div class="formula">Percentage Change = [(New Value 鈭?Original Value) / Original Value] 脳 100</div></div>
+      <div class="formula-box"><div class="formula">Percentage Change = [(New Value −Original Value) / Original Value] × 100</div></div>
       <div class="example-box">
         <div class="example-title">Example: Percentage Increase</div>
         <p>A price increases from $80 to $100:</p>
-        <div class="example-calculation">Percentage Change = [(100 鈭?80) / 80] 脳 100</div>
+        <div class="example-calculation">Percentage Change = [(100 −80) / 80] × 100</div>
         <div class="example-result">Percentage Change = +25%</div>
       </div>
     </section>
@@ -192,7 +192,7 @@
         <a href="/privacy.html">Privacy Policy</a>
         <a href="/terms.html">Terms of Service</a>
       </div>
-      <p>漏 <span id="current-year"></span> Lihayo Tools. All rights reserved.</p>
+      <p>© <span id="current-year"></span> Lihayo Tools. All rights reserved.</p>
     </footer>
   </main>
 
