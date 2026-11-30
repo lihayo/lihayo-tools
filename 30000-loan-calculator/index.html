@@ -528,7 +528,21 @@
     interestEl.textContent = money.format(totalInterest);
     totalEl.textContent = money.format(totalPaid);
     if (errorEl) errorEl.textContent = '';
-    renderChart(principal, totalInterest);
+    try {
+      renderChart(principal, totalInterest);
+    } catch (chartError) {
+      if (chartCanvas) {
+        chartCanvas.hidden = true;
+        var note = chartCanvas.parentNode.querySelector('.chart-fallback');
+        if (!note) {
+          note = document.createElement('p');
+          note.className = 'chart-fallback';
+          note.setAttribute('role', 'status');
+          note.textContent = 'The chart is unavailable, but the payment results and schedule are still calculated.';
+          chartCanvas.parentNode.appendChild(note);
+        }
+      }
+    }
   }
 
   termButtons.forEach(function (button) {
