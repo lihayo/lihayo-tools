@@ -57,6 +57,11 @@ The default `main` branch remains unchanged. This PR is still a draft, has not b
 
 ## 4A. Financial and health content accuracy
 
+- Updated Auto Loan visible content and FAQs to match the actual principal formula (price minus down payment and trade-in), clarified excluded taxes/fees/insurance, and renamed the output to Total Repayment.
+- Added direction validation to Percentage Increase/Decrease, plus positive-original-value checks, so the selected operation matches the values entered.
+- Removed unsupported credit-score minimum/approval tiers from the loan pages and replaced them with lender- and product-specific explanations. The DTI tool and loan content no longer present fixed ratios as universal approval cutoffs.
+- Added `noindex,follow` to the 404 page and the iframe embed page, which are not intended as search landing pages.
+
 - Removed unsupported universal credit-score minimums and approval bands from the $10k, $15k, $20k, $25k, $30k, $50k, and $100k loan content. Pages now explain that eligibility and pricing depend on lender, product, income, credit history, debts, loan purpose, collateral, and terms.
 - Reworked DTI content to avoid presenting 36% or 43% as universal lender approval cutoffs. The DTI calculator's ranges are explicitly educational. Where 43% remains in worked examples, it is described as a hypothetical arithmetic marker rather than a universal underwriting threshold. See the [CFPB explanation of DTI](https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/) and its [Qualified Mortgage rule explanation](https://www.consumerfinance.gov/rules-policy/final-rules/qualified-mortgage-definition-under-truth-in-lending-act-regulation-z-general-qm-loan-definition/).
 - Corrected the $100,000 affordability example: a $1,980 monthly payment divided by a hypothetical 43% share equals approximately $4,605 gross monthly income (about $55,256 per year) before other monthly debts. It is not described as an approval threshold.
@@ -68,7 +73,7 @@ The default `main` branch remains unchanged. This PR is still a draft, has not b
 
 ## 5. Files changed
 
-The current branch comparison against `main` shows 34 changed files:
+The current branch comparison against `main` shows 36 changed files:
 
 ```text
 10000-loan-calculator/index.html
@@ -77,6 +82,7 @@ The current branch comparison against `main` shows 34 changed files:
 20000-loan-calculator/index.html
 25000-loan-calculator/index.html
 30000-loan-calculator/index.html
+404.html
 50000-loan-calculator/index.html
 amortization-calculator/index.html
 apr-calculator/index.html
@@ -86,6 +92,7 @@ boat-loan-calculator/index.html
 compound-interest/index.html
 date-calculator/index.html
 dti-calculator/index.html
+embed/index.html
 expense-tracker/index.html
 hourly-to-salary/index.html
 ideal-weight-women/index.html
@@ -112,7 +119,8 @@ AUDIT-REMEDIATION-REPORT-2026-11-30.md
 ### Source-level checks
 
 - Re-fetched modified files from the remediation branch to confirm the saved source.
-- Parsed the inline JavaScript in all **36 HTML files** in the repository using the JavaScript runtime. All script blocks passed syntax construction; JSON-LD blocks were excluded from JavaScript parsing.
+- Parsed inline JavaScript in all **36 HTML files** in the repository using the JavaScript runtime. All script blocks passed syntax construction; JSON-LD blocks were checked separately as JSON where present.
+- Rechecked the final modified pages after the latest credit-score, DTI, health, and percentage-calculator copy/code changes; no known mojibake markers or malformed result-placeholder closing tags remained.
 - Re-scanned result placeholders for the missing HTML closing-tag pattern introduced by the corrupted source; the affected placeholders were corrected.
 - Confirmed the four formerly incomplete loan pages contain calculation scripts and the expected result and amortization-table elements.
 - Confirmed the Boat Loan page now has complete closing HTML and working calculation code.
@@ -140,6 +148,7 @@ These are script-execution tests against simulated DOM elements in the JavaScrip
 - Date Calculator: February 28, 2024 to March 1, 2024 is 2 days; adding 1 day to February 28 returns February 29, 2024; decimal offsets are rejected.
 - DTI examples: $1,500 monthly debt against $5,000 income returns 30.0%; $2,200 returns 44.0%. Loan pages no longer present credit-score or DTI cutoffs as universal approval rules. The $100k page's 43% example is explicitly hypothetical and states about $4,605 gross monthly income (about $55,256 annually) for a $1,980 payment, before other debts.
 - Percentage Calculator: a 10% increase from 100 to 110 returns 10%; a decrease from 150 to 100 returns 33.33%; reversed directions and zero/negative original values are rejected.
+- Final syntax and markup recheck: all 36 HTML files parsed; no known corrupted-symbol lines or broken placeholder closing tags were found in that pass.
 - TDEE page: age boundaries are 19–78; user-facing labels use REE and describe the 500 kcal subtraction as illustrative, not individualized.
 - Ideal Weight: 5 ft 4 in produces an illustrative 50.2–61.4 kg band derived from the formula estimate; the page discloses the ±10% band is tool-defined.
 - Ideal Weight: 5 ft 4 in produces a Robinson reference range of approximately 50.2–61.4 kg without requesting an age that the formula does not use.
@@ -153,7 +162,7 @@ The annual-rate comparison tables and term comparison tables on the $25,000, $30
 - Table headings now say **Annual Rate** rather than APR, because these examples use the interest rate only and do not include lender fees.
 - Updated repeated FAQ/JSON-LD and body copy where it contained older hand-rounded examples.
 - Recalculated term-to-term interest differences and rate-sensitivity statements.
-- Corrected the $100,000 DTI illustration: a $1,980 monthly payment is about 43% of $4,605 gross monthly income (about $55,256 annually) before counting other monthly debts. Actual DTI includes all qualifying monthly debt payments.
+- Corrected the $100,000 DTI illustration: a $1,980 monthly payment equals a hypothetical 43% of about $4,605 gross monthly income (about $55,256 annually) before counting other monthly debts. The page labels this as arithmetic only, not a lender cutoff.
 - Corrected the $25,000 down-payment example: an additional $1,000 down reduces the payment by about $20 per month and interest by about $188 over five years at 7%.
 
 ## 7. Not yet verified
