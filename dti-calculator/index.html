@@ -97,6 +97,7 @@
       <div class="result-label">Your DTI Ratio</div>
       <div class="result-value" id="dtiValue">—</div>
       <div class="diagnosis" id="diagnosis" style="display:none;"></div>
+      <p class="hint" style="margin:12px 0 0;color:#64748b;font-size:12px;line-height:1.55;">These ranges are general educational guidelines, not lender approval rules. Requirements vary by loan type, lender, and your overall financial profile.</p>
     </div>
   </main>
 </div>
@@ -148,13 +149,13 @@
       diagnosisEl.className = 'diagnosis';
 
       if (dti <= 36) {
-        diagnosisEl.textContent = 'Excellent. Lenders view this as a very healthy DTI.';
+        diagnosisEl.textContent = 'Lower DTI. A lower ratio generally leaves more income available for other expenses.';
         diagnosisEl.classList.add('diag-excellent');
       } else if (dti <= 43) {
-        diagnosisEl.textContent = 'Fair. You may still qualify, but it limits your loan options.';
+        diagnosisEl.textContent = 'Moderate DTI. Some lenders may still consider an application, depending on other factors.';
         diagnosisEl.classList.add('diag-fair');
       } else {
-        diagnosisEl.textContent = 'High Risk. It will be difficult to qualify for a new loan.';
+        diagnosisEl.textContent = 'Higher DTI. This may limit borrowing options, but requirements vary by loan type and lender.';
         diagnosisEl.classList.add('diag-poor');
       }
     }
