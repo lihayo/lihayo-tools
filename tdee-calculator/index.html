@@ -365,7 +365,7 @@
     <div class="field">
       <label for="age">Age</label>
       <div class="input-wrap">
-        <input id="age" type="number" inputmode="numeric" min="15" max="100" step="1" placeholder="30" autocomplete="off">
+        <input id="age" type="number" inputmode="numeric" min="19" max="78" step="1" placeholder="30" autocomplete="off">
         <span class="unit">yrs</span>
       </div>
     </div>
@@ -452,7 +452,7 @@
 
       <div class="stat-label">Fat loss target</div>
       <div class="stat-value accent"><span id="deficitVal">—</span><span class="stat-unit">kcal</span></div>
-      <div class="stat-desc">About 500 kcal below TDEE for roughly 0.5 kg (1 lb) of loss per week</div>
+      <div class="stat-desc">Illustrative target: about 500 kcal below estimated TDEE; not individualized</div>
 
       <div class="stat-foot" id="statFoot"></div>
     </section>
@@ -466,15 +466,12 @@
       your body burns in a day, combining your Basal Metabolic Rate (BMR) with
       all physical activity. BMR represents the energy your body needs at rest
       to maintain vital functions such as breathing, circulation, and cell
-      repair. This calculator estimates BMR using the Mifflin-St Jeor equation,
-      then multiplies it by an activity factor to produce your TDEE.
+      repair. This calculator estimates resting energy expenditure using the Mifflin-St Jeor equation,
+      then multiplies it by an activity factor to estimate TDEE. The original equation was derived from healthy adults aged 19–78; it is an estimate, not a direct measurement. <a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener noreferrer">Read the original study</a>.
     </p>
     <p>
       Fat loss requires a calorie deficit: consuming fewer calories than your
-      TDEE so the body draws on stored energy. A deficit of roughly 500
-      calories per day typically supports steady, sustainable progress without
-      extreme restriction. Larger deficits are harder to maintain and can
-      compromise energy, muscle mass, and overall health. Because health data
+      TDEE so the body draws on stored energy. The target shown here subtracts a fixed 500 calories per day as a general example, not a personalized nutrition prescription. Your needs can differ, and larger deficits may affect energy, muscle mass, and health. Do not rely on this estimate as medical or dietary advice; seek guidance from a qualified clinician or registered dietitian when you have health concerns. Because health data
       is sensitive, this calculator runs 100% client-side in your browser —
       nothing is uploaded or stored on a server, so your information stays
       private on your own device.
@@ -512,7 +509,7 @@
     };
 
     var LIMITS = {
-      age:      { min: 15, max: 100 },
+      age:      { min: 19, max: 78 },
       heightM:  { min: 1.0, max: 2.3 },
       weightKg: { min: 25, max: 300 }
     };
@@ -582,7 +579,7 @@
         return { message: 'Please enter your age.', el: els.age };
       }
       if (age < LIMITS.age.min || age > LIMITS.age.max) {
-        return { message: 'Please enter an age between 15 and 100.', el: els.age };
+        return { message: 'Please enter an age between 19 and 78 for this estimate.', el: els.age };
       }
 
       if (heightM === null || heightM <= 0) {
@@ -593,7 +590,7 @@
       }
       if (heightM < LIMITS.heightM.min || heightM > LIMITS.heightM.max) {
         return {
-          message: 'Height is outside the expected range (100—30 cm / about 3 ft 3 in —7 ft 7 in).',
+          message: 'Height is outside the expected range (100–230 cm / about 3 ft 3 in–7 ft 7 in).',
           el: state.unit === 'metric' ? els.heightCm : els.heightFt
         };
       }
@@ -606,7 +603,7 @@
       }
       if (weightKg < LIMITS.weightKg.min || weightKg > LIMITS.weightKg.max) {
         return {
-          message: 'Weight is outside the expected range (25—00 kg / 55—60 lbs).',
+          message: 'Weight is outside the expected range (25–300 kg / about 55–661 lbs).',
           el: state.unit === 'metric' ? els.weightKg : els.weightLbs
         };
       }
