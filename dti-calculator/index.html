@@ -136,7 +136,7 @@
       var debt = parseFloat(debtInput.value);
       
       if (isNaN(income) || income <= 0 || isNaN(debt) || debt < 0) {
-        dtiValueEl.textContent = '—;
+        dtiValueEl.textContent = '—';
         diagnosisEl.style.display = 'none';
         return;
       }
