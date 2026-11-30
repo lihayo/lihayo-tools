@@ -131,6 +131,16 @@ These are script-execution tests against simulated DOM elements in the JavaScrip
 - Password Generator: when secure browser randomness is simulated as unavailable, the page displays an error and does not return a password.
 - Hourly to Salary: $20/hour at 40 regular hours for 52 paid weeks returns $41,600 annualized; 5 overtime hours at 1.5x returns $49,400; invalid combined hours and fractional paid weeks are rejected.
 
+### Static loan examples reconciled
+
+The annual-rate comparison tables and term comparison tables on the $25,000, $30,000, $50,000, and $100,000 pages were recalculated with the same fixed-rate amortization formula used by the interactive calculators. Amounts in those tables are rounded to the nearest whole dollar, consistently across monthly payment, total interest, and total repayment.
+
+- Table headings now say **Annual Rate** rather than APR, because these examples use the interest rate only and do not include lender fees.
+- Updated repeated FAQ/JSON-LD and body copy where it contained older hand-rounded examples.
+- Recalculated term-to-term interest differences and rate-sensitivity statements.
+- Corrected the $100,000 DTI illustration: a $1,980 monthly payment is about 43% of $4,605 gross monthly income (about $55,256 annually) before counting other monthly debts. Actual DTI includes all qualifying monthly debt payments.
+- Corrected the $25,000 down-payment example: an additional $1,000 down reduces the payment by about $20 per month and interest by about $188 over five years at 7%.
+
 ## 7. Not yet verified
 
 No full real-browser or production testing has been performed yet. The following remain open:
