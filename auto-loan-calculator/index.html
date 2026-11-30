@@ -106,6 +106,10 @@
         <div class="input-wrap has-prefix"><span class="prefix">$</span><input id="down" type="number" value="5000" step="500"></div>
       </div>
       <div class="field">
+        <label for="tradeIn">Trade-In Value</label>
+        <div class="input-wrap has-prefix"><span class="prefix">$</span><input id="tradeIn" type="number" value="0" min="0" step="500"></div>
+      </div>
+      <div class="field">
         <label for="rate">Interest Rate (Annual)</label>
         <div class="input-wrap has-suffix"><input id="rate" type="number" value="6.5" step="0.1"><span class="suffix">%</span></div>
       </div>
@@ -164,67 +168,54 @@
 
 <script>
   (function () {
+    'use strict';
     var priceIn = document.getElementById('price');
     var downIn = document.getElementById('down');
+    var tradeIn = document.getElementById('tradeIn');
     var rateIn = document.getElementById('rate');
-    var termBtns = document.querySelectorAll('[data-term]');
+    var termBtns = Array.prototype.slice.call(document.querySelectorAll('[data-term]'));
     var monthlyEl = document.getElementById('monthly');
     var interestEl = document.getElementById('interest');
     var totalEl = document.getElementById('total');
-    
     var termMonths = 36;
     var formatter = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 });
-
     function calculate() {
-      var price = parseFloat(priceIn.value);
-      var down = parseFloat(downIn.value);
-      var rate = parseFloat(rateIn.value);
-      
-      if (isNaN(price) || isNaN(down) || isNaN(rate) || price <= 0 || down < 0 || rate < 0) {
-        monthlyEl.textContent = '$鈥?;
-        interestEl.textContent = '$鈥?;
-        totalEl.textContent = '$鈥?;
+      var price = Number(priceIn.value), down = Number(downIn.value);
+      var trade = Number(tradeIn.value), rate = Number(rateIn.value);
+      if (![price, down, trade, rate].every(Number.isFinite) || price <= 0 ||
+          down < 0 || trade < 0 || rate < 0 || rate > 100 || down + trade > price ||
+          !Number.isInteger(termMonths) || termMonths < 1) {
+        monthlyEl.textContent = '—';
+        interestEl.textContent = '—';
+        totalEl.textContent = '—';
         return;
       }
-
-      var principal = price - down;
-      if (principal <= 0) {
-        monthlyEl.textContent = '$0.00';
-        interestEl.textContent = '$0.00';
-        totalEl.textContent = '$0.00';
-        return;
+      var principal = price - down - trade;
+      var monthlyRate = rate / 1200;
+      var payment = principal === 0 ? 0 : monthlyRate === 0 ? principal / termMonths :
+        principal * monthlyRate / (1 - Math.pow(1 + monthlyRate, -termMonths));
+      var balance = principal, totalPaid = 0, totalInterest = 0;
+      for (var month = 0; month < termMonths && balance > 0.000001; month++) {
+        var interest = balance * monthlyRate;
+        var actualPayment = Math.min(payment, balance + interest);
+        totalPaid += actualPayment;
+        totalInterest += interest;
+        balance = Math.max(0, balance - (actualPayment - interest));
       }
-
-      var monthlyRate = rate / 100 / 12;
-      var payment = 0;
-      
-      if (monthlyRate === 0) {
-        payment = principal / termMonths;
-      } else {
-        var factor = Math.pow(1 + monthlyRate, termMonths);
-        payment = principal * monthlyRate * factor / (factor - 1);
-      }
-
-      var totalLoan = payment * termMonths;
-      var totalInterest = totalLoan - principal;
-
       monthlyEl.textContent = formatter.format(payment);
       interestEl.textContent = formatter.format(totalInterest);
-      totalEl.textContent = formatter.format(totalLoan);
+      totalEl.textContent = formatter.format(totalPaid);
     }
-
-    termBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        termMonths = parseInt(btn.getAttribute('data-term'), 10);
-        termBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+    termBtns.forEach(function (button) {
+      button.addEventListener('click', function () {
+        termMonths = Number(button.getAttribute('data-term'));
+        termBtns.forEach(function (other) { other.classList.toggle('active', other === button); });
         calculate();
       });
     });
-
-    [priceIn, downIn, rateIn].forEach(function (el) {
-      el.addEventListener('input', calculate);
+    [priceIn, downIn, tradeIn, rateIn].forEach(function (input) {
+      input.addEventListener('input', calculate);
     });
-
     calculate();
   })();
 </script>
