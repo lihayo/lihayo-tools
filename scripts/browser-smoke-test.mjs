@@ -1,0 +1,178 @@
+import http from "node:http";
+import { readFile } from "node:fs/promises";
+import { resolve, extname, sep } from "node:path";
+import { chromium } from "playwright";
+
+const ROOT = process.cwd();
+const PORT = 4173;
+const ORIGIN = `http://127.0.0.1:${PORT}`;
+const failures = [];
+let passed = 0;
+
+function assert(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+async function startServer() {
+  const server = http.createServer(async (request, response) => {
+    try {
+      const url = new URL(request.url || "/", ORIGIN);
+      let relativePath = decodeURIComponent(url.pathname).replace(/^\/+/, "");
+      if (!relativePath || relativePath.endsWith("/")) relativePath += "index.html";
+      const file = resolve(ROOT, relativePath);
+      if (file !== ROOT && !file.startsWith(ROOT + sep)) {
+        response.writeHead(403);
+        response.end("Forbidden");
+        return;
+      }
+      const body = await readFile(file);
+      const extension = extname(file).toLowerCase();
+      const contentType = extension === ".html" ? "text/html; charset=utf-8" :
+        extension === ".css" ? "text/css; charset=utf-8" :
+        extension === ".js" ? "text/javascript; charset=utf-8" :
+        "application/octet-stream";
+      response.writeHead(200, { "content-type": contentType, "cache-control": "no-store" });
+      response.end(body);
+    } catch (error) {
+      response.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
+      response.end("Not found");
+    }
+  });
+  await new Promise((resolveListen, reject) => {
+    server.once("error", reject);
+    server.listen(PORT, "127.0.0.1", resolveListen);
+  });
+  return server;
+}
+
+async function withPage(browser, path, callback) {
+  const page = await browser.newPage();
+  const pageErrors = [];
+  page.on("pageerror", error => pageErrors.push(error.message));
+  // Deliberately block Chart.js to verify calculations remain functional without the optional chart.
+  await page.route("https://cdn.jsdelivr.net/**", route => route.abort());
+  await page.goto(ORIGIN + path, { waitUntil: "domcontentloaded" });
+  try {
+    await callback(page);
+    assert(pageErrors.length === 0, "Unhandled page error: " + pageErrors.join("; "));
+  } finally {
+    await page.close();
+  }
+}
+
+async function test(name, callback) {
+  try {
+    await callback();
+    passed++;
+    console.log("PASS " + name);
+  } catch (error) {
+    failures.push({ name, message: error.message });
+    console.error("FAIL " + name + ": " + error.message);
+  }
+}
+
+const server = await startServer();
+let browser;
+try {
+  browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
+
+  await test("Preset loan calculator calculates at 7% and 0% without Chart.js", async () => {
+    await withPage(browser, "/25000-loan-calculator/", async page => {
+      assert((await page.locator("#monthlyValue").innerText()).includes("$495.03"), "Expected the $25,000 / 7% / 5-year payment");
+      assert(await page.locator("#amortBody tr").count() === 60, "Expected 60 amortization rows");
+      assert(await page.locator(".chart-fallback").isVisible(), "Expected an unavailable-chart message");
+      await page.locator("#rate").fill("0");
+      assert((await page.locator("#monthlyValue").innerText()).includes("$416.67"), "Expected zero-rate payment of $416.67");
+      assert(await page.locator("#amortBody tr").count() === 60, "Zero-rate schedule should still contain 60 rows");
+    });
+  });
+
+  await test("APR solver handles a 30% round trip and 0% rate", async () => {
+    await withPage(browser, "/apr-calculator/", async page => {
+      await page.locator("#amount").fill("20000");
+      await page.locator("#months").fill("60");
+      await page.locator("#payment").fill("647.07");
+      assert((await page.locator("#aprValue").innerText()).trim() === "30.00%", "Expected APR solver to return 30.00%");
+      await page.locator("#payment").fill("333.33");
+      assert((await page.locator("#aprValue").innerText()).trim() === "0.00%", "Expected zero-rate output");
+    });
+  });
+
+  await test("Auto loan deducts trade-in from financed principal", async () => {
+    await withPage(browser, "/auto-loan-calculator/", async page => {
+      await page.locator("#tradeIn").fill("2000");
+      assert((await page.locator("#monthly").innerText()).includes("$704.93"), "Expected monthly payment after $2,000 trade-in");
+    });
+  });
+
+  await test("Boat loan calculates trade-in and preserves payment when Chart.js is blocked", async () => {
+    await withPage(browser, "/boat-loan-calculator/", async page => {
+      assert((await page.locator("#financed").innerText()).includes("$30,000.00"), "Expected default financed principal of $30,000");
+      await page.locator("#tradeIn").fill("2500");
+      assert((await page.locator("#financed").innerText()).includes("$27,500.00"), "Expected principal after trade-in");
+      assert((await page.locator("#monthlyPayment").innerText()).includes("$326.43"), "Expected payment after trade-in");
+      assert(await page.locator("#chartFallback").isVisible(), "Expected chart fallback message");
+    });
+  });
+
+  await test("Word Counter handles English and CJK text", async () => {
+    await withPage(browser, "/word-counter/", async page => {
+      await page.locator("#text-input").fill("Hello world. 你好。");
+      assert((await page.locator("#word-count").innerText()).trim() === "4", "Expected 4 words");
+      assert((await page.locator("#char-with-spaces").innerText()).trim() === "16", "Expected 16 characters including spaces");
+      assert((await page.locator("#char-without-spaces").innerText()).trim() === "14", "Expected 14 characters excluding spaces");
+      assert((await page.locator("#sentence-count").innerText()).trim() === "2", "Expected 2 sentences");
+    });
+  });
+
+  await test("BMI classification uses the unrounded value at the 25.0 boundary", async () => {
+    await withPage(browser, "/bmi-pro/", async page => {
+      await page.locator("#heightCm").fill("160");
+      await page.locator("#weightKg").fill("63.9");
+      assert((await page.locator("#bmiValue").innerText()).trim() === "25.0", "Expected displayed BMI 25.0");
+      assert((await page.locator("#bmiCategory").innerText()).trim() === "Normal", "63.9 kg at 160 cm should remain Normal");
+      await page.locator("#weightKg").fill("64");
+      assert((await page.locator("#bmiCategory").innerText()).trim() === "Overweight", "64 kg at 160 cm should be Overweight");
+    });
+  });
+
+  await test("Date Calculator handles leap day and rejects decimal offsets", async () => {
+    await withPage(browser, "/date-calculator/", async page => {
+      await page.locator("#diffStart").fill("2024-02-28");
+      await page.locator("#diffEnd").fill("2024-03-01");
+      assert((await page.locator("#diffDays").innerText()).includes("2 days"), "Expected a 2-day difference across leap day");
+      await page.locator("#offsetStart").fill("2024-02-28");
+      await page.locator("#offsetDays").fill("1");
+      assert((await page.locator("#offsetResult").innerText()).includes("February 29, 2024"), "Expected leap day result");
+      await page.locator("#offsetDays").fill("1.5");
+      assert((await page.locator("#offsetResult").innerText()).trim() === "—", "Decimal day offsets should be rejected");
+    });
+  });
+
+  await test("General loan calculator keeps the schedule working without Chart.js", async () => {
+    await withPage(browser, "/loan/", async page => {
+      await page.locator("#interestRate").fill("0");
+      assert((await page.locator("#monthlyPayment").innerText()).includes("$166.67"), "Expected zero-rate payment for $10,000 over five years");
+      assert(await page.locator("#amortizationTable tbody tr").count() === 60, "Expected 60 schedule rows");
+      assert(await page.locator(".chart-fallback").isVisible(), "Expected chart fallback message");
+    });
+  });
+
+  await test("Embedded loan calculator validates inputs and works without Chart.js", async () => {
+    await withPage(browser, "/embed/", async page => {
+      assert(await page.locator("h1").count() === 1, "Expected a single H1");
+      await page.locator("#interestRate").fill("0");
+      assert((await page.locator("#monthlyPayment").innerText()).includes("$166.67"), "Expected zero-rate embedded payment");
+      assert(await page.locator("#chartFallback").isVisible(), "Expected chart fallback message");
+      await page.locator("#interestRate").fill("-1");
+      assert((await page.locator("#calcError").innerText()).includes("between 0% and 100%"), "Expected invalid-rate error");
+    });
+  });
+
+} finally {
+  if (browser) await browser.close();
+  await new Promise(resolveClose => server.close(resolveClose));
+}
+
+console.log(`\\nBrowser smoke tests: ${passed} passed, ${failures.length} failed.`);
+if (failures.length) process.exitCode = 1;
