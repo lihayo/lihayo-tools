@@ -8,11 +8,13 @@
 
 ## 1. Executive summary
 
-A static source audit identified broken or incomplete calculators, damaged JavaScript regular expressions, incorrect or misleading calculation descriptions, corrupted visible text, and inconsistencies in privacy and AI crawler documentation.
+The remediation branch now changes **33 website files** (31 HTML pages plus `llms.txt` and `sitemap.xml`) and this report, for **34 changed files total** against `main`.
 
-The remediation branch now changes **31 website files**, plus this report (**32 changed files total** in the comparison against `main`). The default `main` branch has not been changed. Nothing has been merged or deployed to the production website.
+The work has expanded beyond the initial calculator repairs to include site-wide encoding and HTML corrections, browser-storage disclosures, SEO metadata, and a complete JavaScript syntax sweep across the repository's HTML pages.
 
-## 2. Critical calculator repairs
+The default `main` branch remains unchanged. This PR is still a draft, has not been merged, and has not triggered a production deployment.
+
+## 2. Critical calculator and tool repairs
 
 | Page | Finding | Change |
 |---|---|---|
@@ -21,33 +23,41 @@ The remediation branch now changes **31 website files**, plus this report (**32 
 | `50000-loan-calculator/index.html` | Inputs and result layout had no working calculation engine | Added live fixed-rate payment calculation, input validation, amortization rows, and chart fallback |
 | `100000-loan-calculator/index.html` | Inputs and result layout had no working calculation engine | Added live fixed-rate payment calculation, input validation, amortization rows, and chart fallback |
 | `boat-loan-calculator/index.html` | Source file was truncated and had no working calculator logic | Rebuilt as a complete responsive page with down payment, trade-in, payment, interest, total repayment, input validation, and optional chart |
-| `word-counter/index.html` | Malformed Unicode regular expression could stop the page script from parsing | Replaced corrupted word and sentence matching patterns |
-| `apr-calculator/index.html` | Newton-Raphson solver could fail to converge or return invalid results; output could be mistaken for fee-inclusive APR | Replaced with bounded bisection, added zero-rate and invalid-payment handling, renamed the result as an annual interest-rate estimate, and disclosed that fees are excluded |
-| `auto-loan-calculator/index.html` | Trade-in was referenced in page content but absent from the UI and calculation | Added trade-in input and deducted it from the financed principal; added validation |
-| `bmi-pro/index.html` | BMI category and visual marker used a rounded value near classification thresholds | Category and marker now use the unrounded BMI; only the displayed value is rounded |
+| `word-counter/index.html` | Damaged Unicode regular expression could stop the page script from parsing | Replaced corrupted word and sentence matching patterns |
+| `apr-calculator/index.html` | Newton-Raphson solver could fail to converge or return invalid results; output could be mistaken for fee-inclusive APR | Replaced with bounded bisection; handles zero-rate and unpayable-payment cases; renamed the result as an annual interest-rate estimate; disclosed that lender fees are excluded |
+| `auto-loan-calculator/index.html` | Trade-in was referenced in page content but absent from the UI and calculation | Added trade-in input and deducted it from financed principal; added range and over-financing validation |
+| `bmi-pro/index.html` | BMI category and visual marker used a rounded value near thresholds; direct metre conversion could produce a floating-point boundary error | Classifies the unrounded BMI and uses the equivalent centimetre-based formula to avoid the 24.999999999... vs 25 boundary error |
 | `date-calculator/index.html` | Day offsets accepted decimal values although the control represents whole days | Enforced finite, non-negative integer offsets |
-| `loan/index.html` | Chart.js failure could interrupt the following amortization-table generation | Isolated chart errors so the table generation continues; added a visible chart-unavailable message |
-| `password/index.html` | Password generator silently fell back to `Math.random()` when secure randomness was unavailable | Removed the insecure fallback and display an error instead of generating a weakly-random password |
+| `loan/index.html` | Chart.js failure could interrupt amortization-table generation | Isolated chart failures so the schedule still generates; added a visible chart-unavailable message |
+| `amortization-calculator/index.html` | A Chart.js initialization error could prevent the schedule from being generated; placeholder strings had broken quotes and closing tags | Added chart error isolation and corrected the affected JavaScript strings and result markup |
+| `hourly-to-salary/index.html` | Damaged placeholders stopped the script from parsing; unpaid-week and overtime labels/validation were ambiguous | Repaired JavaScript strings and visible text; renamed regular hours; enforced whole paid weeks, a 1–5 overtime multiplier, and a 168-hour combined weekly limit; clarified annual-average weekly figures |
+| `dti-calculator/index.html` | DTI result labels could be mistaken for universal lender approval categories | Reworded results as lower, moderate, and higher DTI guidance, with a note that lender requirements vary |
+| `ideal-weight-women/index.html` | The page required age even though the Robinson equation in the code only uses height | Removed the unused age input and age validation; explained that the displayed range is a height-based reference, not a medical target |
+| `password/index.html` | Generator silently fell back to `Math.random()` when secure randomness was unavailable | Removed the insecure fallback; the page now displays an error instead of generating an insecure password |
+| `password-checker/index.html` | Strength score could be mistaken for an actual breach or entropy check | Added a disclosure that the indicator is a basic rule-based estimate and does not check breach databases or calculate true entropy |
+| `text-case/index.html` | Very little explanatory content | Added concise instructions describing the four supported conversions |
+| `expense-tracker/index.html` | Browser storage behavior was not sufficiently explained on the tool page | Added a visible note explaining local browser storage, device/browser scope, and deletion behavior |
 
-## 3. Content, encoding, and privacy corrections
+## 3. Encoding and markup corrections
 
-- Cleaned corrupted punctuation, mathematical symbols, titles, empty-state placeholders, and comments in the loan, mortgage, amortization, compound-interest, DTI, BMI, date, TDEE, dog-age, ideal-weight, text-case, QR, password, and word-counter pages.
-- Replaced the damaged home-improvement cost/resale-recovery table on the $50,000 loan page with a qualitative caution. The original numeric ranges were corrupted and did not have a clearly attributable source in the page.
-- Repaired the credit-score range labels on the $25,000 and $30,000 loan pages so the score tiers are readable.
-- Updated the Privacy Policy to disclose that the Daily Expense Tracker stores expense names and amounts in browser local storage on the same device/browser.
+- Repaired corrupted symbols, titles, output placeholders, mathematical operators, and comments across the loan, mortgage, amortization, compound-interest, DTI, BMI, date, TDEE, dog-age, ideal-weight, Hourly to Salary, Percentage, Text Case, QR, Password, and Word Counter pages.
+- Restored missing closing-tag brackets in result placeholders such as `</div>` and `</span>` across multiple calculators.
+- Replaced the damaged home-improvement cost/resale-value table on the $50,000 loan page with a qualitative caution. The original numeric ranges were corrupted and did not have a clearly attributable source in the page.
+
+## 4. Privacy, legal, and search documentation
+
+- Updated the Privacy Policy to disclose that the Daily Expense Tracker saves expense names and amounts in browser local storage on the same device/browser.
 - Updated the Terms of Service to remove overly broad claims that every interaction is purely local and that no data is stored anywhere; added an explanation of the local expense storage behavior and a canonical URL.
-- Repaired corrupted symbols on the methodology page.
-
-## 4. Search and AI crawler documentation
-
-- Rewrote `llms.txt` to use the site's canonical `https://lihayo.com/` domain rather than the inconsistent `app.lihayo.com` host.
-- Expanded `llms.txt` to describe the 23 tools currently linked from the homepage directory, and added accurate notes about local browser storage and third-party services.
-- Updated sitemap `lastmod` dates for the 23 entries affected by this remediation branch. The homepage directory itself was not changed.
-- Did not add unlisted tools such as the Daily Expense Tracker to the homepage or sitemap in this pass; they need a separate decision about whether they should become public directory tools.
+- Repaired mathematical symbols in the Calculation Methodology page.
+- Added unique meta descriptions and canonical URLs to pages that were missing them, including the Password Strength Checker, Text Case Converter, Expense Tracker, Labrador Age Calculator, Ideal Weight Calculator, BMI Calculator, QR Code Generator, Password Generator, TDEE Calculator, Date Calculator, Mortgage Calculator, Compound Interest Calculator, and Hourly to Salary Calculator.
+- Corrected the Hourly to Salary and Percentage Calculator titles.
+- Rewrote `llms.txt` to use canonical `https://lihayo.com/` URLs rather than the inconsistent `app.lihayo.com` host, and to describe the 23 tools actually listed in the homepage directory.
+- Updated sitemap `lastmod` dates for the 23 tool entries affected by this remediation.
+- Cross-checked the 23 homepage ItemList URLs against the sitemap and `llms.txt`: no missing or extra tool URLs were found.
 
 ## 5. Files changed
 
-The branch comparison against `main` currently shows 32 changed files:
+The current branch comparison against `main` shows 34 changed files:
 
 ```text
 10000-loan-calculator/index.html
@@ -66,6 +76,7 @@ compound-interest/index.html
 date-calculator/index.html
 dti-calculator/index.html
 expense-tracker/index.html
+hourly-to-salary/index.html
 ideal-weight-women/index.html
 lab-age/index.html
 llms.txt
@@ -74,6 +85,7 @@ methodology.html
 mortgage-calculator/index.html
 password-checker/index.html
 password/index.html
+percentage-calculator/index.html
 privacy.html
 qr-code/index.html
 sitemap.xml
@@ -86,39 +98,59 @@ AUDIT-REMEDIATION-REPORT-2026-11-30.md
 
 ## 6. Verification completed
 
-The checks below are static/source checks, not browser QA:
+### Source-level checks
 
 - Re-fetched modified files from the remediation branch to confirm the saved source.
+- Parsed the inline JavaScript in all **36 HTML files** in the repository using the JavaScript runtime. All script blocks passed syntax construction; JSON-LD blocks were excluded from JavaScript parsing.
+- Re-scanned result placeholders for the missing HTML closing-tag pattern introduced by the corrupted source; the affected placeholders were corrected.
 - Confirmed the four formerly incomplete loan pages contain calculation scripts and the expected result and amortization-table elements.
 - Confirmed the Boat Loan page now has complete closing HTML and working calculation code.
-- Confirmed the Word Counter's replacement Unicode regular expressions construct successfully in JavaScript.
-- Confirmed the APR solver uses a bounded bisection search rather than the old Newton-Raphson loop.
-- Confirmed the Auto Loan page includes and calculates the trade-in value.
-- Confirmed the general Loan Calculator catches chart failures before continuing to generate the amortization schedule.
-- Confirmed the password generator no longer contains a `Math.random()` fallback.
-- Re-scanned the previously identified damaged pages for the known encoding-corruption character patterns; those checked pages no longer contain the identified mojibake sequences.
-- Confirmed the AI crawler file uses the canonical main-site domain and the sitemap's changed entries use the current remediation date.
+- Confirmed the APR solver uses bounded bisection rather than the old Newton-Raphson loop.
+- Confirmed the Auto Loan page includes and calculates trade-in value.
+- Confirmed the general Loan Calculator and Amortization Calculator continue generating their repayment schedules when chart initialization is deliberately made to throw in the test harness.
+- Confirmed the Password Generator no longer contains a `Math.random()` fallback.
+
+### Mock-DOM execution and calculation checks
+
+These are script-execution tests against simulated DOM elements in the JavaScript runtime. They are useful functional checks, but they are **not a substitute for real-browser QA**.
+
+- Loan calculators at 7% over 60 months:
+  - $25,000: monthly $495.03; interest $4,701.80; total $29,701.80.
+  - $30,000: monthly $594.04; interest $5,642.16; total $35,642.16.
+  - $50,000: monthly $990.06; interest $9,403.60; total $59,403.60.
+  - $100,000: monthly $1,980.12; interest $18,807.19; total $118,807.19.
+- The same loan calculators at 0% interest return zero interest and principal divided by 60 months.
+- APR round-trip: a $20,000, 60-month payment derived from a 30% annual rate is solved back to 30.00%.
+- Auto Loan example: $30,000 price, $5,000 down, $2,000 trade-in, 6.5%, 36 months produces a $704.93 monthly payment.
+- Boat Loan example: $35,000 price, $5,000 down, $2,500 trade-in, 7.5%, 10 years produces $27,500 financed and a $326.43 monthly payment.
+- Word Counter: the text `Hello world. 你好。` returns 4 words, 16 characters with spaces, 14 without spaces, 2 sentences, and 1 paragraph under the tool's documented character-based CJK counting rule.
+- BMI boundary: 63.9 kg at 160 cm displays 25.0 and remains Normal; 64 kg at 160 cm displays 25.0 and is categorized as Overweight.
+- Date Calculator: February 28, 2024 to March 1, 2024 is 2 days; adding 1 day to February 28 returns February 29, 2024; decimal offsets are rejected.
+- DTI examples: $1,500 monthly debt against $5,000 income returns 30.0%; $2,200 returns 44.0%.
+- Ideal Weight: 5 ft 4 in produces a Robinson reference range of approximately 50.2–61.4 kg without requesting an age that the formula does not use.
+- Password Generator: when secure browser randomness is simulated as unavailable, the page displays an error and does not return a password.
+- Hourly to Salary: $20/hour at 40 regular hours for 52 paid weeks returns $41,600 annualized; 5 overtime hours at 1.5x returns $49,400; invalid combined hours and fractional paid weeks are rejected.
 
 ## 7. Not yet verified
 
-No full browser or production testing has been performed yet. The following remain open:
+No full real-browser or production testing has been performed yet. The following remain open:
 
-1. Desktop and mobile interaction testing in a real browser.
-2. Actual browser execution tests for default values, 0% interest, boundary values, and invalid inputs across the affected calculators.
-3. Chart.js success and failure behavior in Chrome, Safari, Firefox, and Edge.
-4. Visual layout, accessibility, keyboard navigation, and screen-reader testing.
-5. Validation of structured data, canonical URLs, and sitemap behavior with search-engine testing tools.
+1. Actual desktop and mobile rendering and interaction in Chrome, Safari, Firefox, and Edge.
+2. Actual browser Chart.js loading/failure behavior on the live page.
+3. Full keyboard navigation, focus behavior, and screen-reader testing.
+4. Testing of external CDN/library availability and clipboard permissions in real browser security contexts.
+5. Validation of structured data using Google's Rich Results Test or Schema Markup Validator.
 6. Live production comparison after an explicitly approved deployment.
 7. Legal review of the Privacy Policy and Terms of Service for the operator's actual jurisdiction and third-party arrangements.
 
 ## 8. Production and AdSense safety
 
 - `main` remains unchanged.
-- The branch is not merged.
+- The pull request is a draft and has not been merged.
 - Cloudflare Pages deployment has not been triggered by this work.
-- Existing affiliate links have not been broadly removed or expanded in this pass. Their presence in source code does not establish that they are approved for AdSense.
-- Do not merge or deploy this branch until browser QA is complete and the current AdSense/affiliate strategy has been reviewed.
+- Existing affiliate modules were not broadly expanded. Their presence in source code does not establish that they are approved for AdSense.
+- Do not merge or deploy this branch until browser QA and the current AdSense/affiliate placement decision are complete.
 
 ## 9. Next work
 
-The next remediation pass should focus on browser-based tests, remaining thin-content and metadata gaps, source-backed factual claims on financial pages, and a final AdSense readiness review. Any further code changes should remain on the remediation branch until verified.
+The next pass should focus on real-browser tests, source verification for factual claims on financial pages, remaining content-quality and accessibility gaps, and a final AdSense readiness review. Keep further code changes on the remediation branch until verified.
