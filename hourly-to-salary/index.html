@@ -567,7 +567,7 @@
       }
 
       if (invalid) {
-        errorEl.textContent = 'Please enter valid numbers. Hours must be 0–168, weeks 1–52, and multiplier at least 1.';
+        errorEl.textContent = 'Please enter valid numbers. Regular plus overtime hours cannot exceed 168 per week; paid weeks must be 1–52; the overtime multiplier must be 1–5.';
         setResultsEmpty();
         return;
       }
