@@ -54,6 +54,8 @@ The default `main` branch remains unchanged. This PR is still a draft, has not b
 - Rewrote `llms.txt` to use canonical `https://lihayo.com/` URLs rather than the inconsistent `app.lihayo.com` host, and to describe the 23 tools actually listed in the homepage directory.
 - Updated sitemap `lastmod` dates for the 23 tool entries affected by this remediation.
 - Cross-checked the 23 homepage ItemList URLs against the sitemap and `llms.txt`: no missing or extra tool URLs were found.
+- AdSense consent management: a repository search found no `googlefc`, `__tcfapi`, Funding Choices, or IAB TCF CMP integration markers. The homepage source contains the AdSense loader, but the account-level AdSense Privacy & messaging configuration was not inspected. Before serving personalized ads to users in the EEA, UK, or Switzerland, the publisher must use a Google-certified CMP integrated with IAB TCF. Google's built-in European regulations message is one possible option. See [Google's publisher CMP requirements](https://support.google.com/adsense/answer/13554116) and [CMP setup guidance](https://support.google.com/adsense/answer/7670013).
+
 
 ## 4A. Financial and health content accuracy
 
@@ -176,6 +178,7 @@ No full real-browser or production testing has been performed yet. The following
 5. Validation of structured data using Google's Rich Results Test or Schema Markup Validator.
 6. Live production comparison after an explicitly approved deployment.
 7. Legal review of the Privacy Policy and Terms of Service for the operator's actual jurisdiction and third-party arrangements.
+8. Confirm the AdSense account uses a Google-certified TCF CMP for EEA/UK/Swiss personalized ad requests. Repository source did not show an integration marker; the account-level Privacy & messaging settings remain unverified.
 
 ## 8. Production and AdSense safety
 
