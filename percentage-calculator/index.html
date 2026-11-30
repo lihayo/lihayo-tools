@@ -596,6 +596,10 @@ function calculate(modeIndex, x, y) {
         throw new Error("The original value cannot be zero.");
       }
 
+      if (y < x) {
+        throw new Error("The new value is lower than the original value. Use Percentage Decrease instead.");
+      }
+
       const result = ((y - x) / x) * 100;
 
       return {
@@ -613,6 +617,10 @@ function calculate(modeIndex, x, y) {
     case 3: {
       if (x === 0) {
         throw new Error("The original value cannot be zero.");
+      }
+
+      if (y > x) {
+        throw new Error("The new value is higher than the original value. Use Percentage Increase instead.");
       }
 
       const result = ((x - y) / x) * 100;
