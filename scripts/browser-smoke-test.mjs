@@ -78,6 +78,7 @@ try {
 
   await test("Preset loan calculator calculates at 7% and 0% without Chart.js", async () => {
     await withPage(browser, "/25000-loan-calculator/", async page => {
+      await page.locator("#rate").fill("7");
       assert((await page.locator("#monthlyValue").innerText()).includes("$495.03"), "Expected the $25,000 / 7% / 5-year payment");
       assert(await page.locator("#amortBody tr").count() === 60, "Expected 60 amortization rows");
       assert(await page.locator(".chart-fallback").isVisible(), "Expected an unavailable-chart message");
