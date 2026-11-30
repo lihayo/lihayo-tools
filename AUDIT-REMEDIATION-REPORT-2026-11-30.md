@@ -75,7 +75,7 @@ The default `main` branch remains unchanged. This PR is still a draft, has not b
 
 ## 5. Files changed
 
-The current branch comparison against `main` shows 38 changed files:
+The current branch comparison against `main` shows 39 changed files:
 
 ```text
 .github/workflows/site-quality.yml
