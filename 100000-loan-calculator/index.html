@@ -379,6 +379,152 @@
   </p>
   <p style="font-size: 12.5px; color: #94a3b8;">Written by the Lihayo Tools Team. Last updated: November 17, 2026. See our <a href="https://lihayo.com/methodology/">methodology</a> for how these figures are calculated.</p>
 </div>
+
+<script>
+(function () {
+  'use strict';
+  var amountEl = document.getElementById('amount');
+  var rateEl = document.getElementById('rate');
+  var errorEl = document.getElementById('error');
+  var monthlyEl = document.getElementById('monthlyValue');
+  var interestEl = document.getElementById('interestValue');
+  var totalEl = document.getElementById('totalValue');
+  var tableBody = document.getElementById('amortBody');
+  var termButtons = Array.prototype.slice.call(document.querySelectorAll('[data-term]'));
+  var chartCanvas = document.getElementById('loanChart');
+  var chart = null;
+  var selectedYears = Number((termButtons.find(function (button) { return button.classList.contains('active'); }) || termButtons[0]).getAttribute('data-term'));
+  var money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  function clearResults(message) {
+    monthlyEl.textContent = '—';
+    interestEl.textContent = '—';
+    totalEl.textContent = '—';
+    tableBody.innerHTML = '';
+    if (errorEl) errorEl.textContent = message || '';
+    if (chart) { chart.destroy(); chart = null; }
+  }
+
+  function monthlyPayment(principal, annualRate, months) {
+    var rate = annualRate / 1200;
+    if (rate === 0) return principal / months;
+    var factor = Math.pow(1 + rate, months);
+    return principal * rate * factor / (factor - 1);
+  }
+
+  function renderChart(principal, interest) {
+    if (!chartCanvas) return;
+    if (typeof window.Chart !== 'function') {
+      var note = chartCanvas.parentNode.querySelector('.chart-fallback');
+      if (!note) {
+        note = document.createElement('p');
+        note.className = 'chart-fallback';
+        note.textContent = 'The chart is unavailable, but the payment results and schedule are still calculated.';
+        note.setAttribute('role', 'status');
+        chartCanvas.parentNode.appendChild(note);
+      }
+      chartCanvas.hidden = true;
+      return;
+    }
+    chartCanvas.hidden = false;
+    var data = [principal, interest];
+    if (chart) {
+      chart.data.datasets[0].data = data;
+      chart.update();
+      return;
+    }
+    chart = new window.Chart(chartCanvas.getContext('2d'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Principal', 'Interest'],
+        datasets: [{ data: data, backgroundColor: ['#2563eb', '#f59e0b'], borderWidth: 0 }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom' } }
+      }
+    });
+  }
+
+  function calculate() {
+    var principal = Number(amountEl.value);
+    var annualRate = Number(rateEl.value);
+    var months = selectedYears * 12;
+
+    if (amountEl.value.trim() === '' || !Number.isFinite(principal) || principal <= 0) {
+      clearResults('Please enter a loan amount greater than zero.');
+      amountEl.classList.add('invalid');
+      return;
+    }
+    if (rateEl.value.trim() === '' || !Number.isFinite(annualRate) || annualRate < 0 || annualRate > 100) {
+      clearResults('Please enter an annual interest rate from 0% to 100%.');
+      rateEl.classList.add('invalid');
+      return;
+    }
+    amountEl.classList.remove('invalid');
+    rateEl.classList.remove('invalid');
+    if (!Number.isInteger(months) || months < 1 || months > 1200) {
+      clearResults('Please select a valid loan term.');
+      return;
+    }
+
+    var rate = annualRate / 1200;
+    var regularPayment = monthlyPayment(principal, annualRate, months);
+    if (!Number.isFinite(regularPayment) || regularPayment <= 0) {
+      clearResults('Unable to calculate this loan. Please check the values.');
+      return;
+    }
+
+    var balance = principal;
+    var totalInterest = 0;
+    var totalPaid = 0;
+    var rows = document.createDocumentFragment();
+
+    for (var month = 1; month <= months && balance > 0.000001; month++) {
+      var interestPart = balance * rate;
+      var payment = Math.min(regularPayment, balance + interestPart);
+      var principalPart = Math.min(balance, payment - interestPart);
+      balance = Math.max(0, balance - principalPart);
+      totalInterest += interestPart;
+      totalPaid += payment;
+
+      var row = document.createElement('tr');
+      [String(month), money.format(payment), money.format(principalPart), money.format(interestPart), money.format(balance)].forEach(function (value) {
+        var cell = document.createElement('td');
+        cell.textContent = value;
+        row.appendChild(cell);
+      });
+      rows.appendChild(row);
+    }
+
+    tableBody.replaceChildren(rows);
+    monthlyEl.textContent = money.format(regularPayment);
+    interestEl.textContent = money.format(totalInterest);
+    totalEl.textContent = money.format(totalPaid);
+    if (errorEl) errorEl.textContent = '';
+    renderChart(principal, totalInterest);
+  }
+
+  termButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      selectedYears = Number(button.getAttribute('data-term'));
+      termButtons.forEach(function (other) {
+        var active = other === button;
+        other.classList.toggle('active', active);
+        other.setAttribute('aria-checked', String(active));
+      });
+      calculate();
+    });
+  });
+  [amountEl, rateEl].forEach(function (input) {
+    input.addEventListener('input', calculate);
+    input.addEventListener('change', calculate);
+  });
+  calculate();
+})();
+</script>
+
 </body>
 </html>
 
