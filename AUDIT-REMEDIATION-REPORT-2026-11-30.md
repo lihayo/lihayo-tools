@@ -55,6 +55,17 @@ The default `main` branch remains unchanged. This PR is still a draft, has not b
 - Updated sitemap `lastmod` dates for the 23 tool entries affected by this remediation.
 - Cross-checked the 23 homepage ItemList URLs against the sitemap and `llms.txt`: no missing or extra tool URLs were found.
 
+## 4A. Financial and health content accuracy
+
+- Removed unsupported universal credit-score minimums and approval bands from the $10k, $15k, $20k, $25k, $30k, $50k, and $100k loan content. Pages now explain that eligibility and pricing depend on lender, product, income, credit history, debts, loan purpose, collateral, and terms.
+- Reworked DTI content to avoid presenting 36% or 43% as universal lender approval cutoffs. The DTI calculator's ranges are explicitly educational. Where 43% remains in worked examples, it is described as a hypothetical arithmetic marker rather than a universal underwriting threshold. See the [CFPB explanation of DTI](https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/) and its [Qualified Mortgage rule explanation](https://www.consumerfinance.gov/rules-policy/final-rules/qualified-mortgage-definition-under-truth-in-lending-act-regulation-z-general-qm-loan-definition/).
+- Corrected the $100,000 affordability example: a $1,980 monthly payment divided by a hypothetical 43% share equals approximately $4,605 gross monthly income (about $55,256 per year) before other monthly debts. It is not described as an approval threshold.
+- Updated the TDEE calculator to restrict age inputs to 19–78, matching the age range of adults in the original Mifflin-St Jeor derivation; renamed user-facing BMR references to resting energy expenditure (REE), clarified that TDEE is an estimate, and described the fixed 500 kcal deficit as a general example rather than a personal prescription. The page links to the [original Mifflin-St Jeor paper](https://pubmed.ncbi.nlm.nih.gov/2305711/).
+- Clarified that the Ideal Weight page's ±10% band is an illustrative display choice added by the tool, not part of Robinson's original equation or a clinically validated range. Added a link to the [original Robinson paper](https://pubmed.ncbi.nlm.nih.gov/6869387/).
+- Clarified that BMI is a screening measure of weight relative to height and does not directly measure body fat or distinguish muscle from fat.
+- Reconciled Auto Loan page text and FAQ with the actual calculation: principal equals vehicle price minus down payment and trade-in value; taxes, registration, dealer fees, insurance, and optional products are not included. Renamed the total output to Total Repayment.
+- Repaired Percentage Calculator multiplication/division symbols and added direction checks so Percentage Increase rejects a lower new value, Percentage Decrease rejects a higher new value, and percentage-change modes require a positive original value.
+
 ## 5. Files changed
 
 The current branch comparison against `main` shows 34 changed files:
@@ -106,7 +117,7 @@ AUDIT-REMEDIATION-REPORT-2026-11-30.md
 - Confirmed the four formerly incomplete loan pages contain calculation scripts and the expected result and amortization-table elements.
 - Confirmed the Boat Loan page now has complete closing HTML and working calculation code.
 - Confirmed the APR solver uses bounded bisection rather than the old Newton-Raphson loop.
-- Confirmed the Auto Loan page includes and calculates trade-in value.
+- Confirmed the Auto Loan page includes and calculates trade-in value; updated its visible FAQ, description, and result labels to match the actual principal and total repayment formulas.
 - Confirmed the general Loan Calculator, Amortization Calculator, and all four preset loan pages continue generating their repayment schedules or preserving payment results when chart initialization is deliberately made to throw in the test harness.
 - Confirmed the Password Generator no longer contains a `Math.random()` fallback.
 
@@ -127,7 +138,10 @@ These are script-execution tests against simulated DOM elements in the JavaScrip
 - Word Counter: the text `Hello world. 你好。` returns 4 words, 16 characters with spaces, 14 without spaces, 2 sentences, and 1 paragraph under the tool's documented character-based CJK counting rule.
 - BMI boundary: 63.9 kg at 160 cm displays 25.0 and remains Normal; 64 kg at 160 cm displays 25.0 and is categorized as Overweight.
 - Date Calculator: February 28, 2024 to March 1, 2024 is 2 days; adding 1 day to February 28 returns February 29, 2024; decimal offsets are rejected.
-- DTI examples: $1,500 monthly debt against $5,000 income returns 30.0%; $2,200 returns 44.0%. The $100k loan page's 43% DTI income illustration now states about $4,605 gross monthly income (about $55,256 annually) for a $1,980 payment, before other debts.
+- DTI examples: $1,500 monthly debt against $5,000 income returns 30.0%; $2,200 returns 44.0%. Loan pages no longer present credit-score or DTI cutoffs as universal approval rules. The $100k page's 43% example is explicitly hypothetical and states about $4,605 gross monthly income (about $55,256 annually) for a $1,980 payment, before other debts.
+- Percentage Calculator: a 10% increase from 100 to 110 returns 10%; a decrease from 150 to 100 returns 33.33%; reversed directions and zero/negative original values are rejected.
+- TDEE page: age boundaries are 19–78; user-facing labels use REE and describe the 500 kcal subtraction as illustrative, not individualized.
+- Ideal Weight: 5 ft 4 in produces an illustrative 50.2–61.4 kg band derived from the formula estimate; the page discloses the ±10% band is tool-defined.
 - Ideal Weight: 5 ft 4 in produces a Robinson reference range of approximately 50.2–61.4 kg without requesting an age that the formula does not use.
 - Password Generator: when secure browser randomness is simulated as unavailable, the page displays an error and does not return a password.
 - Hourly to Salary: $20/hour at 40 regular hours for 52 paid weeks returns $41,600 annualized; 5 overtime hours at 1.5x returns $49,400; invalid combined hours and fractional paid weeks are rejected.
