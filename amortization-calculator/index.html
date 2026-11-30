@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Loan Amortization Calculator 鈥?Monthly Schedule | Lihayo</title>
+<title>Loan Amortization Calculator | Monthly Schedule | Lihayo</title>
 <meta name="description" content="Generate a full loan amortization schedule. See monthly payments, principal, interest breakdown, and remaining balance instantly. 100% free and private.">
 <link rel="canonical" href="https://lihayo.com/amortization-calculator/">
 
@@ -48,7 +48,7 @@
           "name": "How is the monthly payment calculated?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The monthly payment is calculated using the standard amortization formula M = P 脳 r 脳 (1 + r)^n / ((1 + r)^n 鈭?1), where P is the principal, r is the monthly interest rate (annual rate divided by 12), and n is the total number of monthly payments."
+            "text": "The monthly payment is calculated using the standard amortization formula M = P × r 脳 (1 + r)^n / ((1 + r)^n −1), where P is the principal, r is the monthly interest rate (annual rate divided by 12), and n is the total number of monthly payments."
           }
         },
         {
@@ -530,7 +530,7 @@
       <div class="stats">
         <div class="stat primary">
           <div class="stat-label">Monthly Payment</div>
-          <div class="stat-value" id="monthlyValue">鈥?/div>
+          <div class="stat-value" id="monthlyValue">—/div>
         </div>
         <div class="stat">
           <div class="stat-label">Total Interest</div>
