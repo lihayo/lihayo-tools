@@ -54,7 +54,7 @@ The default `main` branch remains unchanged. This PR is still a draft, has not b
 - Rewrote `llms.txt` to use canonical `https://lihayo.com/` URLs rather than the inconsistent `app.lihayo.com` host, and to describe the 23 tools actually listed in the homepage directory.
 - Updated sitemap `lastmod` dates for the 23 tool entries affected by this remediation.
 - Cross-checked the 23 homepage ItemList URLs against the sitemap and `llms.txt`: no missing or extra tool URLs were found.
-- AdSense consent management: a repository search found no `googlefc`, `__tcfapi`, Funding Choices, or IAB TCF CMP integration markers. The homepage source contains the AdSense loader, but the account-level AdSense Privacy & messaging configuration was not inspected. Before serving personalized ads to users in the EEA, UK, or Switzerland, the publisher must use a Google-certified CMP integrated with IAB TCF. Google's built-in European regulations message is one possible option. See [Google's publisher CMP requirements](https://support.google.com/adsense/answer/13554116) and [CMP setup guidance](https://support.google.com/adsense/answer/7670013).
+- AdSense consent management: a repository search found no `googlefc`, `__tcfapi`, Funding Choices, or IAB TCF CMP integration markers. The homepage source contains the AdSense loader, but the account-level AdSense Privacy & messaging configuration was not inspected. The current repository search did not return matches for `googlefc`, `__tcfapi`, Funding Choices, `consent management`, or `IAB TCF`. Before serving personalized ads to users in the EEA, UK, or Switzerland, the publisher must use a Google-certified CMP integrated with IAB TCF. Google's built-in European regulations message is one possible option. See [Google's publisher CMP requirements](https://support.google.com/adsense/answer/13554116) and [CMP setup guidance](https://support.google.com/adsense/answer/7670013).
 
 
 ## 4A. Financial and health content accuracy
@@ -150,6 +150,7 @@ These are script-execution tests against simulated DOM elements in the JavaScrip
 - Date Calculator: February 28, 2024 to March 1, 2024 is 2 days; adding 1 day to February 28 returns February 29, 2024; decimal offsets are rejected.
 - DTI examples: $1,500 monthly debt against $5,000 income returns 30.0%; $2,200 returns 44.0%. Loan pages no longer present credit-score or DTI cutoffs as universal approval rules. The $100k page's 43% example is explicitly hypothetical and states about $4,605 gross monthly income (about $55,256 annually) for a $1,980 payment, before other debts.
 - Percentage Calculator: a 10% increase from 100 to 110 returns 10%; a decrease from 150 to 100 returns 33.33%; reversed directions and zero/negative original values are rejected.
+- Loan body examples for remaining balances, month-by-month interest, and lump-sum overpayment savings were recalculated from amortization schedules; rounded display totals are explained in table notes.
 - Final syntax and markup recheck: all 36 HTML files parsed; no known corrupted-symbol lines or broken placeholder closing tags were found in that pass.
 - TDEE page: age boundaries are 19–78; user-facing labels use REE and describe the 500 kcal subtraction as illustrative, not individualized.
 - Ideal Weight: 5 ft 4 in produces an illustrative 50.2–61.4 kg band derived from the formula estimate; the page discloses the ±10% band is tool-defined.
@@ -164,6 +165,8 @@ The annual-rate comparison tables and term comparison tables on the $25,000, $30
 - Table headings now say **Annual Rate** rather than APR, because these examples use the interest rate only and do not include lender fees.
 - Updated repeated FAQ/JSON-LD and body copy where it contained older hand-rounded examples.
 - Recalculated term-to-term interest differences and rate-sensitivity statements.
+- Added a rounding note below the interest-rate and term tables on the $25k/$30k/$50k/$100k pages: displayed monthly payments are rounded to whole dollars, while totals use unrounded formula values.
+- Recomputed the narrative loan examples using month-by-month amortization: remaining balances and next-month interest after months 36/48 were corrected, as were one-time extra-principal savings (for example, $100 extra in month 1 of a $25k/$30k five-year loan at 7% saves about $41, versus about $6 in month 50).
 - Corrected the $100,000 DTI illustration: a $1,980 monthly payment equals a hypothetical 43% of about $4,605 gross monthly income (about $55,256 annually) before counting other monthly debts. The page labels this as arithmetic only, not a lender cutoff.
 - Corrected the $25,000 down-payment example: an additional $1,000 down reduces the payment by about $20 per month and interest by about $188 over five years at 7%.
 
