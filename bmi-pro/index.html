@@ -534,7 +534,7 @@
         return;
       }
 
-      var bmi = v.wKg / Math.pow(v.hCm / 100, 2);
+      var bmi = (v.wKg * 10000) / (v.hCm * v.hCm);
 
       if (!isFinite(bmi) || bmi <= 0) {
         setEmptyState('Enter your details');
