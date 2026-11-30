@@ -48,7 +48,7 @@
           "name": "How do you calculate overtime pay?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Overtime pay is calculated as overtime hours 脳 hourly rate 脳 overtime multiplier. For example, 5 overtime hours at $20 per hour with a 1.5 multiplier equals $150 extra per week."
+            "text": "Overtime pay is calculated as overtime hours × hourly rate × overtime multiplier. For example, 5 overtime hours at $20 per hour with a 1.5 multiplier equals $150 extra per week."
           }
         },
         {
@@ -372,7 +372,7 @@
       </div>
 
       <div class="field">
-        <label for="hours">Hours per Week</label>
+        <label for="hours">Regular Hours per Week</label>
         <div class="input-wrap">
           <input id="hours" type="number" inputmode="decimal" min="0" max="168" step="0.5" value="40" autocomplete="off">
         </div>
@@ -396,7 +396,7 @@
         <div class="field">
           <label for="otMultiplier">Overtime Multiplier</label>
           <div class="input-wrap">
-            <input id="otMultiplier" type="number" inputmode="decimal" min="1" step="0.1" value="1.5" autocomplete="off">
+            <input id="otMultiplier" type="number" inputmode="decimal" min="1" max="5" step="0.1" value="1.5" autocomplete="off">
           </div>
         </div>
       </div>
@@ -414,11 +414,11 @@
           <span class="value" id="monthly">$3,466.67</span>
         </div>
         <div class="result-item">
-          <span class="label">Bi-weekly</span>
+          <span class="label">Bi-weekly Average</span>
           <span class="value" id="biweekly">$1,600.00</span>
         </div>
         <div class="result-item">
-          <span class="label">Weekly</span>
+          <span class="label">Weekly Average</span>
           <span class="value" id="weekly">$800.00</span>
         </div>
       </div>
@@ -433,10 +433,10 @@
 <div class="seo-content">
   <h2>About This Hourly to Salary Calculator</h2>
   <p>
-    Wondering 鈥?20 an hour is how much a year鈥? This annual salary calculator
+    Wondering what $20 an hour adds up to in a year? This annual salary calculator
     converts any hourly wage into a clear yearly, monthly, bi-weekly, and
     weekly income. Simply enter your hourly rate, weekly hours, and paid weeks
-    per year 鈥?the results update instantly as you type. You can also add
+    per year. The results update instantly as you type. You can also add
     overtime hours and adjust the overtime multiplier to see how extra shifts
     affect your total compensation.
   </p>
@@ -451,12 +451,12 @@
 
   <details>
     <summary>How many working weeks are in a year?</summary>
-    <p>Most full-time employees are paid for 52 weeks per year. If you take 2 weeks of unpaid leave, set 鈥淧aid weeks per year鈥?to 50. The calculator multiplies your weekly pay by the number of paid weeks you enter.</p>
+    <p>Most full-time employees are paid for 52 weeks per year. If you take 2 weeks of unpaid leave, set Paid Weeks per Year to 50. The calculator multiplies your weekly pay by the number of paid weeks you enter.</p>
   </details>
 
   <details>
     <summary>How do you calculate overtime pay?</summary>
-    <p>Overtime pay is calculated as overtime hours 脳 hourly rate 脳 overtime multiplier. For example, 5 overtime hours at $20 per hour with a 1.5 multiplier equals $150 extra per week.</p>
+    <p>Overtime pay is calculated as overtime hours × hourly rate × overtime multiplier. For example, 5 overtime hours at $20 per hour with a 1.5 multiplier equals $150 extra per week.</p>
   </details>
 
   <details>
@@ -510,10 +510,10 @@
     }
 
     function setResultsEmpty() {
-      yearlyEl.textContent = '鈥?;
-      monthlyEl.textContent = '鈥?;
-      biweeklyEl.textContent = '鈥?;
-      weeklyEl.textContent = '鈥?;
+      yearlyEl.textContent = '—';
+      monthlyEl.textContent = '—';
+      biweeklyEl.textContent = '—';
+      weeklyEl.textContent = '—';
     }
 
     function update() {
@@ -547,7 +547,7 @@
         hoursInput.classList.add('invalid');
         invalid = true;
       }
-      if (isNaN(weeks) || weeks < 1 || weeks > 52) {
+      if (isNaN(weeks) || !Number.isInteger(weeks) || weeks < 1 || weeks > 52) {
         weeksInput.classList.add('invalid');
         invalid = true;
       }
@@ -555,13 +555,19 @@
         otHoursInput.classList.add('invalid');
         invalid = true;
       }
-      if (isNaN(otMultiplier) || otMultiplier < 1) {
+      if (isNaN(otMultiplier) || otMultiplier < 1 || otMultiplier > 5) {
         otMultiplierInput.classList.add('invalid');
         invalid = true;
       }
 
+      if (hours + otHours > 168) {
+        hoursInput.classList.add('invalid');
+        otHoursInput.classList.add('invalid');
+        invalid = true;
+      }
+
       if (invalid) {
-        errorEl.textContent = 'Please enter valid numbers. Hours must be 0鈥?68, weeks 1鈥?2, and multiplier at least 1.';
+        errorEl.textContent = 'Please enter valid numbers. Hours must be 0–168, weeks 1–52, and multiplier at least 1.';
         setResultsEmpty();
         return;
       }
