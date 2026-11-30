@@ -463,8 +463,8 @@
     <h2>About TDEE &amp; Calorie Deficit</h2>
     <p>
       TDEE, or Total Daily Energy Expenditure, is the total number of calories
-      your body burns in a day, combining your Basal Metabolic Rate (BMR) with
-      all physical activity. BMR represents the energy your body needs at rest
+      your body burns in a day, combining your resting energy expenditure (REE) with
+      all physical activity. REE estimates the energy your body uses at rest
       to maintain vital functions such as breathing, circulation, and cell
       repair. This calculator estimates resting energy expenditure using the Mifflin-St Jeor equation,
       then multiplies it by an activity factor to estimate TDEE. The original equation was derived from healthy adults aged 19–78; it is an estimate, not a direct measurement. <a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener noreferrer">Read the original study</a>.
@@ -633,7 +633,7 @@
       var bmr = 10 * weightKg + 6.25 * heightCm - 5 * age + (state.sex === 'male' ? 5 : -161);
 
       if (!isFinite(bmr) || bmr <= 0) {
-        showError('Could not calculate your BMR. Please check your inputs.', null);
+        showError('Could not estimate your resting energy expenditure. Please check your inputs.', null);
         return;
       }
 
@@ -647,10 +647,10 @@
       els.tdeeVal.textContent = tdeeRounded;
       els.deficitVal.textContent = deficitRounded;
 
-      var foot = 'Estimated BMR: ' + bmrRounded + ' kcal/day.';
+      var foot = 'Estimated resting energy expenditure (REE): ' + bmrRounded + ' kcal/day.';
 
       if (deficit < bmr) {
-        foot += ' Your deficit target is below your BMR —consider a smaller deficit or consult a professional.';
+        foot += ' Your calorie target is below your estimated resting energy expenditure (REE) — consider a smaller deficit or consult a professional.';
       }
 
       els.statFoot.textContent = foot;
