@@ -8,7 +8,7 @@
 
 ## 1. Executive summary
 
-The remediation branch now changes **37 website and QA-support files** (33 HTML pages, `llms.txt`, `sitemap.xml`, the automated audit script, and its GitHub Actions workflow) plus this report, for **38 changed files total** against `main`.
+The remediation branch now changes **38 website and QA-support files** (33 HTML pages, `llms.txt`, `sitemap.xml`, two automated test scripts, and the GitHub Actions workflow) plus this report, for **39 changed files total** against `main`.
 
 The work has expanded beyond the initial calculator repairs to include site-wide encoding and HTML corrections, browser-storage disclosures, SEO metadata, and a complete JavaScript syntax sweep across the repository's HTML pages.
 
@@ -124,8 +124,9 @@ AUDIT-REMEDIATION-REPORT-2026-11-30.md
 
 - Re-fetched modified files from the remediation branch to confirm the saved source.
 - Parsed inline JavaScript in all **36 HTML files** in the repository using the JavaScript runtime. All script blocks passed syntax construction; JSON-LD blocks were checked separately as JSON where present.
-- Added `scripts/site-audit.mjs` and `.github/workflows/site-quality.yml` so future pull requests automatically check HTML structure, JavaScript syntax, JSON-LD, SEO metadata, known mojibake markers, and homepage/Sitemap/`llms.txt` consistency. The workflow has read-only repository permissions and contains no deployment steps.
+- Added `scripts/site-audit.mjs`, `scripts/browser-smoke-test.mjs`, and `.github/workflows/site-quality.yml`. The workflow has read-only repository permissions and contains no deployment steps. It runs both static checks and Playwright/Chromium browser smoke tests against a local copy of the repository.
 - The first CI run failed because the iframe embed page lacked an H1. Added an H1 and improved the embed calculator's input validation and chart fallback. The second run passed. The workflow was then upgraded to `actions/checkout@v7.0.1` and `actions/setup-node@v7.1.0` with Node 24. The fourth run also passed after that upgrade: 36 HTML files checked, all site-quality checks passed, and no Node 20 deprecation warning was reported.
+- Added ten Playwright/Chromium browser tests for preset loan payments and schedules, Chart.js failure fallback, APR round-trip, Auto Loan trade-in, Boat Loan trade-in, Word Counter English/CJK counting, BMI classification boundary, leap-day date calculations, general Loan Calculator zero-rate behavior, and the embedded calculator's validation/fallback. The run completed with **10 passed, 0 failed**. The browser test deliberately blocks the Chart.js CDN to confirm calculations and repayment schedules remain available when the optional chart cannot load.
 - Rechecked the final modified pages after the latest credit-score, DTI, health, and percentage-calculator copy/code changes; no known mojibake markers or malformed result-placeholder closing tags remained.
 - Re-scanned result placeholders for the missing HTML closing-tag pattern introduced by the corrupted source; the affected placeholders were corrected.
 - Confirmed the four formerly incomplete loan pages contain calculation scripts and the expected result and amortization-table elements.
@@ -137,7 +138,7 @@ AUDIT-REMEDIATION-REPORT-2026-11-30.md
 
 ### Mock-DOM execution and calculation checks
 
-These are script-execution tests against simulated DOM elements in the JavaScript runtime. They are useful functional checks, but they are **not a substitute for real-browser QA**.
+These formula-level checks complement the separate headless Chromium tests. They are not a substitute for manual visual, accessibility, cross-browser, or production QA.
 
 - Static loan comparison tables on the $25k, $30k, $50k, and $100k pages were recomputed with the fixed-rate formula; APR table headings were changed to Annual Rate because fees are excluded.
 - Loan calculators at 7% over 60 months:
@@ -176,10 +177,10 @@ The annual-rate comparison tables and term comparison tables on the $25,000, $30
 
 ## 7. Not yet verified
 
-No full real-browser or production testing has been performed yet. Chromium and Playwright are installed in the execution environment, but the attempt to retrieve the remediation branch from GitHub failed because outbound DNS could not resolve `github.com`; the live website is also not reachable from the available page-fetch environment. As a result, no browser test has been completed against the actual branch files. The following remain open:
+Automated headless Chromium tests have now run successfully against a local copy of the remediation branch. Manual visual and accessibility review, other browser engines, and production verification remain open. The live production site was not changed or tested as part of this PR. The following remain open:
 
-1. Actual desktop and mobile rendering and interaction in Chrome, Safari, Firefox, and Edge.
-2. Actual browser Chart.js loading/failure behavior on the live page.
+1. Manual desktop and mobile visual review, plus testing in Safari, Firefox, and Edge (the automated browser tests use Chromium only).
+2. Visual comparison of Chart.js success versus failure modes on production; automated tests deliberately blocked the CDN to test fallback, but did not test the live CDN's success path.
 3. Full keyboard navigation, focus behavior, and screen-reader testing.
 4. Testing of external CDN/library availability and clipboard permissions in real browser security contexts.
 5. Validation of structured data using Google's Rich Results Test or Schema Markup Validator.
