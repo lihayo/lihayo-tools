@@ -152,8 +152,8 @@
       if (!offsetStart.value) return;
       var start = parseInputValue(offsetStart.value);
       if (!start) return;
-      var days = parseFloat(offsetDays.value);
-      if (isNaN(days) || days < 0) return;
+      var days = Number(offsetDays.value);
+      if (!Number.isInteger(days) || days < 0 || !Number.isFinite(days)) return;
       var delta = state.op === 'add' ? days : -days;
       offsetResult.textContent = formatLongDate(addDays(start, delta));
       offsetResult.classList.remove('dim');
