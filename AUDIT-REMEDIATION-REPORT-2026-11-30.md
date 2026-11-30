@@ -8,7 +8,7 @@
 
 ## 1. Executive summary
 
-The remediation branch now changes **35 website files** (33 HTML pages plus `llms.txt` and `sitemap.xml`) and this report, for **36 changed files total** against `main`.
+The remediation branch now changes **37 website and QA-support files** (33 HTML pages, `llms.txt`, `sitemap.xml`, the automated audit script, and its GitHub Actions workflow) plus this report, for **38 changed files total** against `main`.
 
 The work has expanded beyond the initial calculator repairs to include site-wide encoding and HTML corrections, browser-storage disclosures, SEO metadata, and a complete JavaScript syntax sweep across the repository's HTML pages.
 
@@ -75,9 +75,10 @@ The default `main` branch remains unchanged. This PR is still a draft, has not b
 
 ## 5. Files changed
 
-The current branch comparison against `main` shows 36 changed files:
+The current branch comparison against `main` shows 38 changed files:
 
 ```text
+.github/workflows/site-quality.yml
 10000-loan-calculator/index.html
 100000-loan-calculator/index.html
 15000-loan-calculator/index.html
@@ -108,6 +109,7 @@ password/index.html
 percentage-calculator/index.html
 privacy.html
 qr-code/index.html
+scripts/site-audit.mjs
 sitemap.xml
 tdee-calculator/index.html
 terms.html
@@ -122,6 +124,8 @@ AUDIT-REMEDIATION-REPORT-2026-11-30.md
 
 - Re-fetched modified files from the remediation branch to confirm the saved source.
 - Parsed inline JavaScript in all **36 HTML files** in the repository using the JavaScript runtime. All script blocks passed syntax construction; JSON-LD blocks were checked separately as JSON where present.
+- Added `scripts/site-audit.mjs` and `.github/workflows/site-quality.yml` so future pull requests automatically check HTML structure, JavaScript syntax, JSON-LD, SEO metadata, known mojibake markers, and homepage/Sitemap/`llms.txt` consistency. The workflow has read-only repository permissions and contains no deployment steps.
+- The first CI run failed because the iframe embed page lacked an H1. Added an H1 and improved the embed calculator's input validation and chart fallback. The second CI run passed: 36 HTML files checked, all site-quality checks passed. The workflow was subsequently upgraded to Node 24-compatible GitHub Actions versions; confirmation of that upgrade run remains pending.
 - Rechecked the final modified pages after the latest credit-score, DTI, health, and percentage-calculator copy/code changes; no known mojibake markers or malformed result-placeholder closing tags remained.
 - Re-scanned result placeholders for the missing HTML closing-tag pattern introduced by the corrupted source; the affected placeholders were corrected.
 - Confirmed the four formerly incomplete loan pages contain calculation scripts and the expected result and amortization-table elements.
