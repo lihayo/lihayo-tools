@@ -27,3 +27,12 @@ jobs:
 
       - name: Run site quality audit
         run: node scripts/site-audit.mjs
+
+      - name: Install Playwright
+        run: npm install --no-save --no-package-lock playwright
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run browser smoke tests
+        run: node scripts/browser-smoke-test.mjs
