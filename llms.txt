@@ -1,19 +1,21 @@
 # Lihayo Tools
 
-> Lihayo Tools is a collection of free, privacy-first financial and utility calculators. All tools run 100% client-side in the browser.
+> Lihayo Tools is a collection of free online calculators and everyday tools. Most calculations run in the browser without an account. The Daily Expense Tracker stores entries in browser local storage on the user's device. Third-party hosting, advertising, affiliate, and CDN services may process technical data as described in the Privacy Policy.
 
 ## Core Financial Calculators
-- [Loan Calculator](https://app.lihayo.com/loan/): Calculate monthly payments, total interest, and amortization schedules.
-- [10k Loan Calculator](https://app.lihayo.com/10000-loan-calculator/): Pre-filled calculator for $10,000 personal loans.
-- [15k Loan Calculator](https://app.lihayo.com/15000-loan-calculator/): Pre-filled calculator for $15,000 loans.
-- [20k Loan Calculator](https://app.lihayo.com/20000-loan-calculator/): Pre-filled calculator for $20,000 loans.
-- [Auto Loan Calculator](https://app.lihayo.com/auto-loan-calculator/): Estimate car payments including down payments and trade-ins.
-- [Mortgage Calculator](https://app.lihayo.com/mortgage-calculator/): Estimate home loan payments.
+- [Loan Calculator](https://lihayo.com/loan/): Calculate monthly payments, total interest, and amortization schedules.
+- [10k Loan Calculator](https://lihayo.com/10000-loan-calculator/): Pre-filled calculator for $10,000 personal loans.
+- [15k Loan Calculator](https://lihayo.com/15000-loan-calculator/): Pre-filled calculator for $15,000 loans.
+- [20k Loan Calculator](https://lihayo.com/20000-loan-calculator/): Pre-filled calculator for $20,000 loans.
+- [Auto Loan Calculator](https://lihayo.com/auto-loan-calculator/): Estimate car payments including down payments and trade-ins.
+- [Mortgage Calculator](https://lihayo.com/mortgage-calculator/): Estimate home loan payments.
 
 ## Financial Health Tools
-- [DTI Calculator](https://app.lihayo.com/dti-calculator/): Calculate debt-to-income ratio for loan eligibility.
-- [APR Calculator](https://app.lihayo.com/apr-calculator/): Find the true annual percentage rate of a loan.
+- [DTI Calculator](https://lihayo.com/dti-calculator/): Calculate debt-to-income ratio for loan eligibility.
+- [APR Calculator](https://lihayo.com/apr-calculator/): Estimate the annualized interest rate implied by a loan amount, term, and payment. It does not include lender fees and is not a full fee-inclusive APR.
 
 ## Usage Notes
-- All calculations are client-side and private.
+- Most calculator inputs are processed locally in the browser.
+- The Daily Expense Tracker uses local browser storage to preserve expense entries on the same device and browser.
+- External hosting, advertising, affiliate, and CDN providers may process technical request data. See the Privacy Policy.
 - Free to use, no sign-up required.
