@@ -107,13 +107,14 @@ AUDIT-REMEDIATION-REPORT-2026-11-30.md
 - Confirmed the Boat Loan page now has complete closing HTML and working calculation code.
 - Confirmed the APR solver uses bounded bisection rather than the old Newton-Raphson loop.
 - Confirmed the Auto Loan page includes and calculates trade-in value.
-- Confirmed the general Loan Calculator and Amortization Calculator continue generating their repayment schedules when chart initialization is deliberately made to throw in the test harness.
+- Confirmed the general Loan Calculator, Amortization Calculator, and all four preset loan pages continue generating their repayment schedules or preserving payment results when chart initialization is deliberately made to throw in the test harness.
 - Confirmed the Password Generator no longer contains a `Math.random()` fallback.
 
 ### Mock-DOM execution and calculation checks
 
 These are script-execution tests against simulated DOM elements in the JavaScript runtime. They are useful functional checks, but they are **not a substitute for real-browser QA**.
 
+- Static loan comparison tables on the $25k, $30k, $50k, and $100k pages were recomputed with the fixed-rate formula; APR table headings were changed to Annual Rate because fees are excluded.
 - Loan calculators at 7% over 60 months:
   - $25,000: monthly $495.03; interest $4,701.80; total $29,701.80.
   - $30,000: monthly $594.04; interest $5,642.16; total $35,642.16.
@@ -126,7 +127,7 @@ These are script-execution tests against simulated DOM elements in the JavaScrip
 - Word Counter: the text `Hello world. 你好。` returns 4 words, 16 characters with spaces, 14 without spaces, 2 sentences, and 1 paragraph under the tool's documented character-based CJK counting rule.
 - BMI boundary: 63.9 kg at 160 cm displays 25.0 and remains Normal; 64 kg at 160 cm displays 25.0 and is categorized as Overweight.
 - Date Calculator: February 28, 2024 to March 1, 2024 is 2 days; adding 1 day to February 28 returns February 29, 2024; decimal offsets are rejected.
-- DTI examples: $1,500 monthly debt against $5,000 income returns 30.0%; $2,200 returns 44.0%.
+- DTI examples: $1,500 monthly debt against $5,000 income returns 30.0%; $2,200 returns 44.0%. The $100k loan page's 43% DTI income illustration now states about $4,605 gross monthly income (about $55,256 annually) for a $1,980 payment, before other debts.
 - Ideal Weight: 5 ft 4 in produces a Robinson reference range of approximately 50.2–61.4 kg without requesting an age that the formula does not use.
 - Password Generator: when secure browser randomness is simulated as unavailable, the page displays an error and does not return a password.
 - Hourly to Salary: $20/hour at 40 regular hours for 52 paid weeks returns $41,600 annualized; 5 overtime hours at 1.5x returns $49,400; invalid combined hours and fractional paid weeks are rejected.
