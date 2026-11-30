@@ -549,7 +549,7 @@
       els.bmiCategory.textContent = cls.label;
       els.bmiCategory.className = 'bmi-category ' + cls.key;
 
-      var pos = (rounded - SCALE_MIN) / (SCALE_MAX - SCALE_MIN);
+      var pos = (bmi - SCALE_MIN) / (SCALE_MAX - SCALE_MIN);
       pos = Math.max(0, Math.min(1, pos));
       els.marker.style.left = (pos * 100).toFixed(2) + '%';
       els.marker.classList.add('visible');
