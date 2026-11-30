@@ -874,7 +874,22 @@
       els.interest.textContent = formatMoney(totalInterest);
       els.total.textContent = formatMoney(totalPayment);
 
-      renderChart(principal, totalInterest);
+      try {
+        renderChart(principal, totalInterest);
+      } catch (chartError) {
+        var chartCanvas = document.getElementById('chart');
+        if (chartCanvas) {
+          chartCanvas.hidden = true;
+          var chartNote = chartCanvas.parentNode.querySelector('.chart-fallback');
+          if (!chartNote) {
+            chartNote = document.createElement('p');
+            chartNote.className = 'chart-fallback';
+            chartNote.setAttribute('role', 'status');
+            chartNote.textContent = 'The chart is unavailable. Your payment results and amortization schedule are still calculated.';
+            chartCanvas.parentNode.appendChild(chartNote);
+          }
+        }
+      }
       buildSchedule(principal, monthlyRate, months, monthlyPayment);
     }
 
