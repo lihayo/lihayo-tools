@@ -645,7 +645,7 @@
     });
 
     function formatMoney(n) {
-      if (!isFinite(n)) return '—;
+      if (!isFinite(n)) return '—';
       return '$' + moneyFormatter.format(n);
     }
 
@@ -684,9 +684,9 @@
     }
 
     function clearResults() {
-      els.monthly.textContent = '—;
-      els.interest.textContent = '—;
-      els.total.textContent = '—;
+      els.monthly.textContent = '—';
+      els.interest.textContent = '—';
+      els.total.textContent = '—';
       els.scheduleBody.innerHTML = '';
     }
 
