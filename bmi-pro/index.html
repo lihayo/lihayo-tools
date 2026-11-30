@@ -541,7 +541,7 @@
       }
 
       var rounded = Math.round(bmi * 10) / 10;
-      var cls = classify(rounded);
+      var cls = classify(bmi);
 
       els.bmiValue.textContent = rounded.toFixed(1);
       els.bmiValue.style.color = COLORS[cls.key];
