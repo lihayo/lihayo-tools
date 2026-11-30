@@ -592,8 +592,8 @@ function calculate(modeIndex, x, y) {
     }
 
     case 2: {
-      if (x === 0) {
-        throw new Error("The original value cannot be zero.");
+      if (x <= 0) {
+        throw new Error("The original value must be greater than zero.");
       }
 
       if (y < x) {
@@ -615,8 +615,8 @@ function calculate(modeIndex, x, y) {
     }
 
     case 3: {
-      if (x === 0) {
-        throw new Error("The original value cannot be zero.");
+      if (x <= 0) {
+        throw new Error("The original value must be greater than zero.");
       }
 
       if (y > x) {
