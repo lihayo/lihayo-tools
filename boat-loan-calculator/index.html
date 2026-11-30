@@ -70,11 +70,13 @@ var payment=principal===0?0:mr===0?principal/n:principal*mr/(1-Math.pow(1+mr,-n)
 var balance=principal,interestTotal=0,paidTotal=0;
 for(var i=0;i<n&&balance>0.000001;i++){var interest=balance*mr,actual=Math.min(payment,balance+interest);interestTotal+=interest;paidTotal+=actual;balance=Math.max(0,balance-(actual-interest));}
 out.principal.textContent=money.format(principal);out.monthly.textContent=money.format(payment);out.interest.textContent=money.format(interestTotal);out.total.textContent=money.format(paidTotal);
+try{
 if(typeof window.Chart==='function'){
 canvas.hidden=false;fallback.hidden=true;
 if(chart){chart.data.datasets[0].data=[principal,interestTotal];chart.update();}
 else{chart=new window.Chart(canvas.getContext('2d'),{type:'doughnut',data:{labels:['Principal','Interest'],datasets:[{data:[principal,interestTotal],backgroundColor:['#2563eb','#f59e0b']}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}});}
 }else{canvas.hidden=true;fallback.hidden=false;}
+}catch(chartError){canvas.hidden=true;fallback.hidden=false;}
 }
 Object.keys(ids).forEach(function(k){ids[k].addEventListener('input',calculate);ids[k].addEventListener('change',calculate);});
 calculate();
