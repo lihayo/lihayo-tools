@@ -8,7 +8,7 @@
 
 ## 1. Executive summary
 
-The remediation branch now changes **33 website files** (31 HTML pages plus `llms.txt` and `sitemap.xml`) and this report, for **34 changed files total** against `main`.
+The remediation branch now changes **35 website files** (33 HTML pages plus `llms.txt` and `sitemap.xml`) and this report, for **36 changed files total** against `main`.
 
 The work has expanded beyond the initial calculator repairs to include site-wide encoding and HTML corrections, browser-storage disclosures, SEO metadata, and a complete JavaScript syntax sweep across the repository's HTML pages.
 
@@ -40,7 +40,7 @@ The default `main` branch remains unchanged. This PR is still a draft, has not b
 
 ## 3. Encoding and markup corrections
 
-- Repaired corrupted symbols, titles, output placeholders, mathematical operators, and comments across the loan, mortgage, amortization, compound-interest, DTI, BMI, date, TDEE, dog-age, ideal-weight, Hourly to Salary, Percentage, Text Case, QR, Password, and Word Counter pages.
+- Repaired corrupted symbols, titles, output placeholders, mathematical operators, and comments across the loan, mortgage, amortization, compound-interest, DTI, BMI, date, TDEE, dog-age, ideal-weight, Hourly to Salary, Percentage, Text Case, QR, Password, Word Counter, and 404 pages.
 - Restored missing closing-tag brackets in result placeholders such as `</div>` and `</span>` across multiple calculators.
 - Replaced the damaged home-improvement cost/resale-value table on the $50,000 loan page with a qualitative caution. The original numeric ranges were corrupted and did not have a clearly attributable source in the page.
 
@@ -151,7 +151,7 @@ These are script-execution tests against simulated DOM elements in the JavaScrip
 - DTI examples: $1,500 monthly debt against $5,000 income returns 30.0%; $2,200 returns 44.0%. Loan pages no longer present credit-score or DTI cutoffs as universal approval rules. The $100k page's 43% example is explicitly hypothetical and states about $4,605 gross monthly income (about $55,256 annually) for a $1,980 payment, before other debts.
 - Percentage Calculator: a 10% increase from 100 to 110 returns 10%; a decrease from 150 to 100 returns 33.33%; reversed directions and zero/negative original values are rejected.
 - Loan body examples for remaining balances, month-by-month interest, and lump-sum overpayment savings were recalculated from amortization schedules; rounded display totals are explained in table notes.
-- Final syntax and markup recheck: all 36 HTML files parsed; no known corrupted-symbol lines or broken placeholder closing tags were found in that pass.
+- Final syntax and markup recheck: all 36 HTML files parsed; no known corrupted-symbol lines or broken placeholder closing tags were found in that pass. The 404 page's final remaining corrupted arrow was also repaired.
 - TDEE page: age boundaries are 19–78; user-facing labels use REE and describe the 500 kcal subtraction as illustrative, not individualized.
 - Ideal Weight: 5 ft 4 in produces an illustrative 50.2–61.4 kg band derived from the formula estimate; the page discloses the ±10% band is tool-defined.
 - Ideal Weight: 5 ft 4 in produces a Robinson reference range of approximately 50.2–61.4 kg without requesting an age that the formula does not use.
@@ -162,7 +162,7 @@ These are script-execution tests against simulated DOM elements in the JavaScrip
 
 The annual-rate comparison tables and term comparison tables on the $25,000, $30,000, $50,000, and $100,000 pages were recalculated with the same fixed-rate amortization formula used by the interactive calculators. Amounts in those tables are rounded to the nearest whole dollar, consistently across monthly payment, total interest, and total repayment.
 
-- Table headings now say **Annual Rate** rather than APR, because these examples use the interest rate only and do not include lender fees.
+- Table headings now say **Annual Rate** and the seven loan calculator input fields say **Annual Interest Rate**, rather than APR, because these examples use the interest rate only and do not include lender fees. Static payment examples were also changed from “APR” to “annual interest rate”; APR references for actual credit-card pricing and comparing lender disclosures remain APR.
 - Updated repeated FAQ/JSON-LD and body copy where it contained older hand-rounded examples.
 - Recalculated term-to-term interest differences and rate-sensitivity statements.
 - Added a rounding note below the interest-rate and term tables on the $25k/$30k/$50k/$100k pages: displayed monthly payments are rounded to whole dollars, while totals use unrounded formula values.
@@ -172,7 +172,7 @@ The annual-rate comparison tables and term comparison tables on the $25,000, $30
 
 ## 7. Not yet verified
 
-No full real-browser or production testing has been performed yet. The following remain open:
+No full real-browser or production testing has been performed yet. Chromium and Playwright are installed in the execution environment, but the attempt to retrieve the remediation branch from GitHub failed because outbound DNS could not resolve `github.com`; the live website is also not reachable from the available page-fetch environment. As a result, no browser test has been completed against the actual branch files. The following remain open:
 
 1. Actual desktop and mobile rendering and interaction in Chrome, Safari, Firefox, and Edge.
 2. Actual browser Chart.js loading/failure behavior on the live page.
@@ -181,7 +181,7 @@ No full real-browser or production testing has been performed yet. The following
 5. Validation of structured data using Google's Rich Results Test or Schema Markup Validator.
 6. Live production comparison after an explicitly approved deployment.
 7. Legal review of the Privacy Policy and Terms of Service for the operator's actual jurisdiction and third-party arrangements.
-8. Confirm the AdSense account uses a Google-certified TCF CMP for EEA/UK/Swiss personalized ad requests. Repository source did not show an integration marker; the account-level Privacy & messaging settings remain unverified.
+8. Confirm the AdSense account uses a Google-certified CMP integrated with IAB TCF when serving personalized ads to users in the EEA, UK, or Switzerland. The repository source did not show a CMP integration marker; the account-level AdSense Privacy & messaging settings remain unverified. Google's publisher requirement is documented at https://support.google.com/adsense/answer/13554116 and CMP setup guidance at https://support.google.com/adsense/answer/7670013. Google says its built-in European regulations message in Privacy & messaging is a certified option: https://support.google.com/adsense/answer/11546682.
 
 ## 8. Production and AdSense safety
 
