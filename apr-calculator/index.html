@@ -98,7 +98,7 @@
 
 <div class="seo-content">
   <h2>About APR (Annual Percentage Rate)</h2>
-  <p>The APR represents the true yearly cost of borrowing, including the interest rate and any lender fees. It is a more accurate measure of a loan's cost than the simple interest rate. This calculator uses the Newton-Raphson method to estimate your APR based on your monthly payment.</p>
+  <p>The APR represents the true yearly cost of borrowing, including the interest rate and any lender fees. It is a more accurate measure of a loan's cost than the simple interest rate. This calculator estimates the annualized interest rate implied by the loan amount, term, and monthly payment. It does not include origination fees or other finance charges, so it is not a full fee-inclusive APR calculation.</p>
   <details><summary>How is APR different from interest rate?</summary><p>The interest rate only covers the principal, while APR includes both interest and any additional fees charged by the lender.</p></details>
   <h2 style="margin-top:24px; font-size:18px;">Related Tools</h2>
   <p>
@@ -109,42 +109,52 @@
 </div>
 <script>
   (function () {
+    'use strict';
     var amountInput = document.getElementById('amount');
     var monthsInput = document.getElementById('months');
     var paymentInput = document.getElementById('payment');
     var aprValue = document.getElementById('aprValue');
-
-    function calculateAPR() {
-      var P = parseFloat(amountInput.value);
-      var n = parseFloat(monthsInput.value);
-      var M = parseFloat(paymentInput.value);
-
-      if (isNaN(P) || P <= 0 || isNaN(n) || n <= 0 || isNaN(M) || M <= 0) {
-        aprValue.textContent = '鈥?;
-        return;
-      }
-
-      var r = 0.01;
-      for (var i = 0; i < 100; i++) {
-        var num = P * r * Math.pow(1 + r, n) - M * (Math.pow(1 + r, n) - 1);
-        var den = P * (Math.pow(1 + r, n) + n * r * Math.pow(1 + r, n - 1)) - M * n * Math.pow(1 + r, n - 1);
-        var newR = r - num / den;
-        if (Math.abs(newR - r) < 0.000001) break;
-        r = newR;
-      }
-
-      if (r <= 0 || !isFinite(r)) {
-        aprValue.textContent = '鈥?;
-        return;
-      }
-
-      var apr = r * 12 * 100;
-      aprValue.textContent = apr.toFixed(2) + '%';
+    function paymentForRate(principal, rate, months) {
+      if (rate === 0) return principal / months;
+      var factor = Math.pow(1 + rate, months);
+      return principal * rate * factor / (factor - 1);
     }
-
-    amountInput.addEventListener('input', calculateAPR);
-    monthsInput.addEventListener('input', calculateAPR);
-    paymentInput.addEventListener('input', calculateAPR);
+    function calculateAPR() {
+      var principal = Number(amountInput.value);
+      var months = Number(monthsInput.value);
+      var payment = Number(paymentInput.value);
+      if (!Number.isFinite(principal) || principal <= 0 ||
+          !Number.isInteger(months) || months < 1 || months > 600 ||
+          !Number.isFinite(payment) || payment <= 0) {
+        aprValue.textContent = '—';
+        return;
+      }
+      var zeroPayment = principal / months;
+      if (Math.abs(payment - zeroPayment) < 0.005) {
+        aprValue.textContent = '0.00%';
+        return;
+      }
+      if (payment < zeroPayment) {
+        aprValue.textContent = 'Payment too low to repay this loan';
+        return;
+      }
+      var low = 0, high = 1;
+      while (paymentForRate(principal, high, months) < payment && high < 100) high *= 2;
+      if (paymentForRate(principal, high, months) < payment) {
+        aprValue.textContent = 'Rate is outside the supported range';
+        return;
+      }
+      for (var i = 0; i < 120; i++) {
+        var mid = (low + high) / 2;
+        if (paymentForRate(principal, mid, months) > payment) high = mid;
+        else low = mid;
+      }
+      var annualRate = ((low + high) / 2) * 1200;
+      aprValue.textContent = Number.isFinite(annualRate) ? annualRate.toFixed(2) + '%' : '—';
+    }
+    [amountInput, monthsInput, paymentInput].forEach(function (input) {
+      input.addEventListener('input', calculateAPR);
+    });
     calculateAPR();
   })();
 </script>
