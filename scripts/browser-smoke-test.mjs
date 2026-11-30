@@ -81,10 +81,18 @@ try {
       await page.locator("#rate").fill("7");
       assert((await page.locator("#monthlyValue").innerText()).includes("$495.03"), "Expected the $25,000 / 7% / 5-year payment");
       assert(await page.locator("#amortBody tr").count() === 60, "Expected 60 amortization rows");
-      assert(await page.locator(".chart-fallback").isVisible(), "Expected an unavailable-chart message");
       await page.locator("#rate").fill("0");
       assert((await page.locator("#monthlyValue").innerText()).includes("$416.67"), "Expected zero-rate payment of $416.67");
       assert(await page.locator("#amortBody tr").count() === 60, "Zero-rate schedule should still contain 60 rows");
+    });
+  });
+
+  await test("Preset loan calculator preserves results and shows a chart fallback when Chart.js is blocked", async () => {
+    await withPage(browser, "/50000-loan-calculator/", async page => {
+      await page.locator("#rate").fill("7");
+      assert((await page.locator("#monthlyValue").innerText()).includes("$990.06"), "Expected the $50,000 / 7% / 5-year payment");
+      assert(await page.locator("#amortBody tr").count() === 60, "Expected 60 amortization rows");
+      assert(await page.locator(".chart-fallback").isVisible(), "Expected an unavailable-chart message");
     });
   });
 
