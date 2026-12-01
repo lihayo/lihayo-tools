@@ -91,7 +91,7 @@ The 31 affected production routes mapped to the PR's changed HTML files are: `/1
 
 ## 5. Files changed
 
-The current branch comparison against `main` shows 39 changed files:
+The current PR comparison against `main` shows **47 changed files**:
 
 ```text
 .github/workflows/site-quality.yml
@@ -103,6 +103,8 @@ The current branch comparison against `main` shows 39 changed files:
 30000-loan-calculator/index.html
 404.html
 50000-loan-calculator/index.html
+AUDIT-REMEDIATION-REPORT-2026-11-30.md
+about.html
 amortization-calculator/index.html
 apr-calculator/index.html
 auto-loan-calculator/index.html
@@ -113,8 +115,10 @@ date-calculator/index.html
 dti-calculator/index.html
 embed/index.html
 expense-tracker/index.html
+extra-payment-calculator/index.html
 hourly-to-salary/index.html
 ideal-weight-women/index.html
+index.html
 lab-age/index.html
 llms.txt
 loan/index.html
@@ -125,13 +129,18 @@ password/index.html
 percentage-calculator/index.html
 privacy.html
 qr-code/index.html
+scripts/accessibility-audit.mjs
+scripts/browser-smoke-test.mjs
+scripts/cdn-normal-load-test.mjs
+scripts/cross-browser-audit.mjs
+scripts/full-page-browser-audit.mjs
+scripts/production-preview-diff.mjs
 scripts/site-audit.mjs
 sitemap.xml
 tdee-calculator/index.html
 terms.html
 text-case/index.html
 word-counter/index.html
-AUDIT-REMEDIATION-REPORT-2026-11-30.md
 ```
 
 ## 6. Verification completed
