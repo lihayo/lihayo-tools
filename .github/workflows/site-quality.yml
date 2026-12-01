@@ -36,3 +36,6 @@ jobs:
 
       - name: Run browser smoke tests
         run: node scripts/browser-smoke-test.mjs
+
+      - name: Audit every page at desktop and mobile widths
+        run: node scripts/full-page-browser-audit.mjs
