@@ -5,7 +5,7 @@ import { firefox, webkit } from "playwright";
 
 const ROOT = process.cwd();
 const PORT = 4175;
-const ORIGIN = \`http://127.0.0.1:\${PORT}\`;
+const ORIGIN = `http://127.0.0.1:${PORT}`;
 const failures = [];
 const files = [];
 
@@ -56,20 +56,20 @@ for (const item of [{name:"Firefox",engine:firefox},{name:"WebKit",engine:webkit
         page.on("pageerror", error => errors.push(error.message));
         try {
           const response = await page.goto(ORIGIN + route,{waitUntil:"domcontentloaded"});
-          if (!response || response.status() !== 200) failures.push(\`\${item.name} \${route} [\${viewport.name}]: document did not return HTTP 200\`);
+          if (!response || response.status() !== 200) failures.push(`${item.name} ${route} [${viewport.name}]: document did not return HTTP 200`);
           await page.waitForTimeout(100);
           const metrics = await page.evaluate(()=>({title:document.title.trim(),h1:!!document.querySelector("h1"),width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth}));
-          if (!metrics.title) failures.push(\`\${item.name} \${route} [\${viewport.name}]: missing title\`);
-          if (!metrics.h1) failures.push(\`\${item.name} \${route} [\${viewport.name}]: missing H1\`);
-          if (metrics.scrollWidth > metrics.width + 2) failures.push(\`\${item.name} \${route} [\${viewport.name}]: horizontal overflow \${metrics.scrollWidth} > \${metrics.width}\`);
-          for (const error of errors) failures.push(\`\${item.name} \${route} [\${viewport.name}]: \${error}\`);
-        } catch(error) { failures.push(\`\${item.name} \${route} [\${viewport.name}]: \${error.message}\`); }
+          if (!metrics.title) failures.push(`${item.name} ${route} [${viewport.name}]: missing title`);
+          if (!metrics.h1) failures.push(`${item.name} ${route} [${viewport.name}]: missing H1`);
+          if (metrics.scrollWidth > metrics.width + 2) failures.push(`${item.name} ${route} [${viewport.name}]: horizontal overflow ${metrics.scrollWidth} > ${metrics.width}`);
+          for (const error of errors) failures.push(`${item.name} ${route} [${viewport.name}]: ${error}`);
+        } catch(error) { failures.push(`${item.name} ${route} [${viewport.name}]: ${error.message}`); }
         finally { await page.close(); }
       }
     }
   } finally { await browser.close(); }
 }
 await new Promise(ok=>server.close(ok));
-console.log(\`Cross-browser audit: \${files.length} HTML pages x 2 viewports x 2 engines.\`);
-if (failures.length) { console.error(\`Found \${failures.length} issue(s):\`); for (const f of failures) console.error("- "+f); process.exitCode=1; }
+console.log(`Cross-browser audit: ${files.length} HTML pages x 2 viewports x 2 engines.`);
+if (failures.length) { console.error(`Found ${failures.length} issue(s):`); for (const f of failures) console.error("- "+f); process.exitCode=1; }
 else console.log("Firefox and WebKit: all pages passed desktop/mobile rendering checks.");
