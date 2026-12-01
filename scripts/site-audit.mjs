@@ -83,12 +83,12 @@ function checkLocalLinks(file, html) {
       continue;
     }
     const target = pathname.startsWith("/")
-      ? join(ROOT, pathname.replace(/^\\/+/, ""))
+      ? join(ROOT, pathname.replace(/^\/+/, ""))
       : resolve(join(ROOT, relative(ROOT, file), ".."), pathname);
     const candidates = pathname.endsWith("/")
       ? [join(target, "index.html")]
       : [target, join(target, "index.html")];
-    if (!candidates.some(candidate => candidate === ROOT || candidate.startsWith(ROOT + sep) ? existsSync(candidate) : false)) {
+    if (!candidates.some(candidate => (candidate === ROOT || candidate.startsWith(ROOT + sep)) && existsSync(candidate))) {
       fail(rel, `Local link or asset does not resolve: ${raw}`);
     }
   }
