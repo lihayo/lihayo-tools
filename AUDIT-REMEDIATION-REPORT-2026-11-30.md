@@ -190,10 +190,10 @@ The annual-rate comparison tables and term comparison tables on the $25,000, $30
 
 Automated headless Chromium tests have now run successfully against a local copy of the remediation branch. Manual visual and accessibility review, other browser engines, and production verification remain open. The live production site was not changed or tested as part of this PR. The following remain open:
 
-1. Manual desktop and mobile visual review, plus testing in Safari, Firefox, and Edge (the automated browser tests use Chromium only).
-2. Visual comparison of Chart.js success versus failure modes on production; automated tests deliberately blocked the CDN to test fallback, but did not test the live CDN's success path.
-3. Full keyboard navigation, focus behavior, and screen-reader testing.
-4. Testing of external CDN/library availability and clipboard permissions in real browser security contexts.
+1. Manual desktop and mobile visual review, plus testing in real Safari and Edge. Automated Chromium desktop/mobile, Firefox, and WebKit desktop/mobile checks passed on commit `3f4a24f`; WebKit automation is not identical to testing the Safari application.
+2. Manual visual comparison of Chart.js success versus failure modes on production. The automated Chart.js CDN success-path test passed for the two configured calculator pages; visual review in real production browsers remains open.
+3. Full keyboard navigation and screen-reader testing. The automated axe WCAG 2.1 A/AA serious/critical scan and initial Tab-focus check passed, but they are not a substitute for a complete manual assistive-technology review.
+4. Testing clipboard permissions and copy/paste behavior in real browser security contexts. Chart.js CDN normal-load automation passed; the Password Generator now reports clipboard failures accurately.
 5. Validation of structured data using Google's Rich Results Test or Schema Markup Validator.
 6. Live production comparison after an explicitly approved deployment.
 7. Legal review of the Privacy Policy and Terms of Service for the operator's actual jurisdiction and third-party arrangements.
