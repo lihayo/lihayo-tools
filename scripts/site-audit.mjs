@@ -82,9 +82,7 @@ function checkLocalLinks(file, html) {
       fail(rel, `Invalid local link or asset URL: ${raw}`);
       continue;
     }
-    const target = pathname.startsWith("/")
-      ? join(ROOT, pathname.replace(/^\/+/, ""))
-      : resolve(join(ROOT, relative(ROOT, file), ".."), pathname);
+    const target = join(ROOT, pathname.replace(/^\/+/, ""));
     const candidates = pathname.endsWith("/")
       ? [join(target, "index.html")]
       : [target, join(target, "index.html")];
@@ -96,6 +94,7 @@ function checkLocalLinks(file, html) {
 
 function checkHtml(file, html) {
   const rel = relative(ROOT, file).split(sep).join("/");
+  checkLocalLinks(file, html);
   if (!/<html\b/i.test(html) || !/<\/html\s*>/i.test(html)) {
     fail(rel, "HTML document is missing an opening or closing html tag");
   }
