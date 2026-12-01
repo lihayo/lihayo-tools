@@ -6,7 +6,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 const ROOT = process.cwd();
 const PORT = 4176;
-const ORIGIN = \`http://127.0.0.1:\${PORT}\`;
+const ORIGIN = `http://127.0.0.1:${PORT}`;
 const files = [];
 const failures = [];
 
@@ -54,16 +54,16 @@ try {
       await page.goto(ORIGIN + route, { waitUntil: "domcontentloaded" });
       const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
       for (const violation of result.violations.filter(v => v.impact === "critical" || v.impact === "serious")) {
-        failures.push(\`\${route}: \${violation.impact} \${violation.id} - \${violation.help} (\${violation.nodes.length} node(s))\`);
+        failures.push(`${route}: ${violation.impact} ${violation.id} - ${violation.help} (${violation.nodes.length} node(s))`);
       }
       await page.keyboard.press("Tab");
       const focus = await page.evaluate(() => ({
         tag: document.activeElement?.tagName,
         visible: !!document.activeElement && document.activeElement.getClientRects().length > 0
       }));
-      if (!focus.tag || focus.tag === "BODY" || !focus.visible) failures.push(\`\${route}: first Tab did not focus a visible element\`);
+      if (!focus.tag || focus.tag === "BODY" || !focus.visible) failures.push(`${route}: first Tab did not focus a visible element`);
     } catch (error) {
-      failures.push(\`\${route}: \${error.message}\`);
+      failures.push(`${route}: ${error.message}`);
     } finally {
       await page.close();
     }
@@ -72,9 +72,9 @@ try {
   if (browser) await browser.close();
   await new Promise(ok => server.close(ok));
 }
-console.log(\`Accessibility audit scanned \${files.length} pages for WCAG 2.1 A/AA issues and initial keyboard focus.\`);
+console.log(`Accessibility audit scanned ${files.length} pages for WCAG 2.1 A/AA issues and initial keyboard focus.`);
 if (failures.length) {
-  console.error(\`Found \${failures.length} serious/critical issue(s):\`);
+  console.error(`Found ${failures.length} serious/critical issue(s):`);
   for (const failure of failures) console.error("- " + failure);
   process.exitCode = 1;
 } else console.log("No serious/critical axe violations or missing initial keyboard focus detected.");
