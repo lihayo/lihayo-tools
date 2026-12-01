@@ -9,10 +9,10 @@
 <style>
   :root {
     --ink: #0f172a;
-    --muted: #64748b;
+    --muted: #475569;
     --line: #e2e8f0;
     --accent: #2563eb;
-    --blue: #3b82f6;
+    --blue: #1d4ed8;
     --green: #22c55e;
     --yellow: #eab308;
     --red: #ef4444;
@@ -167,7 +167,7 @@
   }
 
   .input-wrap input::placeholder {
-    color: #94a3b8;
+    color: #475569;
     font-weight: 400;
   }
 
@@ -184,7 +184,7 @@
     transform: translateY(-50%);
     font-size: 13px;
     font-weight: 600;
-    color: #94a3b8;
+    color: #475569;
     pointer-events: none;
   }
 
@@ -223,7 +223,7 @@
     font-weight: 800;
     line-height: 1;
     letter-spacing: -0.04em;
-    color: #94a3b8;
+    color: #475569;
     font-variant-numeric: tabular-nums;
     transition: color 0.25s ease;
   }
@@ -235,7 +235,7 @@
     font-weight: 700;
     border-radius: 999px;
     background: #e2e8f0;
-    color: #64748b;
+    color: #475569;
     white-space: nowrap;
     transition: background 0.2s ease, color 0.2s ease;
   }
@@ -243,7 +243,7 @@
   .bmi-category.empty {
     padding: 0;
     background: transparent;
-    color: #94a3b8;
+    color: #475569;
     font-weight: 500;
     font-size: 13px;
   }
@@ -262,8 +262,8 @@
     height: 12px;
     border-radius: 999px;
     background: linear-gradient(to right,
-      #3b82f6 0%,
-      #3b82f6 12%,
+      #1d4ed8 0%,
+      #1d4ed8 12%,
       #22c55e 16%,
       #22c55e 38%,
       #eab308 42%,
@@ -298,7 +298,7 @@
     margin-top: 10px;
     font-size: 11px;
     font-weight: 600;
-    color: #94a3b8;
+    color: #475569;
   }
 
   .scale-labels span {
@@ -318,7 +318,7 @@
     font-size: 12px;
     line-height: 1.55;
     text-align: center;
-    color: #94a3b8;
+    color: #475569;
   }
 
   @media (max-width: 400px) {
@@ -439,7 +439,7 @@
     var SCALE_MAX = 40;
 
     var COLORS = {
-      under:  '#3b82f6',
+      under:  '#1d4ed8',
       normal: '#22c55e',
       over:   '#eab308',
       obese:  '#ef4444'
@@ -503,7 +503,7 @@
 
     function setEmptyState(message) {
       els.bmiValue.textContent = '—';
-      els.bmiValue.style.color = '#94a3b8';
+      els.bmiValue.style.color = '#475569';
       els.bmiCategory.textContent = message;
       els.bmiCategory.className = 'bmi-category empty';
       els.marker.classList.remove('visible');
