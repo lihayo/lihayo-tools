@@ -74,7 +74,7 @@ function checkLocalLinks(file, html) {
   const attributes = [...html.matchAll(/\\b(?:href|src)\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))/gi)];
   for (const match of attributes) {
     const raw = (match[1] ?? match[2] ?? match[3] ?? "").trim();
-    if (!raw || /^(?:#|https?:|mailto:|tel:|data:|javascript:|blob:|\\/\\/)/i.test(raw)) continue;
+    if (!raw || /^(?:#|https?:|mailto:|tel:|data:|javascript:|blob:|\/\/)/i.test(raw)) continue;
     let pathname;
     try {
       pathname = decodeURIComponent(new URL(raw, "https://local.test/" + rel).pathname);
