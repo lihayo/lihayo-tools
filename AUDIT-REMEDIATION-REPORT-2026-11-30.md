@@ -1,6 +1,8 @@
 # Lihayo Tools — Audit and Remediation Report
 
-**Date:** 2026-11-30  
+**Original audit date:** 2026-11-30
+
+**Status update:** 2026-12-01  
 **Repository:** `lihayo/lihayo-tools`  
 **Base branch:** `main`  
 **Remediation branch:** `fix/phase2-calculator-reliability-2026-11-30`  
@@ -8,11 +10,19 @@
 
 ## 1. Executive summary
 
-The remediation branch now changes **38 website and QA-support files** (33 HTML pages, `llms.txt`, `sitemap.xml`, two automated test scripts, and the GitHub Actions workflow) plus this report, for **39 changed files total** against `main`.
+The current PR comparison changes **49 files total** against `main`, including all **36 HTML pages**, `llms.txt`, `sitemap.xml`, the audit and browser-test scripts, the GitHub Actions workflow, deployment configuration, and this report. This replaces the earlier 39-file count, which became outdated as accessibility and contrast fixes were added.
 
 The work has expanded beyond the initial calculator repairs to include site-wide encoding and HTML corrections, browser-storage disclosures, SEO metadata, and a complete JavaScript syntax sweep across the repository's HTML pages.
 
 The default `main` branch remains unchanged. This PR is still a draft, has not been merged, and has not triggered a production deployment.
+
+## 1A. Verification update — 2026-12-01
+
+- Current remediation head before the latest comparison-script corrections: `3f4a24fb74b0a6d106f2e64b16917f8f4d7580da`. All 36 HTML files are changed relative to `main`; the static audit and Playwright workflow passed on that commit.
+- The production comparison recorded 31 production routes with mojibake markers. Each of those 31 routes has a corresponding HTML source file changed in this PR; the PR changes all 36 HTML files. The source-level audit on the remediation branch passed, but this does not mean production has been repaired: production remains on the unmerged `main` version.
+- The previous “66 routes with differences” result is not a valid defect count. The comparison script used a hard-coded Preview URL associated with commit `dd5a843`, not the current PR head, and its counter mixed per-route metadata differences with mojibake findings. The script has now been changed to discover the Preview URL from the PR deployment comment and verify that its commit matches the tested PR head. It separately reports unique routes, field differences, mojibake findings, and request errors. The new script/workflow changes require a fresh CI run before their behavior can be called verified.
+- The latest fully successful site-quality run before those comparison-script changes was run `46646802884` on commit `3f4a24f`. It passed static checks, 10 browser smoke tests, desktop/mobile rendering, Firefox/WebKit rendering, the WCAG 2.1 A/AA serious/critical audit and initial keyboard focus, and Chart.js CDN checks.
+- PR #1 remains open and Draft. No production deployment or merge has been performed. The report count and previous 66-item figure should not be used as final acceptance evidence until the new current-commit comparison has completed.
 
 ## 2. Critical calculator and tool repairs
 
