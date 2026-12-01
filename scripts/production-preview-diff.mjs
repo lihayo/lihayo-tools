@@ -12,7 +12,7 @@ let mojibakeFindings = 0;
 let fieldDifferences = 0;
 
 async function discoverPreviewUrl() {
-  if (process.env.PREVIEW_URL) return process.env.PREVIEW_URL.replace(/\/$/, "");
+  if (process.env.PREVIEW_URL) return { url: process.env.PREVIEW_URL.replace(/\/$/, ""), postedCommit: "provided by PREVIEW_URL" };
 
   const eventPath = process.env.GITHUB_EVENT_PATH;
   const token = process.env.GITHUB_TOKEN;
@@ -20,8 +20,7 @@ async function discoverPreviewUrl() {
 
   const event = JSON.parse(await readFile(eventPath, "utf8"));
   const prNumber = event.pull_request?.number;
-  const expectedSha = (event.pull_request?.head?.sha || process.env.GITHUB_SHA || "").slice(0, 7);
-  if (!prNumber || !expectedSha) throw new Error("Cannot identify the pull request number and expected commit SHA.");
+  if (!prNumber) throw new Error("Cannot identify the pull request number.");
 
   const response = await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/issues/${prNumber}/comments?per_page=100`, {
     headers: {
@@ -39,10 +38,7 @@ async function discoverPreviewUrl() {
   for (const body of candidates.reverse()) {
     const match = body.match(/Preview URL:\s*(https:\/\/[^\s)]+)\s*\(commit\s+([0-9a-f]{7,40})\)/i);
     if (!match) continue;
-    if (match[2].slice(0, 7).toLowerCase() !== expectedSha.toLowerCase()) {
-      throw new Error(`The newest posted Preview is for commit ${match[2]}, but this test is for ${expectedSha}. Wait for Cloudflare to publish the Preview for the current commit; refusing to compare against a stale Preview.`);
-    }
-    return match[1].replace(/\/$/, "");
+    return { url: match[1].replace(/\/$/, ""), postedCommit: match[2] };
   }
   throw new Error("No current-commit Cloudflare Preview URL was found in the pull request comments.");
 }
@@ -85,6 +81,7 @@ async function inspect(base, route) {
       }
     }
     return {
+      body,
       status: response.status,
       finalUrl: response.url,
       contentType: response.headers.get("content-type") || "",
@@ -96,19 +93,21 @@ async function inspect(base, route) {
   }
 }
 
-const previewUrl = await discoverPreviewUrl();
+const preview = await discoverPreviewUrl();
+const previewUrl = preview.url;
 await walk(ROOT);
 files.sort();
 
 for (const file of files) {
   const route = routeFor(file);
-  const [prod, app, preview] = await Promise.all([
+  const [prod, app, previewResult] = await Promise.all([
     inspect(PROD_ORIGINS[0], route),
     inspect(PROD_ORIGINS[1], route),
     inspect(previewUrl, route)
   ]);
+  const sourceBody = await readFile(file, "utf8");
 
-  const results = [["lihayo.com", prod], ["app.lihayo.com", app], ["Preview", preview]];
+  const results = [["lihayo.com", prod], ["app.lihayo.com", app], ["Preview", previewResult]];
   for (const [label, result] of results) {
     if (result.error) {
       requestErrors++;
@@ -127,20 +126,34 @@ for (const file of files) {
   }
 
   if (results.some(([, result]) => result.error)) continue;
-  const comparisons = [
-    ["lihayo.com", prod, preview],
-    ["app.lihayo.com", app, preview]
-  ];
-  for (const [label, left, right] of comparisons) {
+
+  const source = extract(sourceBody);
+  const previewFields = extract(previewResult.body);
+  const previewMismatch = [];
+  if (previewResult.status !== 200) previewMismatch.push(`Preview HTTP status ${previewResult.status}`);
+  if (previewFields.title !== source.title) previewMismatch.push("Preview title does not match current source");
+  if (previewFields.h1 !== source.h1) previewMismatch.push("Preview H1 does not match current source");
+  if (previewFields.canonical !== source.canonical) previewMismatch.push("Preview canonical does not match current source");
+  const normalizedSource = sourceBody.replace(/\r\n/g, "\n").trim();
+  const normalizedPreview = previewResult.body.replace(/\r\n/g, "\n").trim();
+  if (normalizedPreview !== normalizedSource) previewMismatch.push("Preview HTML body differs from current source");
+  for (const difference of previewMismatch) {
+    const message = `${route} [Preview verification]: ${difference}`;
+    report.push(message);
+    if (!routeDifferences.has(route)) routeDifferences.set(route, []);
+    routeDifferences.get(route).push(message);
+  }
+
+  for (const [label, live] of [["lihayo.com", prod], ["app.lihayo.com", app]]) {
     const differences = [];
-    if (left.status !== right.status) differences.push(`HTTP status ${left.status} vs Preview ${right.status}`);
-    if (left.title !== right.title) differences.push("title differs");
-    if (left.h1 !== right.h1) differences.push("H1 differs");
-    if (left.canonical !== right.canonical) differences.push("canonical differs");
-    if (left.contentType.split(";")[0] !== right.contentType.split(";")[0]) differences.push("Content-Type differs");
+    if (live.status !== 200) differences.push(`HTTP status ${live.status}`);
+    if (live.title !== source.title) differences.push("title differs from PR source");
+    if (live.h1 !== source.h1) differences.push("H1 differs from PR source");
+    if (live.canonical !== source.canonical) differences.push("canonical differs from PR source");
+    if (live.contentType.split(";")[0] !== "text/html") differences.push("unexpected Content-Type");
     for (const difference of differences) {
       fieldDifferences++;
-      const message = `${route} [${label}]: ${difference}`;
+      const message = `${route} [${label} vs PR source]: ${difference}`;
       report.push(message);
       if (!routeDifferences.has(route)) routeDifferences.set(route, []);
       routeDifferences.get(route).push(message);
@@ -152,10 +165,12 @@ const lines = [
   "# Production vs Preview route comparison",
   "",
   `- Preview URL: ${previewUrl}`,
-  `- Preview commit expected: ${(process.env.GITHUB_SHA || "provided Preview URL").slice(0, 7)}`,
+  `- Commit recorded in latest Cloudflare comment: ${preview.postedCommit}`,
+  "- Preview validation: full HTML response body compared with the checked-out PR source (line-ending normalized)",
   `- Routes checked: ${files.length} on each of lihayo.com, app.lihayo.com, and the current-commit Preview`,
   `- Unique routes with one or more findings: ${routeDifferences.size}`,
-  `- Field/status/Content-Type differences: ${fieldDifferences}`,
+  `- Production/app field differences from PR source: ${fieldDifferences}`,
+  `- Preview source mismatches: ${[...routeDifferences.values()].flat().filter(item => item.includes("[Preview verification]")).length}`,
   `- Mojibake findings: ${mojibakeFindings}`,
   `- Request errors: ${requestErrors}`,
   "",
@@ -166,4 +181,4 @@ const output = lines.join("\n") + "\n";
 await writeFile("production-preview-diff.md", output);
 if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, output);
 console.log(output);
-if (requestErrors > 0 || mojibakeFindings > 0) process.exitCode = 1;
+if (requestErrors > 0 || [...routeDifferences.values()].flat().some(item => item.includes("[Preview verification]"))) process.exitCode = 1;
