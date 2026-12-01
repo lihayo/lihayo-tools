@@ -1,4 +1,5 @@
 import { readdir, readFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import vm from "node:vm";
 
@@ -66,6 +67,31 @@ function collectJsonLd(html, file) {
     }
   }
   return values;
+}
+
+function checkLocalLinks(file, html) {
+  const rel = relative(ROOT, file).split(sep).join("/");
+  const attributes = [...html.matchAll(/\\b(?:href|src)\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))/gi)];
+  for (const match of attributes) {
+    const raw = (match[1] ?? match[2] ?? match[3] ?? "").trim();
+    if (!raw || /^(?:#|https?:|mailto:|tel:|data:|javascript:|blob:|\\/\\/)/i.test(raw)) continue;
+    let pathname;
+    try {
+      pathname = decodeURIComponent(new URL(raw, "https://local.test/" + rel).pathname);
+    } catch {
+      fail(rel, `Invalid local link or asset URL: ${raw}`);
+      continue;
+    }
+    const target = pathname.startsWith("/")
+      ? join(ROOT, pathname.replace(/^\\/+/, ""))
+      : resolve(join(ROOT, relative(ROOT, file), ".."), pathname);
+    const candidates = pathname.endsWith("/")
+      ? [join(target, "index.html")]
+      : [target, join(target, "index.html")];
+    if (!candidates.some(candidate => candidate === ROOT || candidate.startsWith(ROOT + sep) ? existsSync(candidate) : false)) {
+      fail(rel, `Local link or asset does not resolve: ${raw}`);
+    }
+  }
 }
 
 function checkHtml(file, html) {
