@@ -11,12 +11,12 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-
 .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; max-width: 600px; margin: 0 auto; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
 h1 { font-size: 1.2rem; margin-top: 0; color: #0f172a; }
 .field { margin-bottom: 15px; }
-label { display: block; font-size: 0.85rem; color: #64748b; margin-bottom: 5px; }
+label { display: block; font-size: 0.85rem; color: #475569; margin-bottom: 5px; }
 input { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; }
 .result-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-size: 0.95rem; }
 .result-row span:last-child { font-weight: 600; color: #2563eb; }
 .chart-wrap { margin-top: 20px; height: 200px; }
-.footer-brand { text-align: center; font-size: 12px; margin-top: 15px; color: #94a3b8; }
+.footer-brand { text-align: center; font-size: 12px; margin-top: 15px; color: #475569; }
 .footer-brand a { color: #2563eb; text-decoration: none; font-weight: 600; }
 </style>
 <meta name="robots" content="noindex,follow">
@@ -31,7 +31,7 @@ input { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8p
   <div class="result-row"><span>Monthly Payment</span><span id="monthlyPayment">—</span></div>
   <div class="result-row"><span>Total Interest</span><span id="totalInterest">—</span></div>
   <div class="result-row"><span>Total Payment</span><span id="totalPayment">—</span></div>
-  <div class="chart-wrap"><canvas id="loanChart" aria-label="Principal and interest chart"></canvas><p id="chartFallback" role="status" hidden style="font-size:.85rem;color:#64748b;">The chart is unavailable. Your payment results are still calculated.</p></div>
+  <div class="chart-wrap"><canvas id="loanChart" aria-label="Principal and interest chart"></canvas><p id="chartFallback" role="status" hidden style="font-size:.85rem;color:#475569;">The chart is unavailable. Your payment results are still calculated.</p></div>
   <div class="footer-brand">Powered by <a href="https://lihayo.com/loan/" target="_blank" rel="noopener">Lihayo Tools</a></div>
 </div>
 <script>
