@@ -24,7 +24,7 @@ const server=await startServer();let browser;
 try{
   browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
   for(const test of [
-    {route:"/25000-loan-calculator/",canvas:"#loanChart",fallback:".chart-fallback",input:"#rate",value:"7"},
+    {route:"/50000-loan-calculator/",canvas:"#loanChart",fallback:".chart-fallback",input:"#rate",value:"7"},
     {route:"/boat-loan-calculator/",canvas:"#boatChart",fallback:"#chartFallback",input:"#interestRate",value:"7.5"}
   ]){
     const page=await browser.newPage();
