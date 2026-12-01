@@ -29,13 +29,22 @@ jobs:
         run: node scripts/site-audit.mjs
 
       - name: Install Playwright
-        run: npm install --no-save --no-package-lock playwright
+        run: npm install --no-save --no-package-lock playwright @axe-core/playwright
 
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium firefox webkit
 
       - name: Run browser smoke tests
         run: node scripts/browser-smoke-test.mjs
 
       - name: Audit every page at desktop and mobile widths
         run: node scripts/full-page-browser-audit.mjs
+
+      - name: Audit Firefox and WebKit at desktop and mobile widths
+        run: node scripts/cross-browser-audit.mjs
+
+      - name: Run accessibility and keyboard audit
+        run: node scripts/accessibility-audit.mjs
+
+      - name: Test Chart.js with CDN available
+        run: node scripts/cdn-normal-load-test.mjs
