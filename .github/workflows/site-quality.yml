@@ -47,7 +47,9 @@ jobs:
         run: node scripts/accessibility-audit.mjs
 
       - name: Test Chart.js with CDN available
+        if: always()
         run: node scripts/cdn-normal-load-test.mjs
 
       - name: Compare production and preview routes
+        if: always()
         run: node scripts/production-preview-diff.mjs
