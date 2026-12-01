@@ -84,7 +84,7 @@ function checkLocalLinks(file, html) {
       try {
         pathname = decodeURIComponent(new URL(raw, "https://local.test/" + rel).pathname);
       } catch {
-        fail(rel, \`Invalid local link or asset URL: \${raw}\`);
+        fail(rel, `Invalid local link or asset URL: ${raw}`);
         continue;
       }
       const target = join(ROOT, pathname.replace(/^\/+/, ""));
@@ -92,7 +92,7 @@ function checkLocalLinks(file, html) {
         ? [join(target, "index.html")]
         : [target, join(target, "index.html")];
       if (!candidates.some(candidate => (candidate === ROOT || candidate.startsWith(ROOT + sep)) && existsSync(candidate))) {
-        fail(rel, \`Local link or asset does not resolve: \${raw}\`);
+        fail(rel, `Local link or asset does not resolve: ${raw}`);
       }
     }
   }
