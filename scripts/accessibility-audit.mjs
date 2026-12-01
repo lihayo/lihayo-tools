@@ -49,7 +49,8 @@ try {
   browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
   for (const file of files) {
     const route = routeFor(file);
-    const page = await browser.newPage();
+    const context = await browser.newContext();
+    const page = await context.newPage();
     try {
       await page.goto(ORIGIN + route, { waitUntil: "domcontentloaded" });
       const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
@@ -65,7 +66,7 @@ try {
     } catch (error) {
       failures.push(`${route}: ${error.message}`);
     } finally {
-      await page.close();
+      await context.close();
     }
   }
 } finally {
