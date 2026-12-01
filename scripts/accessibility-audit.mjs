@@ -56,8 +56,15 @@ try {
       const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
       for (const violation of result.violations.filter(v => v.impact === "critical" || v.impact === "serious")) {
         failures.push(`${route}: ${violation.impact} ${violation.id} - ${violation.help} (${violation.nodes.length} node(s))`);
+        for (const node of violation.nodes) {
+          console.error("A11Y_NODE " + JSON.stringify({
+            route, rule: violation.id, impact: violation.impact,
+            target: node.target, html: node.html, summary: node.failureSummary,
+            related: node.any?.map(item => ({ message: item.message, data: item.data }))
+          }));
+        }
       }
-      await page.keyboard.press("Tab");
+            await page.keyboard.press("Tab");
       const focus = await page.evaluate(() => ({
         tag: document.activeElement?.tagName,
         visible: !!document.activeElement && document.activeElement.getClientRects().length > 0
