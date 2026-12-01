@@ -71,7 +71,7 @@ function collectJsonLd(html, file) {
 
 function checkLocalLinks(file, html) {
   const rel = relative(ROOT, file).split(sep).join("/");
-  const attributes = [...html.matchAll(/\\b(?:href|src)\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))/gi)];
+  const attributes = [...html.matchAll(/\b(?:href|src)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi)];
   for (const match of attributes) {
     const raw = (match[1] ?? match[2] ?? match[3] ?? "").trim();
     if (!raw || /^(?:#|https?:|mailto:|tel:|data:|javascript:|blob:|\/\/)/i.test(raw)) continue;
