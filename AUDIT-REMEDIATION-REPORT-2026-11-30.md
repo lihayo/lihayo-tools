@@ -32,7 +32,7 @@ The 31 affected production routes mapped to the PR's changed HTML files are: `/1
 
 ## 1B. PR #1 final code-review findings
 
-- Current PR head: `05452bb887df5939bbeb5f67fd108b9305e1f69f`; PR #1 contains 47 changed files, including all 36 HTML pages. It remains open, Draft, and unmerged.
+- The application-code review includes the latest application change `efb86a354edc2e3f7fa4812900827253db4aa56a`; subsequent commits updated only this report. PR #1 contains 47 changed files, including all 36 HTML pages. It remains open, Draft, and unmerged.
 - The GitHub Actions workflow has read-only repository contents permission plus read-only issue-comment permission for retrieving the Preview URL. It contains no production deployment step.
 - The two Cloudflare deployment/resource configuration files introduced earlier (`wrangler.jsonc` and `.assetsignore`) were removed from this PR to comply with the instruction not to change Cloudflare configuration. The Cloudflare Workers Builds check subsequently failed on the branch. Its detailed build log is in the Cloudflare dashboard and was not accessible in this review, so the precise cause remains unverified. This blocks merge readiness until the user decides whether those configuration files may be included or supplies an approved existing deployment configuration path.
 - The compare API reports the PR branch is 256 commits ahead of `main`, although its net file diff is 47 files. If the PR is eventually approved for merge, a squash merge is recommended to avoid adding the long commit sequence to `main`.
