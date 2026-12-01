@@ -74,25 +74,25 @@ function checkLocalLinks(file, html) {
   // Inspect real HTML element tags only. Scanning the entire document for
   // href/src text also matches JavaScript properties such as a.href =
   // canvas.toDataURL(...) and a.href = img.src.
-  const tags = [...html.matchAll(/<(?:a|area|link|script|img|source|iframe|audio|video|input|base)\\b[^>]*>/gi)];
+  const tags = [...html.matchAll(/<(?:a|area|link|script|img|source|iframe|audio|video|input|base)\b[^>]*>/gi)];
   for (const tagMatch of tags) {
     const tag = tagMatch[0];
     for (const name of ["href", "src"]) {
       const raw = attr(tag, name).trim();
-      if (!raw || /^(?:#|https?:|mailto:|tel:|data:|javascript:|blob:|\\/\\/)/i.test(raw)) continue;
+      if (!raw || /^(?:#|https?:|mailto:|tel:|data:|javascript:|blob:|\/\/)/i.test(raw)) continue;
       let pathname;
       try {
         pathname = decodeURIComponent(new URL(raw, "https://local.test/" + rel).pathname);
       } catch {
-        fail(rel, `Invalid local link or asset URL: ${raw}`);
+        fail(rel, \`Invalid local link or asset URL: \${raw}\`);
         continue;
       }
-      const target = join(ROOT, pathname.replace(/^\\/+/, ""));
+      const target = join(ROOT, pathname.replace(/^\/+/, ""));
       const candidates = pathname.endsWith("/")
         ? [join(target, "index.html")]
         : [target, join(target, "index.html")];
       if (!candidates.some(candidate => (candidate === ROOT || candidate.startsWith(ROOT + sep)) && existsSync(candidate))) {
-        fail(rel, `Local link or asset does not resolve: ${raw}`);
+        fail(rel, \`Local link or asset does not resolve: \${raw}\`);
       }
     }
   }
