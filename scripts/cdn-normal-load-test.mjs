@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { resolve, extname, sep } from "node:path";
 import { chromium } from "playwright";
 
-const ROOT=process.cwd(), PORT=4177, ORIGIN=\`http://127.0.0.1:\${PORT}\`, failures=[];
+const ROOT=process.cwd(), PORT=4177, ORIGIN=`http://127.0.0.1:${PORT}`, failures=[];
 async function startServer(){
   const server=http.createServer(async(req,res)=>{
     try{
