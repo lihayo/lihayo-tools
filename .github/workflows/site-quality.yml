@@ -48,3 +48,6 @@ jobs:
 
       - name: Test Chart.js with CDN available
         run: node scripts/cdn-normal-load-test.mjs
+
+      - name: Compare production and preview routes
+        run: node scripts/production-preview-diff.mjs
