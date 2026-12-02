@@ -12,7 +12,7 @@ let mojibakeFindings = 0;
 let fieldDifferences = 0;
 
 async function discoverPreviewUrl() {
-  if (process.env.PREVIEW_URL) return { url: process.env.PREVIEW_URL.replace(/\/$/, ""), postedCommit: "provided by PREVIEW_URL" };
+  if (process.env.PREVIEW_URL) return { url: process.env.PREVIEW_URL.replace(/\\/$/, ""), postedCommit: "provided by PREVIEW_URL" };
 
   const eventPath = process.env.GITHUB_EVENT_PATH;
   const token = process.env.GITHUB_TOKEN;
@@ -21,6 +21,7 @@ async function discoverPreviewUrl() {
   const event = JSON.parse(await readFile(eventPath, "utf8"));
   const prNumber = event.pull_request?.number;
   if (!prNumber) throw new Error("Cannot identify the pull request number.");
+  const expectedCommit = process.env.GITHUB_SHA || event.pull_request.head?.sha || "";
 
   const response = await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/issues/${prNumber}/comments?per_page=100`, {
     headers: {
@@ -32,15 +33,32 @@ async function discoverPreviewUrl() {
   });
   if (!response.ok) throw new Error(`Could not read PR preview comments: HTTP ${response.status}`);
   const comments = await response.json();
-  const candidates = comments
-    .map(comment => comment.body || "")
-    .filter(body => /Preview URL/i.test(body));
-  for (const body of candidates.reverse()) {
-    const match = body.match(/Preview URL:\s*(https:\/\/[^\s)]+)\s*\(commit\s+([0-9a-f]{7,40})\)/i);
-    if (!match) continue;
-    return { url: match[1].replace(/\/$/, ""), postedCommit: match[2] };
+
+  for (const comment of comments.slice().reverse()) {
+    const body = comment.body || "";
+    const encoded = body.match(/\\[cloudflare-bot-data\\]:\\s*#([A-Za-z0-9+/=]+)/i)?.[1];
+    if (encoded) {
+      try {
+        const data = JSON.parse(Buffer.from(encoded, "base64").toString("utf8"));
+        for (const row of data.rows || []) {
+          const commit = row.commit_hash || "";
+          const urls = row.deployment_urls || [];
+          if (urls.length && (!expectedCommit || commit.startsWith(expectedCommit) || expectedCommit.startsWith(commit))) {
+            return { url: urls[0].replace(/\\/$/, ""), postedCommit: commit };
+          }
+        }
+      } catch {
+        // Ignore unrelated or malformed bot metadata and inspect the rendered comment below.
+      }
+    }
+
+    const url = body.match(/https:\\/\\/[^\\s"<>]+\\.workers\\.dev/i)?.[0];
+    const commit = body.match(/(?:commit\\s+|>)([0-9a-f]{7,40})(?:<|\\s|$)/i)?.[1] || "";
+    if (url && (!expectedCommit || commit.startsWith(expectedCommit) || expectedCommit.startsWith(commit))) {
+      return { url: url.replace(/\\/$/, ""), postedCommit: commit || "commit not exposed in rendered comment" };
+    }
   }
-  throw new Error("No current-commit Cloudflare Preview URL was found in the pull request comments.");
+  throw new Error(`No Cloudflare Preview URL matching current commit ${expectedCommit || "(unknown)"} was found in the pull request comments.`);
 }
 
 async function walk(dir) {
