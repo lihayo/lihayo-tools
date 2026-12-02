@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#eef1f6" />
 <meta name="msvalidate.01" content="60C5C7848CA7C84FCDA6E93B0D2B5D55" />
 <title>Case Converter</title>
+<link rel="canonical" href="https://lihayo.com/text-case/">
+<meta name="description" content="Convert text to uppercase, lowercase, title case, or sentence case directly in your browser. No sign-up required.">
 <style>
   :root{ --bg-1:#ffffff; --bg-2:#eef1f6; --card:#ffffff; --text:#111318; --muted:#8b909b; --border:#e7e9ee; --accent:#111318; --radius:18px; }
   *{ box-sizing:border-box; }
@@ -37,7 +39,7 @@
     <header><h1>Case Converter</h1><p>Paste your text, pick a format, copy it back.</p></header>
     <div class="card">
       <div class="card-head"><span class="label">Your text</span><button id="copy" class="copy" type="button" aria-live="polite">Copy</button></div>
-      <textarea id="text" spellcheck="false" placeholder="Type or paste your text here鈥?></textarea>
+      <textarea id="text" spellcheck="false" placeholder="Type or paste your text here...</textarea>
     </div>
     <div class="actions">
       <button type="button" data-case="upper">UPPERCASE</button>
@@ -46,6 +48,10 @@
       <button type="button" data-case="sentence">Sentence case</button>
     </div>
   </main>
+  <section style="max-width:680px;margin:28px auto 0;padding:0 4px;color:#667085;font-size:13px;line-height:1.7;">
+    <h2 style="margin:0 0 8px;color:#111318;font-size:16px;">How to Use the Case Converter</h2>
+    <p style="margin:0;">Paste or type your text, then choose Uppercase, Lowercase, Title Case, or Sentence Case. The converted text stays in the text box so you can review it before copying. The conversions run in your browser and do not require an account.</p>
+  </section>
 <script>
 (function () {
   'use strict';

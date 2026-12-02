@@ -3,14 +3,16 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>BMI Calculator 鈥?No ads, No signup, 100% local</title>
+<title>BMI Calculator | No Ads, No Sign-Up, 100% Local</title>
+<link rel="canonical" href="https://lihayo.com/bmi-pro/">
+<meta name="description" content="Calculate Body Mass Index from metric or imperial measurements and view standard adult BMI categories. Informational only; not a medical assessment.">
 <style>
   :root {
     --ink: #0f172a;
-    --muted: #64748b;
+    --muted: #475569;
     --line: #e2e8f0;
     --accent: #2563eb;
-    --blue: #3b82f6;
+    --blue: #1d4ed8;
     --green: #22c55e;
     --yellow: #eab308;
     --red: #ef4444;
@@ -34,7 +36,6 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* 淇敼浜嗚繖閲岀殑甯冨眬锛岃涓讳綋鍜?SEO 鏂囨湰鑳戒笂涓嬫帓鍒?*/
   body {
     display: flex;
     flex-direction: column;
@@ -166,7 +167,7 @@
   }
 
   .input-wrap input::placeholder {
-    color: #94a3b8;
+    color: #475569;
     font-weight: 400;
   }
 
@@ -183,7 +184,7 @@
     transform: translateY(-50%);
     font-size: 13px;
     font-weight: 600;
-    color: #94a3b8;
+    color: #475569;
     pointer-events: none;
   }
 
@@ -222,7 +223,7 @@
     font-weight: 800;
     line-height: 1;
     letter-spacing: -0.04em;
-    color: #94a3b8;
+    color: #475569;
     font-variant-numeric: tabular-nums;
     transition: color 0.25s ease;
   }
@@ -234,7 +235,7 @@
     font-weight: 700;
     border-radius: 999px;
     background: #e2e8f0;
-    color: #64748b;
+    color: #475569;
     white-space: nowrap;
     transition: background 0.2s ease, color 0.2s ease;
   }
@@ -242,7 +243,7 @@
   .bmi-category.empty {
     padding: 0;
     background: transparent;
-    color: #94a3b8;
+    color: #475569;
     font-weight: 500;
     font-size: 13px;
   }
@@ -261,8 +262,8 @@
     height: 12px;
     border-radius: 999px;
     background: linear-gradient(to right,
-      #3b82f6 0%,
-      #3b82f6 12%,
+      #1d4ed8 0%,
+      #1d4ed8 12%,
       #22c55e 16%,
       #22c55e 38%,
       #eab308 42%,
@@ -297,7 +298,7 @@
     margin-top: 10px;
     font-size: 11px;
     font-weight: 600;
-    color: #94a3b8;
+    color: #475569;
   }
 
   .scale-labels span {
@@ -317,7 +318,7 @@
     font-size: 12px;
     line-height: 1.55;
     text-align: center;
-    color: #94a3b8;
+    color: #475569;
   }
 
   @media (max-width: 400px) {
@@ -392,7 +393,7 @@
 
   <section class="result" aria-live="polite">
     <div class="bmi-row">
-      <div class="bmi-value" id="bmiValue">鈥?/div>
+      <div class="bmi-value" id="bmiValue">—</div>
       <div class="bmi-category empty" id="bmiCategory">Enter your details</div>
     </div>
 
@@ -417,20 +418,18 @@
 
 </main>
 
-<!-- 馃憞 SEO 鏂囨湰瀹岀編鎻掑叆鍦ㄨ繖閲?馃憞 -->
 <div style="max-width: 800px; margin: 40px auto; padding: 20px; color: #555; line-height: 1.6; background: #ffffff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.02);">
   <h2>About BMI</h2>
   <p>
-    Body Mass Index (BMI) is a simple screening measure calculated from your height and weight. It estimates whether your weight falls into an underweight, normal, overweight, or obese range, giving a quick general picture of body composition without any lab work.
+    Body Mass Index (BMI) is a screening measure calculated from your height and weight. It estimates whether an adult's weight falls into an underweight, normal, overweight, or obese range. BMI measures weight relative to height; it does not directly measure body fat or distinguish muscle from fat.
   </p>
   <p>
-    Maintaining a healthy BMI matters because both low and high values are linked to increased health risks. A BMI outside the normal range can indicate a higher chance of conditions such as heart disease, type 2 diabetes, or nutritional deficiency. BMI is not a diagnosis, but it is a useful early signal that helps you decide whether to adjust your lifestyle or speak with a healthcare professional.
+    In adults, a BMI outside the usual healthy range can be associated with health risks, but BMI alone does not diagnose a condition or describe a person's overall health. Use it as one screening measure alongside other information and professional guidance.
   </p>
   <p>
     This calculator runs 100% client-side in your browser. Unlike traditional online tools that send your height and weight to a remote server, everything here is computed locally on your own device. Your personal measurements are never uploaded, stored, or shared, making this a safer and more private way to check your BMI.
   </p>
 </div>
-<!-- 馃憜 SEO 鏂囨湰鎻掑叆缁撴潫 馃憜 -->
 
 <script>
   (function () {
@@ -440,7 +439,7 @@
     var SCALE_MAX = 40;
 
     var COLORS = {
-      under:  '#3b82f6',
+      under:  '#1d4ed8',
       normal: '#22c55e',
       over:   '#eab308',
       obese:  '#ef4444'
@@ -503,8 +502,8 @@
     }
 
     function setEmptyState(message) {
-      els.bmiValue.textContent = '鈥?;
-      els.bmiValue.style.color = '#94a3b8';
+      els.bmiValue.textContent = '—';
+      els.bmiValue.style.color = '#475569';
       els.bmiCategory.textContent = message;
       els.bmiCategory.className = 'bmi-category empty';
       els.marker.classList.remove('visible');
@@ -533,7 +532,7 @@
         return;
       }
 
-      var bmi = v.wKg / Math.pow(v.hCm / 100, 2);
+      var bmi = (v.wKg * 10000) / (v.hCm * v.hCm);
 
       if (!isFinite(bmi) || bmi <= 0) {
         setEmptyState('Enter your details');
@@ -541,7 +540,7 @@
       }
 
       var rounded = Math.round(bmi * 10) / 10;
-      var cls = classify(rounded);
+      var cls = classify(bmi);
 
       els.bmiValue.textContent = rounded.toFixed(1);
       els.bmiValue.style.color = COLORS[cls.key];
@@ -549,7 +548,7 @@
       els.bmiCategory.textContent = cls.label;
       els.bmiCategory.className = 'bmi-category ' + cls.key;
 
-      var pos = (rounded - SCALE_MIN) / (SCALE_MAX - SCALE_MIN);
+      var pos = (bmi - SCALE_MIN) / (SCALE_MAX - SCALE_MIN);
       pos = Math.max(0, Math.min(1, pos));
       els.marker.style.left = (pos * 100).toFixed(2) + '%';
       els.marker.classList.add('visible');

@@ -4,65 +4,133 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Embedded Loan Calculator</title>
+<meta name="description" content="Embeddable loan calculator widget for websites. This lightweight page is intended to be displayed inside an iframe.">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
 body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 0; padding: 20px; background: #f8fafc; }
 .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; max-width: 600px; margin: 0 auto; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
-h2 { font-size: 1.2rem; margin-top: 0; color: #0f172a; }
+h1 { font-size: 1.2rem; margin-top: 0; color: #0f172a; }
 .field { margin-bottom: 15px; }
-label { display: block; font-size: 0.85rem; color: #64748b; margin-bottom: 5px; }
+label { display: block; font-size: 0.85rem; color: #475569; margin-bottom: 5px; }
 input { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; }
 .result-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-size: 0.95rem; }
 .result-row span:last-child { font-weight: 600; color: #2563eb; }
 .chart-wrap { margin-top: 20px; height: 200px; }
-.footer-brand { text-align: center; font-size: 12px; margin-top: 15px; color: #94a3b8; }
+.footer-brand { text-align: center; font-size: 12px; margin-top: 15px; color: #475569; }
 .footer-brand a { color: #2563eb; text-decoration: none; font-weight: 600; }
 </style>
+<meta name="robots" content="noindex,follow">
 </head>
 <body>
 <div class="card">
-  <h2>Loan Calculator</h2>
-  <div class="field"><label>Loan Amount ($)</label><input type="number" id="loanAmount" value="10000"></div>
-  <div class="field"><label>Interest Rate (%)</label><input type="number" id="interestRate" value="5" step="0.1"></div>
-  <div class="field"><label>Term (Years)</label><input type="number" id="loanTerm" value="5"></div>
-  <div class="result-row"><span>Monthly Payment</span><span id="monthlyPayment">$0</span></div>
-  <div class="result-row"><span>Total Interest</span><span id="totalInterest">$0</span></div>
-  <div class="result-row"><span>Total Payment</span><span id="totalPayment">$0</span></div>
-  <div class="chart-wrap"><canvas id="loanChart"></canvas></div>
+  <h1>Loan Calculator</h1>
+  <div class="field"><label for="loanAmount">Loan Amount ($)</label><input type="number" id="loanAmount" min="1" step="100" value="10000" inputmode="decimal"></div>
+  <div class="field"><label for="interestRate">Annual Interest Rate (%)</label><input type="number" id="interestRate" min="0" max="100" value="5" step="0.1" inputmode="decimal"></div>
+  <div class="field"><label for="loanTerm">Term (Years)</label><input type="number" id="loanTerm" min="1" max="50" value="5" step="1" inputmode="numeric"></div>
+  <p id="calcError" role="alert" aria-live="polite" style="color:#b91c1c;font-size:.85rem;min-height:1.2em;margin:8px 0;"></p>
+  <div class="result-row"><span>Monthly Payment</span><span id="monthlyPayment">—</span></div>
+  <div class="result-row"><span>Total Interest</span><span id="totalInterest">—</span></div>
+  <div class="result-row"><span>Total Payment</span><span id="totalPayment">—</span></div>
+  <div class="chart-wrap"><canvas id="loanChart" aria-label="Principal and interest chart"></canvas><p id="chartFallback" role="status" hidden style="font-size:.85rem;color:#475569;">The chart is unavailable. Your payment results are still calculated.</p></div>
   <div class="footer-brand">Powered by <a href="https://lihayo.com/loan/" target="_blank" rel="noopener">Lihayo Tools</a></div>
 </div>
 <script>
+'use strict';
 const el = id => document.getElementById(id);
-let chart;
-function fmt(n) { return '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
-function calc() {
-  const P = parseFloat(el('loanAmount').value) || 0;
-  const rate = parseFloat(el('interestRate').value) || 0;
-  const years = parseFloat(el('loanTerm').value) || 1;
-  const r = rate / 100 / 12;
-  const n = years * 12;
-  let monthly, totalInterest, totalPayment;
-  if (r === 0) { monthly = P / n; totalInterest = 0; totalPayment = P; }
-  else {
-    monthly = P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
-    totalPayment = monthly * n;
-    totalInterest = totalPayment - P;
+let chart = null;
+const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 });
+
+function clearResults(message) {
+  el('monthlyPayment').textContent = '—';
+  el('totalInterest').textContent = '—';
+  el('totalPayment').textContent = '—';
+  el('calcError').textContent = message || '';
+  if (chart) {
+    try { chart.destroy(); } catch (error) {}
+    chart = null;
   }
-  el('monthlyPayment').textContent = fmt(monthly);
-  el('totalInterest').textContent = fmt(totalInterest);
-  el('totalPayment').textContent = fmt(totalPayment);
-  updateChart(P, totalInterest);
 }
+
+function calc() {
+  const amountRaw = el('loanAmount').value.trim();
+  const rateRaw = el('interestRate').value.trim();
+  const yearsRaw = el('loanTerm').value.trim();
+  const principal = Number(amountRaw);
+  const annualRate = Number(rateRaw);
+  const years = Number(yearsRaw);
+
+  if (!amountRaw || !Number.isFinite(principal) || principal <= 0) {
+    clearResults('Enter a loan amount greater than zero.');
+    return;
+  }
+  if (!rateRaw || !Number.isFinite(annualRate) || annualRate < 0 || annualRate > 100) {
+    clearResults('Enter an annual interest rate between 0% and 100%.');
+    return;
+  }
+  if (!yearsRaw || !Number.isInteger(years) || years < 1 || years > 50) {
+    clearResults('Enter a whole loan term from 1 to 50 years.');
+    return;
+  }
+
+  const months = years * 12;
+  const monthlyRate = annualRate / 1200;
+  const monthly = monthlyRate === 0
+    ? principal / months
+    : principal * monthlyRate / (1 - Math.pow(1 + monthlyRate, -months));
+  if (!Number.isFinite(monthly) || monthly <= 0) {
+    clearResults('Unable to calculate this loan. Check your values.');
+    return;
+  }
+
+  const totalPayment = monthly * months;
+  const totalInterest = totalPayment - principal;
+  el('monthlyPayment').textContent = money.format(monthly);
+  el('totalInterest').textContent = money.format(totalInterest);
+  el('totalPayment').textContent = money.format(totalPayment);
+  el('calcError').textContent = '';
+  updateChart(principal, totalInterest);
+}
+
 function updateChart(principal, interest) {
-  const ctx = el('loanChart').getContext('2d');
-  if (chart) chart.destroy();
-  chart = new Chart(ctx, {
-    type: 'doughnut',
-    data: { labels: ['Principal', 'Interest'], datasets: [{ data: [principal, interest], backgroundColor: ['#2563eb', '#f59e0b'], borderWidth: 0 }] },
-    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
-  });
+  const canvas = el('loanChart');
+  const fallback = el('chartFallback');
+  if (typeof window.Chart !== 'function') {
+    canvas.hidden = true;
+    fallback.hidden = false;
+    return;
+  }
+  try {
+    canvas.hidden = false;
+    fallback.hidden = true;
+    const data = [principal, interest];
+    if (chart) {
+      chart.data.datasets[0].data = data;
+      chart.update();
+      return;
+    }
+    chart = new window.Chart(canvas.getContext('2d'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Principal', 'Interest'],
+        datasets: [{ data, backgroundColor: ['#2563eb', '#f59e0b'], borderWidth: 0 }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom' } }
+      }
+    });
+  } catch (error) {
+    if (chart) { try { chart.destroy(); } catch (destroyError) {} chart = null; }
+    canvas.hidden = true;
+    fallback.hidden = false;
+  }
 }
-['loanAmount','interestRate','loanTerm'].forEach(id => el(id).addEventListener('input', calc));
+
+['loanAmount', 'interestRate', 'loanTerm'].forEach(id => {
+  el(id).addEventListener('input', calc);
+  el(id).addEventListener('change', calc);
+});
 calc();
 </script>
 </body>

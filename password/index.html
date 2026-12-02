@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="msvalidate.01" content="60C5C7848CA7C84FCDA6E93B0D2B5D55" />
 <title>Password Generator</title>
+<link rel="canonical" href="https://lihayo.com/password/">
+<meta name="description" content="Generate passwords locally using your browser's cryptographically secure random-number generator. Passwords are not sent to Lihayo's application servers.">
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   
-  /* 璋冩暣浜嗚繖閲岋紝璁╁伐鍏峰崱鐗囧拰鏂囧瓧璇存槑鑳戒笂涓嬫帓鍒?*/
   body {
     margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 24px 16px;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -74,14 +75,12 @@
     <p class="error" id="error" role="alert"></p>
   </main>
 
-  <!-- 馃憞 SEO 鏂囨湰瀹岀編鎻掑叆鍦ㄨ繖閲?馃憞 -->
   <div style="max-width: 800px; margin: 40px auto; padding: 20px; color: #555; line-height: 1.6; background: #ffffff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.02);">
     <h2>About Strong Passwords</h2>
     <p>
-      Strong passwords are essential because weak or reused credentials are a leading cause of account breaches. A long password with a mix of uppercase letters, lowercase letters, numbers, and symbols is far harder to guess or crack than a short, simple one. Generating passwords locally in your browser is safer than using online server-based tools. When a server generates a password, that password may be logged, stored, or exposed during transmission. This tool runs 100% client-side, so your password is created entirely on your device and never sent anywhere, preventing backend logging and keeping your credentials private. To use it, choose a length, select the character types you want, click Generate Password, then copy the result. No signup, no server, and no tracking.
+      Strong passwords are essential because weak or reused credentials are a leading cause of account breaches. A long password with a mix of uppercase letters, lowercase letters, numbers, and symbols is far harder to guess or crack than a short, simple one. Generating passwords locally in your browser is safer than using online server-based tools. When a server generates a password, that password may be logged, stored, or exposed during transmission. This tool uses your browser's cryptographically secure random-number generator to create the password on your device. The generated password is not sent to Lihayo's application servers. To use it, choose a length, select the character types you want, click Generate Password, then copy the result. No account is required. Read our <a href="/privacy.html">Privacy Policy</a> for information about hosting and third-party services.
     </p>
   </div>
-  <!-- 馃憜 SEO 鏂囨湰鎻掑叆缁撴潫 馃憜 -->
 
 <script>
   (function () {
@@ -89,7 +88,7 @@
     var SETS = { upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', lower: 'abcdefghijklmnopqrstuvwxyz', numbers: '0123456789', symbols: '!@#$%^&*()-_=+[]{};:,.?/~' };
     var pwdEl = document.getElementById('password'), copyBtn = document.getElementById('copy'), rangeEl = document.getElementById('length-range'), numEl = document.getElementById('length-num'), genBtn = document.getElementById('generate'), errorEl = document.getElementById('error'), chips = Array.prototype.slice.call(document.querySelectorAll('.chip input'));
     var currentPassword = '', copyTimer = null;
-    function randomInt(max) { if (window.crypto && window.crypto.getRandomValues) { var limit = Math.floor(4294967296 / max) * max; var buf = new Uint32Array(1); var v; do { window.crypto.getRandomValues(buf); v = buf[0]; } while (v >= limit); return v % max; } return Math.floor(Math.random() * max); }
+    function randomInt(max) { if (!window.crypto || !window.crypto.getRandomValues) { throw new Error('Secure random number generation is not available. Use a modern browser over HTTPS.'); } var limit = Math.floor(4294967296 / max) * max; var buf = new Uint32Array(1); var v; do { window.crypto.getRandomValues(buf); v = buf[0]; } while (v >= limit); return v % max; }
     function generatePassword(length, types) { var pool = types.map(function (t) { return SETS[t]; }).join(''); var chars = []; types.forEach(function (t) { var set = SETS[t]; chars.push(set.charAt(randomInt(set.length))); }); while (chars.length < length) { chars.push(pool.charAt(randomInt(pool.length))); } for (var i = chars.length - 1; i > 0; i--) { var j = randomInt(i + 1); var tmp = chars[i]; chars[i] = chars[j]; chars[j] = tmp; } return chars.join(''); }
     function clampLength(value) { var n = parseInt(value, 10); if (!isFinite(n)) { n = 16; } return Math.min(64, Math.max(4, n)); }
     function setLength(value) { var n = clampLength(value); rangeEl.value = n; numEl.value = n; }
@@ -97,8 +96,9 @@
     numEl.addEventListener('blur', function () { setLength(numEl.value); });
     chips.forEach(function (cb) { var chip = cb.closest('.chip'); function sync() { chip.classList.toggle('is-checked', cb.checked); } cb.addEventListener('change', sync); sync(); });
     function fallbackCopy(text) { var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '-9999px'; document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; } document.body.removeChild(ta); return ok; }
-    copyBtn.addEventListener('click', function () { if (!currentPassword) return; if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(currentPassword).then(function() { copyBtn.textContent = 'Copied!'; copyBtn.classList.add('copied'); clearTimeout(copyTimer); copyTimer = setTimeout(function(){ copyBtn.textContent = 'Copy'; copyBtn.classList.remove('copied'); }, 1500); }); } else { fallbackCopy(currentPassword); copyBtn.textContent = 'Copied!'; setTimeout(function(){ copyBtn.textContent = 'Copy'; }, 1500); } });
-    function handleGenerate() { var types = chips.filter(function (c) { return c.checked; }).map(function (c) { return c.getAttribute('data-type'); }); if (types.length === 0) { errorEl.textContent = 'Select at least one character type.'; return; } errorEl.textContent = ''; var length = clampLength(numEl.value); setLength(length); currentPassword = generatePassword(length, types); pwdEl.textContent = currentPassword; pwdEl.classList.remove('placeholder'); clearTimeout(copyTimer); copyBtn.textContent = 'Copy'; copyBtn.classList.remove('copied'); }
+    function showCopyStatus(success) { copyBtn.textContent = success ? 'Copied!' : 'Copy Failed'; copyBtn.classList.toggle('copied', success); clearTimeout(copyTimer); copyTimer = setTimeout(function () { copyBtn.textContent = 'Copy'; copyBtn.classList.remove('copied'); }, 1500); }
+    copyBtn.addEventListener('click', function () { if (!currentPassword) return; if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(currentPassword).then(function () { showCopyStatus(true); }).catch(function () { showCopyStatus(fallbackCopy(currentPassword)); }); } else { showCopyStatus(fallbackCopy(currentPassword)); } });
+    function handleGenerate() { var types = chips.filter(function (c) { return c.checked; }).map(function (c) { return c.getAttribute('data-type'); }); if (types.length === 0) { errorEl.textContent = 'Select at least one character type.'; return; } errorEl.textContent = ''; var length = clampLength(numEl.value); setLength(length); try { currentPassword = generatePassword(length, types); pwdEl.textContent = currentPassword; pwdEl.classList.remove('placeholder'); clearTimeout(copyTimer); copyBtn.textContent = 'Copy'; copyBtn.classList.remove('copied'); } catch (error) { currentPassword = ''; pwdEl.textContent = 'Unable to generate a secure password'; pwdEl.classList.add('placeholder'); errorEl.textContent = error.message || 'Secure password generation is unavailable in this browser.'; } }
     genBtn.addEventListener('click', handleGenerate);
     setLength(16); handleGenerate();
   })();

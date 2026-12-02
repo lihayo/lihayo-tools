@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ideal Weight Calculator for Women</title>
-<meta name="description" content="Estimate your ideal weight range using the Robinson formula. Free, private, and 100% client-side.">
+    <link rel="canonical" href="https://lihayo.com/ideal-weight-women/">
+<meta name="description" content="Estimate a reference weight range from height using the Robinson formula. This general formula is not a medical target or individualized health advice.">
 <style>
   :root {
     --ink: #0f172a;
@@ -241,7 +242,7 @@
   <main class="card">
 
     <h1>Ideal Weight Calculator for Women</h1>
-    <p class="sub">Estimate your ideal weight range using the classic Robinson formula.</p>
+    <p class="sub">Estimate a reference weight range from height using the Robinson formula.</p>
 
     <div class="field">
       <label for="height">Height</label>
@@ -260,24 +261,16 @@
       </select>
     </div>
 
-    <div class="field">
-      <label for="age">Age</label>
-      <div class="input-wrap">
-        <input id="age" type="number" inputmode="numeric" min="15" max="100" step="1" placeholder="30" autocomplete="off">
-        <span class="unit">yrs</span>
-      </div>
-    </div>
-
-    <button id="calculate" class="calc-btn" type="button">Calculate Ideal Weight</button>
+        <button id="calculate" class="calc-btn" type="button">Calculate Ideal Weight</button>
     <p class="error" id="error" role="alert"></p>
 
     <section class="result" id="result" aria-live="polite">
       <div class="stat-label">Your Ideal Weight Range</div>
       <div class="range-big">
-        <span id="kgLow">鈥?/span><span class="dash">鈥?/span><span id="kgHigh">鈥?/span><span class="unit">kg</span>
+        <span id="kgLow">—</span><span class="dash">—</span><span id="kgHigh">—</span><span class="unit">kg</span>
       </div>
       <div class="range-alt">
-        <span id="lbsLow">鈥?/span> 鈥?<span id="lbsHigh">鈥?/span> lbs
+        <span id="lbsLow">—</span> —<span id="lbsHigh">—</span> lbs
       </div>
       <p class="stat-desc" id="statDesc"></p>
     </section>
@@ -290,18 +283,16 @@
       An ideal weight is not a single fixed number. For women, healthy weight
       depends on skeletal frame, height, body composition, and age. A woman
       with a small frame and one with a larger frame can both be healthy at
-      noticeably different weights for the same height. This is why the
-      Robinson formula and similar clinical equations offer a range rather
-      than an absolute target.
+      noticeably different weights for the same height. The Robinson equation estimates a single reference weight from height. To make the result easier to read, this calculator displays a band from 90% to 110% of that estimate. The ±10% band is an illustrative range selected for this tool; it is not part of the original Robinson equation or a clinically validated range.
     </p>
     <p>
-      Traditional BMI is a useful population screening tool, but it cannot
+      The Robinson equation used here is based on height and sex-specific constants; age is not part of this formula. It was published in 1983 using historical height-and-weight tables for reference estimates. <a href="https://pubmed.ncbi.nlm.nih.gov/6869387/" target="_blank" rel="noopener noreferrer">Read the original Robinson et al. study</a>. Traditional BMI is a useful population screening tool, but it cannot
       distinguish muscle from fat, nor account for frame size or fat
       distribution. A "normal" BMI does not automatically mean healthy, and a
       slightly high BMI is not necessarily a health risk. Ideal weight should
       be read alongside body composition, waist circumference, and overall
       lifestyle. Because health data is personal, this calculator runs 100%
-      client-side in your browser 鈥?nothing is uploaded or stored on a server,
+      client-side in your browser —nothing is uploaded or stored on a server,
       so your measurements stay private on your own device.
     </p>
   </div>
@@ -311,7 +302,6 @@
     'use strict';
 
     var heightEl   = document.getElementById('height');
-    var ageEl      = document.getElementById('age');
     var calcBtn    = document.getElementById('calculate');
     var errorEl    = document.getElementById('error');
     var resultEl   = document.getElementById('result');
@@ -340,7 +330,6 @@
 
     function clearError() {
       errorEl.textContent = '';
-      ageEl.classList.remove('invalid');
     }
 
     function calculate() {
@@ -350,12 +339,6 @@
       var heightInches = parseInt(heightEl.value, 10);
       if (!isFinite(heightInches) || heightInches <= 0) {
         showError('Please select a valid height.', heightEl);
-        return;
-      }
-
-      var age = parseInt(ageEl.value, 10);
-      if (!isFinite(age) || age < 15 || age > 100) {
-        showError('Please enter an age between 15 and 100.', ageEl);
         return;
       }
 
@@ -377,8 +360,7 @@
 
       statDescEl.textContent =
         'Based on your height of ' + formatHeight(heightInches) +
-        ' and age ' + age +
-        ', your ideal weight range is estimated with the Robinson formula. ' +
+        ', your reference weight range is estimated with the Robinson formula. ' +
         'This is a general reference, not a medical target.';
 
       resultEl.classList.add('visible');
@@ -386,22 +368,8 @@
 
     calcBtn.addEventListener('click', calculate);
 
-    ageEl.addEventListener('input', function () {
-      if (ageEl.classList.contains('invalid')) {
-        ageEl.classList.remove('invalid');
-        errorEl.textContent = '';
-      }
-    });
-
     heightEl.addEventListener('change', function () {
       errorEl.textContent = '';
-    });
-
-    ageEl.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        calculate();
-      }
     });
 
   })();

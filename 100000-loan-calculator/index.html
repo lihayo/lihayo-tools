@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>$100,000 Loan Calculator 鈥?Monthly Payment &amp; Amortization</title>
+<title>$100,000 Loan Calculator | Monthly Payment &amp; Amortization</title>
 <meta name="description" content="Free $100,000 loan calculator. Estimate monthly payments, total interest, and amortization for large loans like home additions, business funding, or major investments.">
 <link rel="canonical" href="https://lihayo.com/100000-loan-calculator/">
 <script type="application/ld+json">
@@ -34,7 +34,7 @@
         {
           "@type": "Question",
           "name": "What is the monthly payment on a $100,000 loan?",
-          "acceptedAnswer": { "@type": "Answer", "text": "At 7% APR over five years, a $100,000 loan costs about $1,980 per month and roughly $18,800 in total interest. At seven years the payment drops to about $1,510 while interest rises to about $26,840. At ten years the payment falls to about $1,161 but interest climbs to about $39,400." }
+          "acceptedAnswer": { "@type": "Answer", "text": "At a 7% annual interest rate over five years, a $100,000 loan costs about $1,980 per month and roughly $18,807 in total interest. At seven years the payment drops to about $1,510 while interest rises to about $26,779. At ten years the payment falls to about $1,161 but interest climbs to about $39,330." }
         },
         {
           "@type": "Question",
@@ -54,7 +54,7 @@
         {
           "@type": "Question",
           "name": "How do lenders evaluate a $100,000 loan application?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Lenders scrutinize income, debt-to-income ratio, credit score, employment history, and assets. At this amount you will likely need to provide extensive documentation, and many unsecured lenders cap out below $100,000 鈥?meaning a HELOC, a secured loan, or a business loan becomes the realistic path." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Lenders scrutinize income, debt-to-income ratio, credit score, employment history, and assets. At this amount you will likely need to provide extensive documentation, and many unsecured lenders cap out below $100,000 —meaning a HELOC, a secured loan, or a business loan becomes the realistic path." }
         },
         {
           "@type": "Question",
@@ -67,7 +67,7 @@
 }
 </script>
 <style>
-  :root { --ink: #0f172a; --muted: #64748b; --line: #e2e8f0; --soft: #f8fafc; --accent: #2563eb; --accent-dark: #1d4ed8; --accent-soft: #eff6ff; }
+  :root { --ink: #0f172a; --muted: #475569; --line: #e2e8f0; --soft: #f8fafc; --accent: #2563eb; --accent-dark: #1d4ed8; --accent-soft: #eff6ff; }
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; min-height: 100vh; padding: 32px 16px 48px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: radial-gradient(1100px 550px at 50% -10%, #eaf1ff 0%, #f6f8fc 55%, #ffffff 100%); color: var(--ink); }
@@ -92,7 +92,7 @@
   .input-wrap input.invalid { border-color: #dc2626; background: #fff5f5; }
   .input-wrap.has-prefix input { padding-left: 27px; }
   .input-wrap.has-suffix input { padding-right: 38px; }
-  .prefix, .suffix { position: absolute; top: 50%; transform: translateY(-50%); font-size: 13px; font-weight: 600; color: #94a3b8; pointer-events: none; }
+  .prefix, .suffix { position: absolute; top: 50%; transform: translateY(-50%); font-size: 13px; font-weight: 600; color: #475569; pointer-events: none; }
   .prefix { left: 13px; }
   .suffix { right: 13px; }
   input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
@@ -105,19 +105,19 @@
   .results { margin-top: 22px; padding: 20px 18px 16px; background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%); border: 1px solid #eef2f7; border-radius: 16px; }
   .results-grid { display: grid; gap: 12px; }
   .result-item { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-  .result-item .label { font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #94a3b8; flex: none; }
+  .result-item .label { font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #475569; flex: none; }
   .result-item .value { font-size: 17px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; word-break: break-word; }
   .result-item.main { padding-bottom: 14px; border-bottom: 1px dashed #e2e8f0; align-items: center; }
   .result-item.main .value { font-size: clamp(26px, 7vw, 32px); font-weight: 800; letter-spacing: -0.03em; color: var(--accent); }
   .table-wrap { max-height: 420px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; -webkit-overflow-scrolling: touch; }
   .amort { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 460px; }
-  .amort thead th { position: sticky; top: 0; z-index: 1; background: #f8fafc; padding: 10px 12px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; text-align: right; border-bottom: 1px solid var(--line); }
+  .amort thead th { position: sticky; top: 0; z-index: 1; background: #f8fafc; padding: 10px 12px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #475569; text-align: right; border-bottom: 1px solid var(--line); }
   .amort thead th:first-child { text-align: left; }
   .amort tbody td { padding: 9px 12px; text-align: right; color: #334155; border-bottom: 1px solid #f1f5f9; }
-  .amort tbody td:first-child { text-align: left; color: #94a3b8; }
+  .amort tbody td:first-child { text-align: left; color: #475569; }
   .amort tbody tr:last-child td { border-bottom: none; }
   .amort tbody tr:hover td { background: #fafbfc; }
-  .table-note { margin: 10px 0 0; font-size: 11.5px; line-height: 1.5; color: #94a3b8; }
+  .table-note { margin: 10px 0 0; font-size: 11.5px; line-height: 1.5; color: #475569; }
   .seo-content { max-width: 800px; margin: 40px auto; padding: 20px; color: #555; line-height: 1.6; background: #ffffff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02); }
   .seo-content h2 { margin-top: 28px; font-size: 18px; color: var(--ink); }
   .seo-content h2:first-child { margin-top: 0; }
@@ -199,7 +199,7 @@
   <section class="card">
     <h2 class="card-title">Amortization Schedule</h2>
     <p class="card-desc">A month-by-month breakdown of principal, interest, and remaining balance.</p>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Amortization schedule table. Scroll to view all rows and columns.">
       <table class="amort">
         <thead>
           <tr>
@@ -219,7 +219,7 @@
 
 <div style="margin: 30px auto; max-width: 800px; padding: 20px; background: #eff6ff; border-radius: 12px; border: 1px solid #bfdbfe; text-align: center;">
     <h3 style="margin-top: 0; color: #1e3a8a; font-size: 18px;">Check Your Loan Eligibility First</h3>
-    <p style="font-size: 14px; color: #3b82f6; margin-bottom: 15px;">Lenders use your Debt-to-Income (DTI) ratio to determine if you qualify. Find out if you are in the safe zone.</p>
+    <p style="font-size: 14px; color: #1d4ed8; margin-bottom: 15px;">Lenders may consider your DTI alongside income, credit history, and other factors. Understand how your debts compare with your income.</p>
     <a href="https://lihayo.com/dti-calculator/" style="display: inline-block; padding: 12px 24px; background: #2563eb; color: white; text-decoration: none; font-weight: bold; border-radius: 8px;">Calculate Your DTI Now &rarr;</a>
 </div>
 
@@ -229,45 +229,47 @@
     A $100,000 loan is a serious financial instrument, and at this size it almost always attaches to an asset or to a business rather than to a consumption purchase. The common uses are a major home addition, starting or scaling a business, or consolidating a large amount of high-interest debt. Some borrowers use it for a major life investment, but that decision should be weighed against the full interest cost over the term.
   </p>
   <p>
-    The most important shift at this amount is that many unsecured lenders simply cap out below $100,000. In practice, borrowers looking for this sum often end up comparing a personal loan, a HELOC, and a business loan 鈥?three different products with different rates, different collateral requirements, and different consequences for missing payments. Treating them as interchangeable is a costly mistake.
+    The most important shift at this amount is that many unsecured lenders simply cap out below $100,000. In practice, borrowers looking for this sum often end up comparing a personal loan, a HELOC, and a business loan —three different products with different rates, different collateral requirements, and different consequences for missing payments. Treating them as interchangeable is a costly mistake.
   </p>
 
   <h2>Monthly Payment at Common Rates</h2>
   <p>
-    All figures below assume a five-year term. At this principal, each percentage point of APR is worth roughly $940 in total interest.
+    All figures below assume a five-year term. At this principal, each one-percentage-point increase in the annual rate adds roughly $2,800 in interest over five years.
   </p>
   <table>
     <thead>
-      <tr><th>APR</th><th>Monthly (5 years)</th><th>Total Interest</th><th>Total Repayment</th></tr>
+      <tr><th>Annual Rate</th><th>Monthly (5 years)</th><th>Total Interest</th><th>Total Repayment</th></tr>
     </thead>
     <tbody>
-      <tr><td>6.0%</td><td>$1,933</td><td>$16,000</td><td>$116,000</td></tr>
-      <tr><td>7.0%</td><td>$1,980</td><td>$18,800</td><td>$118,800</td></tr>
-      <tr><td>9.0%</td><td>$2,076</td><td>$24,560</td><td>$124,560</td></tr>
-      <tr><td>11.0%</td><td>$2,174</td><td>$30,480</td><td>$130,480</td></tr>
-      <tr><td>15.0%</td><td>$2,379</td><td>$42,840</td><td>$142,840</td></tr>
+      <tr><td>6.0%</td><td>$1,933</td><td>$15,997</td><td>$115,997</td></tr>
+      <tr><td>7.0%</td><td>$1,980</td><td>$18,807</td><td>$118,807</td></tr>
+      <tr><td>9.0%</td><td>$2,076</td><td>$24,550</td><td>$124,550</td></tr>
+      <tr><td>11.0%</td><td>$2,174</td><td>$30,455</td><td>$130,455</td></tr>
+      <tr><td>15.0%</td><td>$2,379</td><td>$42,740</td><td>$142,740</td></tr>
     </tbody>
   </table>
+<p class="table-note" style="font-size:12px;color:#475569;margin:8px 0 16px;">Monthly payment figures are rounded to the nearest whole dollar for display. Total interest and repayment use the unrounded calculated payment, so rounded figures may not multiply exactly.</p>
   <p>
-    Rates shown are illustrative examples, not offers. The spread from 6% to 15% is nearly $27,000 in interest 鈥?more than many households earn in six months. At this size, rate shopping is not optional. Apply to at least three lenders and compare the APR in writing, not the monthly payment.
+    Rates shown are illustrative examples, not offers. The spread from 6% to 15% is nearly $26,743 in interest —more than many households earn in six months. At this size, rate shopping is not optional. Apply to at least three lenders and compare the APR in writing, not the monthly payment.
   </p>
 
   <h2>5-Year vs. 7-Year vs. 10-Year</h2>
   <p>
-    At a typical 7% APR, here is what each term costs over its full run:
+    at a 7% annual interest rate, here is what each term costs over its full run:
   </p>
   <table>
     <thead>
       <tr><th>Term</th><th>Monthly</th><th>Total Interest</th><th>Interest Difference</th></tr>
     </thead>
     <tbody>
-      <tr><td>5 years</td><td>$1,980</td><td>$18,800</td><td>baseline</td></tr>
-      <tr><td>7 years</td><td>$1,510</td><td>$26,840</td><td>+$8,040 vs. 5-year</td></tr>
-      <tr><td>10 years</td><td>$1,161</td><td>$39,400</td><td>+$20,600 vs. 5-year</td></tr>
+      <tr><td>5 years</td><td>$1,980</td><td>$18,807</td><td>baseline</td></tr>
+      <tr><td>7 years</td><td>$1,510</td><td>$26,779</td><td>+$7,971 vs. 5-year</td></tr>
+      <tr><td>10 years</td><td>$1,161</td><td>$39,330</td><td>+$20,523 vs. 5-year</td></tr>
     </tbody>
   </table>
+<p class="table-note" style="font-size:12px;color:#475569;margin:8px 0 16px;">Monthly payment figures are rounded to the nearest whole dollar for display. Total interest and repayment use the unrounded calculated payment, so rounded figures may not multiply exactly.</p>
   <p>
-    At this amount the term decision is material. Stretching to seven years saves $470 a month but costs $8,040 more in interest. Stretching to ten saves $819 a month but costs $20,600 more. The ten-year term is only defensible if $1,980 a month genuinely cannot fit your budget 鈥?and if that is true, you should question whether borrowing $100,000 is the right decision at all rather than restructuring the project to cost less.
+    At this amount the term decision is material. Stretching to seven years saves about $471 a month but costs about $7,971 more in interest. Stretching to ten saves about $819 a month but costs about $20,523 more. The ten-year term is only defensible if $1,980 a month genuinely cannot fit your budget —and if that is true, you should question whether borrowing $100,000 is the right decision at all rather than restructuring the project to cost less.
   </p>
 
   <h2>Four Ways to Borrow $100,000</h2>
@@ -286,7 +288,7 @@
     </tbody>
   </table>
   <p>
-    The unsecured personal loan is the cleanest structure but usually the most expensive, and many lenders will not go this high. A HELOC is cheaper but converts the debt into a secured obligation 鈥?a job loss then threatens the home rather than just the credit score. A business loan keeps the debt off your personal credit and the interest may be deductible, but typically requires a personal guarantee, which makes you liable anyway. The choice is about which risk you would rather carry, not about finding the lowest number.
+    The unsecured personal loan is the cleanest structure but usually the most expensive, and many lenders will not go this high. A HELOC is cheaper but converts the debt into a secured obligation —a job loss then threatens the home rather than just the credit score. A business loan keeps the debt off your personal credit and the interest may be deductible, but typically requires a personal guarantee, which makes you liable anyway. The choice is about which risk you would rather carry, not about finding the lowest number.
   </p>
 
   <h2>Should You Borrow Personally or Through Your Business?</h2>
@@ -294,35 +296,35 @@
     If the loan funds a business, borrowing in the business name has clear advantages: the debt stays off your personal credit, interest may be tax-deductible as a business expense, and your home is not automatically on the line. The trade-off is that most lenders will require a personal guarantee for a loan this size, which means you are liable regardless.
   </p>
   <p>
-    For a home project, a personal loan or a home equity product is the standard route. Do not mix the two 鈥?using a business loan for personal expenses can create tax and accounting problems that cost more than the rate difference saved. If you are unsure, speak with an accountant before signing.
+    For a home project, a personal loan or a home equity product is the standard route. Do not mix the two —using a business loan for personal expenses can create tax and accounting problems that cost more than the rate difference saved. If you are unsure, speak with an accountant before signing.
   </p>
 
   <h2>Why the First Year Costs the Most</h2>
   <p>
-    Interest is charged on the remaining balance, not on the original $100,000. In month one at 7% over five years, the balance is $100,000, so the interest charge is $583 and only $1,397 of your $1,980 payment touches principal. By month 48 the balance is down to roughly $13,500 and the interest charge has fallen to about $79.
+    Interest is charged on the remaining balance, not on the original $100,000. In month one at 7% over five years, the balance is $100,000, so the interest charge is $583 and only $1,397 of your $1,980 payment touches principal. By the end of month 48, the remaining balance is about $22,884. The next month's interest charge is about $133.
   </p>
   <p>
-    Because the principal is so large, early overpayment has an unusually high return. An extra $500 in month one saves roughly $700 in future interest. The same $500 applied in month 100 saves only about $65. If the project comes in under budget or you receive a tax refund, applying it to principal is the highest-return use of that cash.
+    Because the principal is so large, early overpayment has an unusually high return. A one-time extra $500 payment in month one saves about $499 in future interest on a 10-year loan at 7%, assuming the regular payment stays the same. The same one-time $500 applied in month 100 saves about $62 in future interest on a 10-year loan at 7%. If the project comes in under budget or you receive a tax refund, applying it to principal is the highest-return use of that cash.
   </p>
 
   <h2>How Lenders Evaluate a $100,000 Application</h2>
   <p>
-    At this amount, lenders look at more than your score. Expect scrutiny of income, debt-to-income ratio, employment history, assets, and documentation. A score of 720 with a DTI of 48% is often a weaker application than a score of 690 with a DTI of 30%.
+    At this amount, lenders look at more than your score. Expect scrutiny of income, debt-to-income ratio, employment history, assets, and documentation. A higher credit score does not necessarily offset a heavy monthly debt burden. Lenders assess the full application, including income, existing obligations, payment history, and the proposed loan payment.
   </p>
   <table>
     <thead>
       <tr><th>Factor</th><th>What Lenders Look For</th></tr>
     </thead>
     <tbody>
-      <tr><td>Credit score</td><td>Typically 700+ for unsecured; lower may work with collateral</td></tr>
-      <tr><td>Debt-to-income ratio</td><td>Usually under 43%; under 36% is materially better</td></tr>
+      <tr><td>Credit history</td><td>Lenders review payment history and the overall credit profile; criteria vary</td></tr>
+      <tr><td>Debt and income</td><td>Underwriting considers existing monthly debts, income, and ability to repay; limits vary by product</td></tr>
       <tr><td>Income stability</td><td>Two-plus years in the same role or field</td></tr>
       <tr><td>Documentation</td><td>Tax returns, W-2s, bank statements, purpose of funds</td></tr>
       <tr><td>Assets</td><td>Cash reserves strengthen the application significantly</td></tr>
     </tbody>
   </table>
   <p>
-    Run your numbers through the <a href="https://lihayo.com/dti-calculator/">DTI calculator</a> before applying. A $1,980 monthly payment at 43% DTI implies a household income of roughly $55,000 a month before taxes 鈥?which is to say, this loan is sized for a household with substantial income, not for one stretching to make the payment work.
+    Run your numbers through the <a href="https://lihayo.com/dti-calculator/">DTI calculator</a> before applying. For a purely hypothetical 43% ratio, a $1,980 monthly payment alone would correspond to about $4,605 in gross monthly income, or roughly $55,256 per year, before accounting for any other monthly debt payments. This arithmetic example is not a universal lender cutoff. Actual DTI calculations and limits depend on loan product and lender.
   </p>
 
   <h2>When $100,000 Is the Wrong Answer</h2>
@@ -333,16 +335,16 @@
     <strong>You only need $60,000.</strong> Borrowing to the round number is expensive at this scale. The extra $40,000 costs roughly $7,500 in interest over five years at 7% and will sit in your account earning nothing. Borrow the actual amount required.
   </p>
   <p>
-    <strong>The purchase is discretionary and does not create an asset.</strong> A $100,000 loan for a consumption purchase at 9% costs $24,560 in interest over five years. If the purchase can be deferred and saved for, the saving is real and immediate.
+    <strong>The purchase is discretionary and does not create an asset.</strong> A $100,000 loan for a consumption purchase at 9% costs $24,550 in interest over five years. If the purchase can be deferred and saved for, the saving is real and immediate.
   </p>
   <p>
-    <strong>You would need to stretch to ten years to afford the payment.</strong> If $1,980 a month is unaffordable, the answer is not to add five years of interest. It is to reduce the project scope, increase your down payment, or wait until income rises. A ten-year $100,000 loan at 7% costs $39,400 in interest 鈥?more than a third of the amount borrowed.
+    <strong>You would need to stretch to ten years to afford the payment.</strong> If $1,980 a month is unaffordable, the answer is not to add five years of interest. It is to reduce the project scope, increase your down payment, or wait until income rises. A ten-year $100,000 loan at 7% costs $39,330 in interest —more than a third of the amount borrowed.
   </p>
 
   <h2>Frequently Asked Questions</h2>
   <details>
     <summary>What is the monthly payment on a $100,000 loan?</summary>
-    <p>At 7% APR over five years, about $1,980 per month with roughly $18,800 in total interest. At seven years the payment drops to about $1,510 while interest rises to about $26,840. At ten years the payment falls to about $1,161 but interest climbs to about $39,400.</p>
+    <p>At a 7% annual interest rate over five years, about $1,980 per month with roughly $18,807 in total interest. At seven years the payment drops to about $1,509 while interest rises to about $26,779. At ten years the payment falls to about $1,161 but interest climbs to about $39,330.</p>
   </details>
   <details>
     <summary>What can a $100,000 loan be used for?</summary>
@@ -358,7 +360,7 @@
   </details>
   <details>
     <summary>How do lenders evaluate a $100,000 application?</summary>
-    <p>Lenders scrutinize income, debt-to-income ratio, credit score, employment history, and assets. At this amount you will likely need extensive documentation, and many unsecured lenders cap out below $100,000 鈥?meaning a HELOC, a secured loan, or a business loan becomes the realistic path.</p>
+    <p>Lenders scrutinize income, debt-to-income ratio, credit score, employment history, and assets. At this amount you will likely need extensive documentation, and many unsecured lenders cap out below $100,000 —meaning a HELOC, a secured loan, or a business loan becomes the realistic path.</p>
   </details>
   <details>
     <summary>Can I pay off a $100,000 loan early?</summary>
@@ -374,11 +376,171 @@
     <a href="https://lihayo.com/30000-loan-calculator/">$30,000 Loan</a> &middot;
     <a href="https://lihayo.com/50000-loan-calculator/">$50,000 Loan</a>
   </p>
-  <p style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #eef2f7; font-size: 12.5px; color: #94a3b8;">
-    <strong style="color:#64748b;">Disclaimer:</strong> This calculator provides estimates for informational and educational purposes only. It does not constitute financial, legal, or professional advice. Actual loan terms, interest rates, and fees vary by lender. Consult a qualified financial advisor before making any borrowing decision.
+  <p style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #eef2f7; font-size: 12.5px; color: #475569;">
+    <strong style="color:#475569;">Disclaimer:</strong> This calculator provides estimates for informational and educational purposes only. It does not constitute financial, legal, or professional advice. Actual loan terms, interest rates, and fees vary by lender. Consult a qualified financial advisor before making any borrowing decision.
   </p>
-  <p style="font-size: 12.5px; color: #94a3b8;">Written by the Lihayo Tools Team. Last updated: November 17, 2026. See our <a href="https://lihayo.com/methodology/">methodology</a> for how these figures are calculated.</p>
+  <p style="font-size: 12.5px; color: #475569;">Written by the Lihayo Tools Team. Last updated: November 30, 2026. See our <a href="https://lihayo.com/methodology/">methodology</a> for how these figures are calculated.</p>
 </div>
+
+<script>
+(function () {
+  'use strict';
+  var amountEl = document.getElementById('amount');
+  var rateEl = document.getElementById('rate');
+  var errorEl = document.getElementById('error');
+  var monthlyEl = document.getElementById('monthlyValue');
+  var interestEl = document.getElementById('interestValue');
+  var totalEl = document.getElementById('totalValue');
+  var tableBody = document.getElementById('amortBody');
+  var termButtons = Array.prototype.slice.call(document.querySelectorAll('[data-term]'));
+  var chartCanvas = document.getElementById('loanChart');
+  var chart = null;
+  var selectedYears = Number((termButtons.find(function (button) { return button.classList.contains('active'); }) || termButtons[0]).getAttribute('data-term'));
+  var money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  function clearResults(message) {
+    monthlyEl.textContent = '—';
+    interestEl.textContent = '—';
+    totalEl.textContent = '—';
+    tableBody.innerHTML = '';
+    if (errorEl) errorEl.textContent = message || '';
+    if (chart) { chart.destroy(); chart = null; }
+  }
+
+  function monthlyPayment(principal, annualRate, months) {
+    var rate = annualRate / 1200;
+    if (rate === 0) return principal / months;
+    var factor = Math.pow(1 + rate, months);
+    return principal * rate * factor / (factor - 1);
+  }
+
+  function renderChart(principal, interest) {
+    if (!chartCanvas) return;
+    if (typeof window.Chart !== 'function') {
+      var note = chartCanvas.parentNode.querySelector('.chart-fallback');
+      if (!note) {
+        note = document.createElement('p');
+        note.className = 'chart-fallback';
+        note.textContent = 'The chart is unavailable, but the payment results and schedule are still calculated.';
+        note.setAttribute('role', 'status');
+        chartCanvas.parentNode.appendChild(note);
+      }
+      chartCanvas.hidden = true;
+      return;
+    }
+    chartCanvas.hidden = false;
+    var data = [principal, interest];
+    if (chart) {
+      chart.data.datasets[0].data = data;
+      chart.update();
+      return;
+    }
+    chart = new window.Chart(chartCanvas.getContext('2d'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Principal', 'Interest'],
+        datasets: [{ data: data, backgroundColor: ['#2563eb', '#f59e0b'], borderWidth: 0 }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom' } }
+      }
+    });
+  }
+
+  function calculate() {
+    var principal = Number(amountEl.value);
+    var annualRate = Number(rateEl.value);
+    var months = selectedYears * 12;
+
+    if (amountEl.value.trim() === '' || !Number.isFinite(principal) || principal <= 0) {
+      clearResults('Please enter a loan amount greater than zero.');
+      amountEl.classList.add('invalid');
+      return;
+    }
+    if (rateEl.value.trim() === '' || !Number.isFinite(annualRate) || annualRate < 0 || annualRate > 100) {
+      clearResults('Please enter an annual interest rate from 0% to 100%.');
+      rateEl.classList.add('invalid');
+      return;
+    }
+    amountEl.classList.remove('invalid');
+    rateEl.classList.remove('invalid');
+    if (!Number.isInteger(months) || months < 1 || months > 1200) {
+      clearResults('Please select a valid loan term.');
+      return;
+    }
+
+    var rate = annualRate / 1200;
+    var regularPayment = monthlyPayment(principal, annualRate, months);
+    if (!Number.isFinite(regularPayment) || regularPayment <= 0) {
+      clearResults('Unable to calculate this loan. Please check the values.');
+      return;
+    }
+
+    var balance = principal;
+    var totalInterest = 0;
+    var totalPaid = 0;
+    var rows = document.createDocumentFragment();
+
+    for (var month = 1; month <= months && balance > 0.000001; month++) {
+      var interestPart = balance * rate;
+      var payment = Math.min(regularPayment, balance + interestPart);
+      var principalPart = Math.min(balance, payment - interestPart);
+      balance = Math.max(0, balance - principalPart);
+      totalInterest += interestPart;
+      totalPaid += payment;
+
+      var row = document.createElement('tr');
+      [String(month), money.format(payment), money.format(principalPart), money.format(interestPart), money.format(balance)].forEach(function (value) {
+        var cell = document.createElement('td');
+        cell.textContent = value;
+        row.appendChild(cell);
+      });
+      rows.appendChild(row);
+    }
+
+    tableBody.replaceChildren(rows);
+    monthlyEl.textContent = money.format(regularPayment);
+    interestEl.textContent = money.format(totalInterest);
+    totalEl.textContent = money.format(totalPaid);
+    if (errorEl) errorEl.textContent = '';
+    try {
+      renderChart(principal, totalInterest);
+    } catch (chartError) {
+      if (chartCanvas) {
+        chartCanvas.hidden = true;
+        var note = chartCanvas.parentNode.querySelector('.chart-fallback');
+        if (!note) {
+          note = document.createElement('p');
+          note.className = 'chart-fallback';
+          note.setAttribute('role', 'status');
+          note.textContent = 'The chart is unavailable, but the payment results and schedule are still calculated.';
+          chartCanvas.parentNode.appendChild(note);
+        }
+      }
+    }
+  }
+
+  termButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      selectedYears = Number(button.getAttribute('data-term'));
+      termButtons.forEach(function (other) {
+        var active = other === button;
+        other.classList.toggle('active', active);
+        other.setAttribute('aria-checked', String(active));
+      });
+      calculate();
+    });
+  });
+  [amountEl, rateEl].forEach(function (input) {
+    input.addEventListener('input', calculate);
+    input.addEventListener('change', calculate);
+  });
+  calculate();
+})();
+</script>
+
 </body>
 </html>
 

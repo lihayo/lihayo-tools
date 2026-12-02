@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>$25,000 Loan Calculator 鈥?Monthly Payment &amp; Amortization</title>
+<title>$25,000 Loan Calculator | Monthly Payment &amp; Amortization</title>
 <meta name="description" content="Free $25,000 loan calculator. Estimate monthly payment, total interest, and full amortization schedule for mid-sized loans. 100% client-side.">
 <link rel="canonical" href="https://lihayo.com/25000-loan-calculator/">
 <script type="application/ld+json">
@@ -32,12 +32,12 @@
         {
           "@type": "Question",
           "name": "How much is the monthly payment on a $25,000 loan?",
-          "acceptedAnswer": { "@type": "Answer", "text": "At 7% APR over five years, a $25,000 loan costs about $495 per month and about $4,700 in total interest. At three years the payment rises to about $771 but total interest falls to about $2,770. At seven years the payment drops to about $377 while interest rises to about $6,710." }
+          "acceptedAnswer": { "@type": "Answer", "text": "At a 7% annual interest rate over five years, a $25,000 loan costs about $495 per month and about $4,702 in total interest. At three years the payment rises to about $772 but total interest falls to about $2,789. At seven years the payment drops to about $377 while interest rises to about $6,695." }
         },
         {
           "@type": "Question",
           "name": "What credit score do I need for a $25,000 loan?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Most lenders offering unsecured $25,000 loans look for a score of 660 or higher, and the best advertised rates generally require 720 or above. Below 660 you may still qualify, but expect a rate well into double digits and possibly a requirement to pledge collateral." }
+          "acceptedAnswer": { "@type": "Answer", "text": "There is no universal minimum credit score for a $25,000 loan. Lenders review credit history, income, existing debts, loan purpose, and loan terms differently. A stronger credit profile may improve the offers available, but no score guarantees approval or a specific rate." }
         },
         {
           "@type": "Question",
@@ -47,7 +47,7 @@
         {
           "@type": "Question",
           "name": "Should I take 5 or 7 years at $25,000?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Take five years unless the $118 monthly difference between five and seven years is what keeps the payment affordable. The seven-year term costs about $2,010 more in interest. At this amount the difference is large enough to matter but small enough that a stable household with a reserve should choose five years." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Take five years unless the $118 monthly difference between five and seven years is what keeps the payment affordable. The seven-year term costs about $1,993 more in interest. At this amount the difference is large enough to matter but small enough that a stable household with a reserve should choose five years." }
         },
         {
           "@type": "Question",
@@ -60,7 +60,7 @@
 }
 </script>
 <style>
-  :root { --ink: #0f172a; --muted: #64748b; --line: #e2e8f0; --soft: #f8fafc; --accent: #2563eb; --accent-dark: #1d4ed8; --accent-soft: #eff6ff; }
+  :root { --ink: #0f172a; --muted: #475569; --line: #e2e8f0; --soft: #f8fafc; --accent: #2563eb; --accent-dark: #1d4ed8; --accent-soft: #eff6ff; }
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; min-height: 100vh; padding: 32px 16px 48px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: radial-gradient(1100px 550px at 50% -10%, #eaf1ff 0%, #f6f8fc 55%, #ffffff 100%); color: var(--ink); }
@@ -85,7 +85,7 @@
   .input-wrap input.invalid { border-color: #dc2626; background: #fff5f5; }
   .input-wrap.has-prefix input { padding-left: 27px; }
   .input-wrap.has-suffix input { padding-right: 38px; }
-  .prefix, .suffix { position: absolute; top: 50%; transform: translateY(-50%); font-size: 13px; font-weight: 600; color: #94a3b8; pointer-events: none; }
+  .prefix, .suffix { position: absolute; top: 50%; transform: translateY(-50%); font-size: 13px; font-weight: 600; color: #475569; pointer-events: none; }
   .prefix { left: 13px; }
   .suffix { right: 13px; }
   input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
@@ -98,19 +98,19 @@
   .results { margin-top: 22px; padding: 20px 18px 16px; background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%); border: 1px solid #eef2f7; border-radius: 16px; }
   .results-grid { display: grid; gap: 12px; }
   .result-item { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-  .result-item .label { font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #94a3b8; flex: none; }
+  .result-item .label { font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #475569; flex: none; }
   .result-item .value { font-size: 17px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; word-break: break-word; }
   .result-item.main { padding-bottom: 14px; border-bottom: 1px dashed #e2e8f0; align-items: center; }
   .result-item.main .value { font-size: clamp(26px, 7vw, 32px); font-weight: 800; letter-spacing: -0.03em; color: var(--accent); }
   .table-wrap { max-height: 420px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; -webkit-overflow-scrolling: touch; }
   .amort { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 460px; }
-  .amort thead th { position: sticky; top: 0; z-index: 1; background: #f8fafc; padding: 10px 12px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; text-align: right; border-bottom: 1px solid var(--line); }
+  .amort thead th { position: sticky; top: 0; z-index: 1; background: #f8fafc; padding: 10px 12px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #475569; text-align: right; border-bottom: 1px solid var(--line); }
   .amort thead th:first-child { text-align: left; }
   .amort tbody td { padding: 9px 12px; text-align: right; color: #334155; border-bottom: 1px solid #f1f5f9; }
-  .amort tbody td:first-child { text-align: left; color: #94a3b8; }
+  .amort tbody td:first-child { text-align: left; color: #475569; }
   .amort tbody tr:last-child td { border-bottom: none; }
   .amort tbody tr:hover td { background: #fafbfc; }
-  .table-note { margin: 10px 0 0; font-size: 11.5px; line-height: 1.5; color: #94a3b8; }
+  .table-note { margin: 10px 0 0; font-size: 11.5px; line-height: 1.5; color: #475569; }
   .seo-content { max-width: 800px; margin: 40px auto; padding: 20px; color: #555; line-height: 1.6; background: #ffffff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02); }
   .seo-content h2 { margin-top: 28px; font-size: 18px; color: var(--ink); }
   .seo-content h2:first-child { margin-top: 0; }
@@ -192,7 +192,7 @@
   <section class="card">
     <h2 class="card-title">Amortization Schedule</h2>
     <p class="card-desc">A month-by-month breakdown of principal, interest, and remaining balance.</p>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Amortization schedule table. Scroll to view all rows and columns.">
       <table class="amort">
         <thead>
           <tr>
@@ -212,7 +212,7 @@
 
 <div style="margin: 30px auto; max-width: 800px; padding: 20px; background: #eff6ff; border-radius: 12px; border: 1px solid #bfdbfe; text-align: center;">
     <h3 style="margin-top: 0; color: #1e3a8a; font-size: 18px;">Check Your Loan Eligibility First</h3>
-    <p style="font-size: 14px; color: #3b82f6; margin-bottom: 15px;">Lenders use your Debt-to-Income (DTI) ratio to determine if you qualify. Find out if you are in the safe zone.</p>
+    <p style="font-size: 14px; color: #1d4ed8; margin-bottom: 15px;">Lenders may consider your DTI alongside income, credit history, and other factors. Understand how your debts compare with your income.</p>
     <a href="https://lihayo.com/dti-calculator/" style="display: inline-block; padding: 12px 24px; background: #2563eb; color: white; text-decoration: none; font-weight: bold; border-radius: 8px;">Calculate Your DTI Now &rarr;</a>
 </div>
 
@@ -222,48 +222,50 @@
     A $25,000 loan is the bracket where borrowers stop financing small purchases and start financing assets. The four most common uses are a late-model used car, a semester of tuition or a professional certification, a substantial home project such as siding or windows, and a major uninsured veterinary or dental expense.
   </p>
   <p>
-    What changes at this amount is that the monthly payment stops being trivial. At 7% over five years, $25,000 costs $495 a month 鈥?close to a car payment or a significant portion of a mortgage. That means the loan has to justify itself against your existing obligations, not just against the purchase price. A $25,000 loan that pushes your debt-to-income ratio above 36% is a different decision from one taken at 25%.
+    What changes at this amount is that the monthly payment stops being trivial. At 7% over five years, $25,000 costs $495 a month —close to a car payment or a significant portion of a mortgage. That means the loan has to justify itself against your existing obligations, not just against the purchase price. A $25,000 loan can have a very different impact depending on your existing debts, income, and essential expenses.
   </p>
   <p>
-    The other shift is credit standards. Below $20,000, lenders are relatively flexible because their maximum loss is limited. At $25,000 and above, most unsecured lenders apply harder score and income tests. Checking your score and your DTI before applying saves you a hard inquiry if you are unlikely to qualify at a reasonable rate.
+    A larger unsecured loan may prompt a closer review of income, payment history, existing debts, and loan purpose. Underwriting criteria vary; review a lender's eligibility requirements and prequalification terms before making a full application.
   </p>
 
   <h2>Monthly Payment at Common Rates</h2>
   <p>
-    All figures below assume a five-year term. At this principal, each percentage point of APR changes the monthly payment by about $24.
+    All figures below assume a five-year term. At this principal, each one-percentage-point increase in the annual rate changes the five-year monthly payment by about $12.
   </p>
   <table>
     <thead>
-      <tr><th>APR</th><th>Monthly (5 years)</th><th>Total Interest</th><th>Total Repayment</th></tr>
+      <tr><th>Annual Rate</th><th>Monthly (5 years)</th><th>Total Interest</th><th>Total Repayment</th></tr>
     </thead>
     <tbody>
-      <tr><td>6.0%</td><td>$483</td><td>$3,990</td><td>$28,990</td></tr>
-      <tr><td>7.0%</td><td>$495</td><td>$4,700</td><td>$29,700</td></tr>
-      <tr><td>8.0%</td><td>$507</td><td>$5,420</td><td>$30,420</td></tr>
-      <tr><td>10.0%</td><td>$531</td><td>$6,880</td><td>$31,880</td></tr>
-      <tr><td>12.0%</td><td>$556</td><td>$8,380</td><td>$33,380</td></tr>
+      <tr><td>6.0%</td><td>$483</td><td>$3,999</td><td>$28,999</td></tr>
+      <tr><td>7.0%</td><td>$495</td><td>$4,702</td><td>$29,702</td></tr>
+      <tr><td>8.0%</td><td>$507</td><td>$5,415</td><td>$30,415</td></tr>
+      <tr><td>10.0%</td><td>$531</td><td>$6,871</td><td>$31,871</td></tr>
+      <tr><td>12.0%</td><td>$556</td><td>$8,367</td><td>$33,367</td></tr>
     </tbody>
   </table>
+<p class="table-note" style="font-size:12px;color:#475569;margin:8px 0 16px;">Monthly payment figures are rounded to the nearest whole dollar for display. Total interest and repayment use the unrounded calculated payment, so rounded figures may not multiply exactly.</p>
   <p>
-    Rates shown are illustrative examples, not offers. The spread from 6% to 12% is $4,390 in interest 鈥?roughly the cost of a full set of new tires and brakes every year for the life of the loan. At this bracket, rate shopping is not optional homework; it is the single largest variable you control.
+    Rates shown are illustrative examples, not offers. The difference in total interest between the 6% and 12% examples is about $4,367 over five years. The table shows rounded estimates; actual lender terms and fees can differ. At this bracket, rate shopping is not optional homework; it is the single largest variable you control.
   </p>
 
   <h2>3-Year vs. 5-Year vs. 7-Year</h2>
   <p>
-    At a typical 7% APR, here is what each term costs over its full run:
+    at a 7% annual interest rate, here is what each term costs over its full run:
   </p>
   <table>
     <thead>
       <tr><th>Term</th><th>Monthly</th><th>Total Interest</th><th>Interest Difference</th></tr>
     </thead>
     <tbody>
-      <tr><td>3 years</td><td>$771</td><td>$2,770</td><td>鈭?1,930 vs. 5-year</td></tr>
-      <tr><td>5 years</td><td>$495</td><td>$4,700</td><td>baseline</td></tr>
-      <tr><td>7 years</td><td>$377</td><td>$6,710</td><td>+$2,010 vs. 5-year</td></tr>
+      <tr><td>3 years</td><td>$772</td><td>$2,789</td><td>−$1,912 vs. 5-year</td></tr>
+      <tr><td>5 years</td><td>$495</td><td>$4,702</td><td>baseline</td></tr>
+      <tr><td>7 years</td><td>$377</td><td>$6,695</td><td>+$1,993 vs. 5-year</td></tr>
     </tbody>
   </table>
+<p class="table-note" style="font-size:12px;color:#475569;margin:8px 0 16px;">Monthly payment figures are rounded to the nearest whole dollar for display. Total interest and repayment use the unrounded calculated payment, so rounded figures may not multiply exactly.</p>
   <p>
-    At this amount, the seven-year term is hard to justify for most borrowers. It saves $118 a month while costing $2,010 more in interest. The five-year term should be the default. The three-year option saves $1,930 but costs $276 more per month 鈥?only take it if that difference does not crowd out your emergency reserve or other obligations.
+    At this amount, the seven-year term is hard to justify for most borrowers. It saves $118 a month while costing $1,993 more in interest. The five-year term should be the default. The three-year option saves about $1,912 in interest but costs about $277 more per month —only take it if that difference does not crowd out your emergency reserve or other obligations.
   </p>
 
   <h2>$25,000 and a Car: What It Actually Buys</h2>
@@ -276,12 +278,12 @@
     </thead>
     <tbody>
       <tr><td>$22,000</td><td>$19,000</td><td>$376</td></tr>
-      <tr><td>$25,000</td><td>$22,000</td><td>$435</td></tr>
+      <tr><td>$25,000</td><td>$22,000</td><td>$436</td></tr>
       <tr><td>$28,000</td><td>$25,000</td><td>$495</td></tr>
     </tbody>
   </table>
   <p>
-    Two rules are worth applying. First, do not borrow the full $25,000 if you have cash for a down payment 鈥?every $1,000 down saves about $20 a month and $198 in interest over five years. Second, compare the loan payment against the depreciation curve. A two-year-old vehicle depreciates far less than a new one, so financing a used car at this price point usually costs less in combined depreciation and interest than financing new.
+    Two rules are worth applying. First, do not borrow the full $25,000 if you have cash for a down payment —every $1,000 down saves about $20 a month and $188 in interest over five years. Second, compare the loan payment against the depreciation curve. A two-year-old vehicle depreciates far less than a new one, so financing a used car at this price point usually costs less in combined depreciation and interest than financing new.
   </p>
 
   <h2>Education and Training at $25,000</h2>
@@ -299,34 +301,18 @@
     </tbody>
   </table>
   <p>
-    The honest test is not whether the program is appealing, but whether it has a measurable placement outcome. Programs without published placement rates, salary outcomes, or a refund policy should not be financed 鈥?the loan remains regardless of the outcome, and it cannot be discharged in bankruptcy the way federal student loans can under limited circumstances.
+    The honest test is not whether the program is appealing, but whether it has a measurable placement outcome. Programs without published placement rates, salary outcomes, or a refund policy should not be financed —the loan remains regardless of the outcome, and it cannot be discharged in bankruptcy the way federal student loans can under limited circumstances.
   </p>
 
-  <h2>Credit Score Tiers at $25,000</h2>
-  <p>
-    Credit standards tighten noticeably at this amount. The table below reflects typical unsecured-lender behavior, not guarantees.
-  </p>
-  <table>
-    <thead>
-      <tr><th>Credit Tier</th><th>Typical Score</th><th>Likelihood at $25,000</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>Excellent</td><td>720+</td><td>Approval likely, best advertised rates</td></tr>
-      <tr><td>Good</td><td>690鈥?19</td><td>Approval likely, near-best rate</td></tr>
-      <tr><td>Fair</td><td>660鈥?89</td><td>Approval possible, higher rate</td></tr>
-      <tr><td>Poor</td><td>below 660</td><td>Limited options, collateral likely required</td></tr>
-    </tbody>
-  </table>
-  <p>
-    If your score is below 660, a credit union or a secured loan against savings is usually cheaper than an online unsecured loan, and a co-signer can move you up a tier. Adding a co-signer is not a neutral act 鈥?it makes them fully liable if you stop paying, so it should be a deliberate conversation rather than a formality.
-  </p>
+  <h2>Understanding Credit Review at $25,000</h2>
+  <p>For an unsecured loan at this amount, lenders may review payment history, current debt, income, loan purpose, and the amount requested. Approval criteria and pricing differ by lender; prequalification can help you compare offers without assuming a single score cutoff.</p>
 
   <h2>Why the Payment Starts Interest-Heavy</h2>
   <p>
-    Interest is charged on the remaining balance, not on the original amount. In month one of a five-year $25,000 loan at 7%, the balance is $25,000, so the interest charge is about $146 and only about $349 of your $495 payment touches principal. By month 48 the balance is down to roughly $3,500 and the interest charge has fallen to about $20.
+    Interest is charged on the remaining balance, not on the original amount. In month one of a five-year $25,000 loan at 7%, the balance is $25,000, so the interest charge is about $146 and only about $349 of your $495 payment touches principal. By the end of month 48, the remaining balance is about $5,721. The next month's interest charge is about $33.
   </p>
   <p>
-    This is why overpaying early has disproportionate value. An extra $100 in month one saves roughly $140 in future interest. The same $100 applied in month 50 saves only about $6. If you expect a tax refund or a work bonus within the first two years, applying it to principal is the highest-return use of that cash.
+    This is why overpaying early has disproportionate value. A one-time extra $100 payment in month one saves about $41 in future interest, assuming the regular payment stays the same. The same $100 applied in month 50 saves only about $6. If you expect a tax refund or a work bonus within the first two years, applying it to principal is the highest-return use of that cash.
   </p>
 
   <h2>When a $25,000 Loan Is the Wrong Answer</h2>
@@ -337,7 +323,7 @@
     <strong>You are financing a purchase you could defer.</strong> A cosmetic home project, a luxury item, or a discretionary upgrade should not be financed at 10% or higher when waiting 12 months and paying cash costs nothing in interest. If the purchase can wait, it should.
   </p>
   <p>
-    <strong>Your DTI is already above 36%.</strong> A $495 monthly payment on a budget already above 36% DTI creates a real risk of missing payments. Lender approval is based on their risk tolerance, not your household budget. Check your numbers with the <a href="https://lihayo.com/dti-calculator/">DTI calculator</a> before applying.
+    <strong>Your existing monthly debt is already high relative to income.</strong> Adding a $495 payment could leave too little room for essentials and unexpected expenses. Lender approval is based on their risk tolerance, not your household budget. Check your numbers with the <a href="https://lihayo.com/dti-calculator/">DTI calculator</a> before applying.
   </p>
   <p>
     <strong>You have no reserve after closing.</strong> A $25,000 loan with nothing held back turns a routine expense into a second loan within months. Keep at least three months of essential expenses untouched before signing.
@@ -350,11 +336,11 @@
   </details>
   <details>
     <summary>How much is the monthly payment on a $25,000 loan?</summary>
-    <p>At 7% APR over five years, about $495 per month with roughly $4,700 in total interest. At three years the payment rises to about $771 but total interest falls to about $2,770. At seven years the payment drops to about $377 while interest rises to about $6,710.</p>
+    <p>At a 7% annual interest rate over five years, about $495 per month with roughly $4,702 in total interest. At three years the payment rises to about $772 but total interest falls to about $2,789. At seven years the payment drops to about $377 while interest rises to about $6,695.</p>
   </details>
   <details>
     <summary>What credit score do I need for a $25,000 loan?</summary>
-    <p>Most lenders offering unsecured $25,000 loans look for 660 or higher, and the best advertised rates generally require 720 or above. Below 660 you may still qualify, but expect a rate well into double digits and possibly a collateral requirement. A credit union or a co-signer can move you up a tier.</p>
+    <p>There is no universal minimum credit score for a $25,000 loan. Lenders review credit history, income, existing debts, loan purpose, and loan terms differently. A stronger credit profile may improve the offers available, but no score guarantees approval or a specific rate. A credit union or secured option may be worth comparing. A co-signer becomes responsible for the debt if you do not repay it, so review that risk carefully.</p>
   </details>
   <details>
     <summary>Is $25,000 enough for a used car?</summary>
@@ -362,7 +348,7 @@
   </details>
   <details>
     <summary>Should I take 5 or 7 years?</summary>
-    <p>Take five years unless the $118 monthly difference between five and seven years is what keeps the payment affordable. The seven-year term costs about $2,010 more in interest. At this amount that difference is large enough to matter but small enough that a stable household with a reserve should choose five.</p>
+    <p>Take five years unless the $118 monthly difference between five and seven years is what keeps the payment affordable. The seven-year term costs about $1,993 more in interest. At this amount that difference is large enough to matter but small enough that a stable household with a reserve should choose five.</p>
   </details>
   <details>
     <summary>Can I pay off a $25,000 loan early?</summary>
@@ -378,11 +364,171 @@
     <a href="https://lihayo.com/50000-loan-calculator/">$50,000 Loan</a> &middot;
     <a href="https://lihayo.com/100000-loan-calculator/">$100,000 Loan</a>
   </p>
-  <p style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #eef2f7; font-size: 12.5px; color: #94a3b8;">
-    <strong style="color:#64748b;">Disclaimer:</strong> This calculator provides estimates for informational and educational purposes only. It does not constitute financial, legal, or professional advice. Actual loan terms, interest rates, and fees vary by lender. Consult a qualified financial advisor before making any borrowing decision.
+  <p style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #eef2f7; font-size: 12.5px; color: #475569;">
+    <strong style="color:#475569;">Disclaimer:</strong> This calculator provides estimates for informational and educational purposes only. It does not constitute financial, legal, or professional advice. Actual loan terms, interest rates, and fees vary by lender. Consult a qualified financial advisor before making any borrowing decision.
   </p>
-  <p style="font-size: 12.5px; color: #94a3b8;">Written by the Lihayo Tools Team. Last updated: November 17, 2026. See our <a href="https://lihayo.com/methodology/">methodology</a> for how these figures are calculated.</p>
+  <p style="font-size: 12.5px; color: #475569;">Written by the Lihayo Tools Team. Last updated: November 30, 2026. See our <a href="https://lihayo.com/methodology/">methodology</a> for how these figures are calculated.</p>
 </div>
+
+<script>
+(function () {
+  'use strict';
+  var amountEl = document.getElementById('amount');
+  var rateEl = document.getElementById('rate');
+  var errorEl = document.getElementById('error');
+  var monthlyEl = document.getElementById('monthlyValue');
+  var interestEl = document.getElementById('interestValue');
+  var totalEl = document.getElementById('totalValue');
+  var tableBody = document.getElementById('amortBody');
+  var termButtons = Array.prototype.slice.call(document.querySelectorAll('[data-term]'));
+  var chartCanvas = document.getElementById('loanChart');
+  var chart = null;
+  var selectedYears = Number((termButtons.find(function (button) { return button.classList.contains('active'); }) || termButtons[0]).getAttribute('data-term'));
+  var money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  function clearResults(message) {
+    monthlyEl.textContent = '—';
+    interestEl.textContent = '—';
+    totalEl.textContent = '—';
+    tableBody.innerHTML = '';
+    if (errorEl) errorEl.textContent = message || '';
+    if (chart) { chart.destroy(); chart = null; }
+  }
+
+  function monthlyPayment(principal, annualRate, months) {
+    var rate = annualRate / 1200;
+    if (rate === 0) return principal / months;
+    var factor = Math.pow(1 + rate, months);
+    return principal * rate * factor / (factor - 1);
+  }
+
+  function renderChart(principal, interest) {
+    if (!chartCanvas) return;
+    if (typeof window.Chart !== 'function') {
+      var note = chartCanvas.parentNode.querySelector('.chart-fallback');
+      if (!note) {
+        note = document.createElement('p');
+        note.className = 'chart-fallback';
+        note.textContent = 'The chart is unavailable, but the payment results and schedule are still calculated.';
+        note.setAttribute('role', 'status');
+        chartCanvas.parentNode.appendChild(note);
+      }
+      chartCanvas.hidden = true;
+      return;
+    }
+    chartCanvas.hidden = false;
+    var data = [principal, interest];
+    if (chart) {
+      chart.data.datasets[0].data = data;
+      chart.update();
+      return;
+    }
+    chart = new window.Chart(chartCanvas.getContext('2d'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Principal', 'Interest'],
+        datasets: [{ data: data, backgroundColor: ['#2563eb', '#f59e0b'], borderWidth: 0 }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom' } }
+      }
+    });
+  }
+
+  function calculate() {
+    var principal = Number(amountEl.value);
+    var annualRate = Number(rateEl.value);
+    var months = selectedYears * 12;
+
+    if (amountEl.value.trim() === '' || !Number.isFinite(principal) || principal <= 0) {
+      clearResults('Please enter a loan amount greater than zero.');
+      amountEl.classList.add('invalid');
+      return;
+    }
+    if (rateEl.value.trim() === '' || !Number.isFinite(annualRate) || annualRate < 0 || annualRate > 100) {
+      clearResults('Please enter an annual interest rate from 0% to 100%.');
+      rateEl.classList.add('invalid');
+      return;
+    }
+    amountEl.classList.remove('invalid');
+    rateEl.classList.remove('invalid');
+    if (!Number.isInteger(months) || months < 1 || months > 1200) {
+      clearResults('Please select a valid loan term.');
+      return;
+    }
+
+    var rate = annualRate / 1200;
+    var regularPayment = monthlyPayment(principal, annualRate, months);
+    if (!Number.isFinite(regularPayment) || regularPayment <= 0) {
+      clearResults('Unable to calculate this loan. Please check the values.');
+      return;
+    }
+
+    var balance = principal;
+    var totalInterest = 0;
+    var totalPaid = 0;
+    var rows = document.createDocumentFragment();
+
+    for (var month = 1; month <= months && balance > 0.000001; month++) {
+      var interestPart = balance * rate;
+      var payment = Math.min(regularPayment, balance + interestPart);
+      var principalPart = Math.min(balance, payment - interestPart);
+      balance = Math.max(0, balance - principalPart);
+      totalInterest += interestPart;
+      totalPaid += payment;
+
+      var row = document.createElement('tr');
+      [String(month), money.format(payment), money.format(principalPart), money.format(interestPart), money.format(balance)].forEach(function (value) {
+        var cell = document.createElement('td');
+        cell.textContent = value;
+        row.appendChild(cell);
+      });
+      rows.appendChild(row);
+    }
+
+    tableBody.replaceChildren(rows);
+    monthlyEl.textContent = money.format(regularPayment);
+    interestEl.textContent = money.format(totalInterest);
+    totalEl.textContent = money.format(totalPaid);
+    if (errorEl) errorEl.textContent = '';
+    try {
+      renderChart(principal, totalInterest);
+    } catch (chartError) {
+      if (chartCanvas) {
+        chartCanvas.hidden = true;
+        var note = chartCanvas.parentNode.querySelector('.chart-fallback');
+        if (!note) {
+          note = document.createElement('p');
+          note.className = 'chart-fallback';
+          note.setAttribute('role', 'status');
+          note.textContent = 'The chart is unavailable, but the payment results and schedule are still calculated.';
+          chartCanvas.parentNode.appendChild(note);
+        }
+      }
+    }
+  }
+
+  termButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      selectedYears = Number(button.getAttribute('data-term'));
+      termButtons.forEach(function (other) {
+        var active = other === button;
+        other.classList.toggle('active', active);
+        other.setAttribute('aria-checked', String(active));
+      });
+      calculate();
+    });
+  });
+  [amountEl, rateEl].forEach(function (input) {
+    input.addEventListener('input', calculate);
+    input.addEventListener('change', calculate);
+  });
+  calculate();
+})();
+</script>
+
 </body>
 </html>
 

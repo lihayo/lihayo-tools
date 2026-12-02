@@ -584,7 +584,7 @@
       </div>
 
       <p>
-        漏 <span id="current-year"></span> Lihayo Tools. All rights reserved.
+        © <span id="current-year"></span> Lihayo Tools. All rights reserved.
       </p>
     </footer>
 
@@ -605,8 +605,8 @@
       const clearButton = document.getElementById("clear-btn");
 
       const CJK_GLOBAL_REGEX = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/gu;
-      const NON_CJK_WORD_REGEX = /[\p{L}\p{N}]+(?:['鈥橽-][\p{L}\p{N}]+)*/gu;
-      const SENTENCE_END_REGEX = /[.!?銆傦紒锛焆+(?:["'鈥欌€澛?\]}]+)?/gu;
+      const NON_CJK_WORD_REGEX = /[\p{L}\p{N}]+(?:['’‘-][\p{L}\p{N}]+)*/gu;
+      const SENTENCE_END_REGEX = /[.!?。！？]+(?:["'”’)}\]]+)?/gu;
 
       function countWords(text) {
         if (!text.trim()) return 0;

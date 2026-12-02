@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Compound Interest Calculator</title>
-<meta name="description" content="Free compound interest calculator. Estimate future value, total principal, and total interest. 100% client-side 鈥?your financial data never leaves your browser.">
+<link rel="canonical" href="https://lihayo.com/compound-interest/">
+<meta name="description" content="Free compound interest calculator. Estimate future value, total principal, and total interest. 100% client-side —your financial data never leaves your browser.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -31,7 +32,7 @@
 <style>
   :root {
     --ink: #0f172a;
-    --muted: #64748b;
+    --muted: #475569;
     --line: #e2e8f0;
     --soft: #f8fafc;
     --accent: #2563eb;
@@ -150,7 +151,7 @@
     transform: translateY(-50%);
     font-size: 13.5px;
     font-weight: 600;
-    color: #94a3b8;
+    color: #475569;
     pointer-events: none;
   }
 
@@ -219,7 +220,7 @@
     font-weight: 700;
     letter-spacing: 0.09em;
     text-transform: uppercase;
-    color: #94a3b8;
+    color: #475569;
   }
 
   .future-value {
@@ -239,13 +240,13 @@
     border-top: 1px dashed #e2e8f0;
     font-size: 12px;
     line-height: 1.7;
-    color: #94a3b8;
+    color: #475569;
     font-variant-numeric: tabular-nums;
   }
 
   .breakdown strong {
     font-weight: 600;
-    color: #64748b;
+    color: #475569;
   }
 
   .breakdown .sep {
@@ -307,12 +308,12 @@
         <label for="frequency">Compound Frequency</label>
         <div class="input-wrap">
           <select id="frequency">
-            <option value="1">Annually (1脳/year)</option>
-            <option value="2">Semi-annually (2脳/year)</option>
-            <option value="4">Quarterly (4脳/year)</option>
-            <option value="12" selected>Monthly (12脳/year)</option>
-            <option value="52">Weekly (52脳/year)</option>
-            <option value="365">Daily (365脳/year)</option>
+            <option value="1">Annually (1×/year)</option>
+            <option value="2">Semi-annually (2×/year)</option>
+            <option value="4">Quarterly (4×/year)</option>
+            <option value="12" selected>Monthly (12×/year)</option>
+            <option value="52">Weekly (52×/year)</option>
+            <option value="365">Daily (365×/year)</option>
           </select>
         </div>
       </div>
@@ -324,11 +325,11 @@
 
     <section class="result" id="result" aria-live="polite">
       <div class="result-label">Future Value</div>
-      <div class="future-value" id="futureVal">鈥?/div>
+      <div class="future-value" id="futureVal">—</div>
       <div class="breakdown">
-        <strong>Total Principal</strong> <span id="principalVal">鈥?/span>
+        <strong>Total Principal</strong> <span id="principalVal">—</span>
         <span class="sep">路</span>
-        <strong>Total Interest</strong> <span id="interestVal">鈥?/span>
+        <strong>Total Interest</strong> <span id="interestVal">—</span>
       </div>
       <p class="footnote">Assumes no additional deposits or withdrawals. Results are estimates.</p>
     </section>
@@ -348,10 +349,10 @@
       later with a larger one.
     </p>
     <p>
-      The formula is FV = P 脳 (1 + r/n)^(n脳t), where P is principal, r is the
+      The formula is FV = P × (1 + r/n)^(n×t), where P is principal, r is the
       annual rate, n is compounding frequency, and t is years. This calculator
       runs 100% client-side in your browser. Your deposit, rate, and term are
-      never uploaded, transmitted, or stored on a server 鈥?no account, no
+      never uploaded, transmitted, or stored on a server —no account, no
       signup, no tracking. Financial data is sensitive, and keeping the math on
       your own device means your numbers stay private. Results are estimates
       for planning only and do not account for taxes, fees, or inflation.

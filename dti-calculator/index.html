@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Debt-to-Income (DTI) Calculator 鈥?Check Your Loan Eligibility</title>
-<meta name="description" content="Free DTI calculator. Calculate your debt-to-income ratio instantly to see if you qualify for a mortgage or personal loan. 100% private.">
+<title>Debt-to-Income (DTI) Calculator | Check Your Loan Eligibility</title>
+<meta name="description" content="Calculate your debt-to-income ratio using monthly debt payments and gross income. Learn how lenders use DTI as one part of a broader application review; limits vary by loan type and lender.">
 <link rel="canonical" href="https://lihayo.com/dti-calculator/">
 <script type="application/ld+json">
 {
@@ -16,7 +16,7 @@
       "url": "https://lihayo.com/dti-calculator/",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Any",
-      "description": "A free Debt-to-Income ratio calculator. Determine your DTI to see your loan eligibility.",
+      "description": "A free Debt-to-Income ratio calculator. Calculate monthly debt payments as a share of gross monthly income. DTI is one factor in lending decisions; requirements vary.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "isAccessibleForFree": true
     },
@@ -28,7 +28,7 @@
           "name": "What is a good DTI ratio?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Generally, a DTI ratio of 36% or less is considered excellent by most lenders. A DTI between 36% and 43% is acceptable, but you may face stricter requirements. A DTI above 43% makes it very difficult to qualify for a qualified mortgage."
+            "text": "There is no universal DTI cutoff for all loans. Different loan products and lenders use different limits and underwriting methods. Lenders may also consider income stability, credit history, savings, and other factors. See the CFPB's explanation of how DTI is used."
           }
         },
         {
@@ -45,7 +45,7 @@
 }
 </script>
 <style>
-  :root { --ink: #0f172a; --muted: #64748b; --line: #e2e8f0; --soft: #f8fafc; --accent: #10b981; --accent-dark: #047857; }
+  :root { --ink: #0f172a; --muted: #475569; --line: #e2e8f0; --soft: #f8fafc; --accent: #10b981; --accent-dark: #047857; }
   *, *::before, *::after { box-sizing: border-box; } html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; min-height: 100vh; padding: 32px 16px 48px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: radial-gradient(1100px 550px at 50% -10%, #ecfdf5 0%, #f4faf8 55%, #ffffff 100%); color: var(--ink); }
   .app { width: 100%; max-width: 500px; margin: 0 auto; }
@@ -59,10 +59,10 @@
   .input-wrap { position: relative; }
   .input-wrap input { width: 100%; padding: 14px; font-family: inherit; font-size: 15px; font-weight: 600; background: var(--soft); border: 1.5px solid var(--line); border-radius: 12px; outline: none; }
   .input-wrap input:focus { background: #fff; border-color: var(--accent); }
-  .prefix { position: absolute; top: 50%; left: 14px; transform: translateY(-50%); font-size: 14px; font-weight: 600; color: #94a3b8; }
+  .prefix { position: absolute; top: 50%; left: 14px; transform: translateY(-50%); font-size: 14px; font-weight: 600; color: #475569; }
   .input-wrap.has-prefix input { padding-left: 28px; }
   .results { margin-top: 24px; padding: 24px 20px; background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%); border: 1px solid #eef2f7; border-radius: 20px; text-align: center; }
-  .result-label { font-size: 12px; font-weight: 700; color: #94a3b8; text-transform: uppercase; }
+  .result-label { font-size: 12px; font-weight: 700; color: #475569; text-transform: uppercase; }
   .result-value { margin-top: 4px; font-size: clamp(36px, 10vw, 48px); font-weight: 800; color: var(--accent); }
   .diagnosis { margin-top: 12px; padding: 10px; font-size: 14px; font-weight: 600; border-radius: 10px; line-height: 1.5; }
   .diag-excellent { background: #dcfce7; color: #15803d; }
@@ -95,8 +95,9 @@
     </div>
     <div class="results">
       <div class="result-label">Your DTI Ratio</div>
-      <div class="result-value" id="dtiValue">鈥?/div>
+      <div class="result-value" id="dtiValue">—</div>
       <div class="diagnosis" id="diagnosis" style="display:none;"></div>
+      <p class="hint" style="margin:12px 0 0;color:#475569;font-size:12px;line-height:1.55;">These ranges are general educational guidelines, not lender approval rules. Requirements vary by loan type, lender, and your overall financial profile.</p>
     </div>
   </main>
 </div>
@@ -105,17 +106,17 @@
 <div style="margin: 30px auto; max-width: 800px; padding: 24px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 16px; text-align: center; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.08);">
   <h3 style="margin-top: 0; color: #166534; font-size: 20px; font-weight: 800;">Check Your Eligibility Now</h3>
   <p style="font-size: 15px; color: #15803d; margin-bottom: 20px; line-height: 1.6;">Find out if you pre-qualify for a personal loan based on your current profile without affecting your credit score.</p>
-  <a href="https://tatrck.com/h/0Hu30_ZJ0e6H?model=cpa&s=dti" target="_blank" rel="noopener noreferrer sponsored" style="display: inline-block; padding: 14px 32px; background: #16a34a; color: white; text-decoration: none; font-weight: 800; font-size: 16px; border-radius: 10px; box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25); transition: background 0.2s, transform 0.1s;">
+  <a href="https://tatrck.com/h/0Hu30_ZJ0e6H?model=cpa&s=dti" target="_blank" rel="noopener noreferrer sponsored" style="display: inline-block; padding: 14px 32px; background: #15803d; color: white; text-decoration: none; font-weight: 800; font-size: 16px; border-radius: 10px; box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25); transition: background 0.2s, transform 0.1s;">
     See Your Loan Options &rarr;
   </a>
-  <p style="font-size: 11px; color: #94a3b8; margin-top: 18px; margin-bottom: 0;">Sponsored by Takeads. We may earn a commission if you apply.</p>
+  <p style="font-size: 11px; color: #475569; margin-top: 18px; margin-bottom: 0;">Sponsored by Takeads. We may earn a commission if you apply.</p>
 </div>
 
 <div class="seo-content">
   <h2>About DTI (Debt-to-Income Ratio)</h2>
-  <p>Your DTI ratio is one of the most important metrics lenders use to evaluate your loan application. It compares how much you owe each month to how much you earn. A lower DTI indicates a good balance between debt and income. Most lenders look for a DTI of 36% or less, though some government-backed loans allow higher ratios.</p>
+  <p>Your DTI ratio compares your monthly debt payments with your gross monthly income. Lenders use it as one part of an application review, but different loan products and lenders have different DTI limits and underwriting methods. A lower ratio generally leaves more income available for other expenses. The Consumer Financial Protection Bureau explains that limits vary by loan product and lender.</p>
   <p>This tool runs 100% locally in your browser. Your financial data is never uploaded.</p>
-  <details><summary>What is a good DTI ratio?</summary><p>A DTI of 36% or less is generally considered excellent. 36% to 43% is fair. Above 43% is considered high risk.</p></details>
+  <details><summary>What is a good DTI ratio?</summary><p>There is no universal DTI threshold. Your lender's limit depends on the type of loan and its underwriting requirements. Use this calculator to understand your ratio, not to predict approval.</p></details>
   <details><summary>What counts as debt?</summary><p>Include mortgage or rent, auto loans, student loans, minimum credit card payments, and personal loans.</p></details>
   <h2 style="margin-top:28px;padding-top:20px;border-top:1px solid #eef2f7;font-size:18px;color:var(--ink);">Related Tools</h2>
   <p>
@@ -136,7 +137,7 @@
       var debt = parseFloat(debtInput.value);
       
       if (isNaN(income) || income <= 0 || isNaN(debt) || debt < 0) {
-        dtiValueEl.textContent = '鈥?;
+        dtiValueEl.textContent = '—';
         diagnosisEl.style.display = 'none';
         return;
       }
@@ -148,13 +149,13 @@
       diagnosisEl.className = 'diagnosis';
 
       if (dti <= 36) {
-        diagnosisEl.textContent = 'Excellent. Lenders view this as a very healthy DTI.';
+        diagnosisEl.textContent = 'Lower DTI. A lower ratio generally leaves more income available for other expenses.';
         diagnosisEl.classList.add('diag-excellent');
       } else if (dti <= 43) {
-        diagnosisEl.textContent = 'Fair. You may still qualify, but it limits your loan options.';
+        diagnosisEl.textContent = 'Moderate DTI. Some lenders may still consider an application, depending on other factors.';
         diagnosisEl.classList.add('diag-fair');
       } else {
-        diagnosisEl.textContent = 'High Risk. It will be difficult to qualify for a new loan.';
+        diagnosisEl.textContent = 'Higher DTI. This may limit borrowing options, but requirements vary by loan type and lender.';
         diagnosisEl.classList.add('diag-poor');
       }
     }

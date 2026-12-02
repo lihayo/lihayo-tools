@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>$30,000 Loan Calculator 鈥?Monthly Payment &amp; Amortization</title>
+<title>$30,000 Loan Calculator | Monthly Payment &amp; Amortization</title>
 <meta name="description" content="Free $30,000 loan calculator. Estimate monthly payment, total interest, and total repayment for 3, 5, or 7 years. Includes a full amortization schedule. 100% client-side.">
 <link rel="canonical" href="https://lihayo.com/30000-loan-calculator/">
 <script type="application/ld+json">
@@ -32,12 +32,12 @@
         {
           "@type": "Question",
           "name": "How much is the monthly payment on a $30,000 loan?",
-          "acceptedAnswer": { "@type": "Answer", "text": "At 7% APR over five years, a $30,000 loan costs about $594 per month and about $5,640 in total interest. At three years the payment rises to about $926 but total interest falls to about $3,330. At seven years the payment drops to about $453 while interest rises to about $8,050." }
+          "acceptedAnswer": { "@type": "Answer", "text": "At a 7% annual interest rate over five years, a $30,000 loan costs about $594 per month and about $5,642 in total interest. At three years the payment rises to about $926 but total interest falls to about $3,347. At seven years the payment drops to about $453 while interest rises to about $8,034." }
         },
         {
           "@type": "Question",
           "name": "Does debt consolidation actually save money?",
-          "acceptedAnswer": { "@type": "Answer", "text": "It saves money only if the new loan rate is lower than your weighted average card rate and you stop adding new card balances. A five-year $30,000 loan at 7% costs $5,640 in interest. If your cards average 22%, consolidating saves roughly $20,000 in interest over five years. If you rebuild the card balances afterward, you end up with both obligations and worse off than before." }
+          "acceptedAnswer": { "@type": "Answer", "text": "It saves money only if the new loan rate is lower than your weighted average card rate and you stop adding new card balances. A five-year $30,000 loan at 7% costs $5,642 in interest. If your cards average 22%, consolidating saves roughly $20,000 in interest over five years. If you rebuild the card balances afterward, you end up with both obligations and worse off than before." }
         },
         {
           "@type": "Question",
@@ -47,7 +47,7 @@
         {
           "@type": "Question",
           "name": "What credit score do I need for a $30,000 unsecured loan?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Most lenders offering unsecured $30,000 loans look for a score of 680 or higher, with the best rates generally requiring 720 or above. Below that, expect a much higher rate or a requirement to pledge collateral. Run your DTI first 鈥?it is often the deciding factor at this amount." }
+          "acceptedAnswer": { "@type": "Answer", "text": "There is no universal minimum credit score for a $30,000 unsecured loan. Lenders assess credit history, income, existing debt, loan purpose, and repayment terms differently. A stronger credit profile may help, but no score guarantees approval or a particular rate." }
         },
         {
           "@type": "Question",
@@ -60,7 +60,7 @@
 }
 </script>
 <style>
-  :root { --ink: #0f172a; --muted: #64748b; --line: #e2e8f0; --soft: #f8fafc; --accent: #2563eb; --accent-dark: #1d4ed8; --accent-soft: #eff6ff; }
+  :root { --ink: #0f172a; --muted: #475569; --line: #e2e8f0; --soft: #f8fafc; --accent: #2563eb; --accent-dark: #1d4ed8; --accent-soft: #eff6ff; }
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; min-height: 100vh; padding: 32px 16px 48px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: radial-gradient(1100px 550px at 50% -10%, #eaf1ff 0%, #f6f8fc 55%, #ffffff 100%); color: var(--ink); }
@@ -85,7 +85,7 @@
   .input-wrap input.invalid { border-color: #dc2626; background: #fff5f5; }
   .input-wrap.has-prefix input { padding-left: 27px; }
   .input-wrap.has-suffix input { padding-right: 38px; }
-  .prefix, .suffix { position: absolute; top: 50%; transform: translateY(-50%); font-size: 13px; font-weight: 600; color: #94a3b8; pointer-events: none; }
+  .prefix, .suffix { position: absolute; top: 50%; transform: translateY(-50%); font-size: 13px; font-weight: 600; color: #475569; pointer-events: none; }
   .prefix { left: 13px; }
   .suffix { right: 13px; }
   input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
@@ -98,19 +98,19 @@
   .results { margin-top: 22px; padding: 20px 18px 16px; background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%); border: 1px solid #eef2f7; border-radius: 16px; }
   .results-grid { display: grid; gap: 12px; }
   .result-item { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-  .result-item .label { font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #94a3b8; flex: none; }
+  .result-item .label { font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #475569; flex: none; }
   .result-item .value { font-size: 17px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; word-break: break-word; }
   .result-item.main { padding-bottom: 14px; border-bottom: 1px dashed #e2e8f0; align-items: center; }
   .result-item.main .value { font-size: clamp(26px, 7vw, 32px); font-weight: 800; letter-spacing: -0.03em; color: var(--accent); }
   .table-wrap { max-height: 420px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; -webkit-overflow-scrolling: touch; }
   .amort { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 460px; }
-  .amort thead th { position: sticky; top: 0; z-index: 1; background: #f8fafc; padding: 10px 12px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; text-align: right; border-bottom: 1px solid var(--line); }
+  .amort thead th { position: sticky; top: 0; z-index: 1; background: #f8fafc; padding: 10px 12px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #475569; text-align: right; border-bottom: 1px solid var(--line); }
   .amort thead th:first-child { text-align: left; }
   .amort tbody td { padding: 9px 12px; text-align: right; color: #334155; border-bottom: 1px solid #f1f5f9; }
-  .amort tbody td:first-child { text-align: left; color: #94a3b8; }
+  .amort tbody td:first-child { text-align: left; color: #475569; }
   .amort tbody tr:last-child td { border-bottom: none; }
   .amort tbody tr:hover td { background: #fafbfc; }
-  .table-note { margin: 10px 0 0; font-size: 11.5px; line-height: 1.5; color: #94a3b8; }
+  .table-note { margin: 10px 0 0; font-size: 11.5px; line-height: 1.5; color: #475569; }
   .seo-content { max-width: 800px; margin: 40px auto; padding: 20px; color: #555; line-height: 1.6; background: #ffffff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02); }
   .seo-content h2 { margin-top: 28px; font-size: 18px; color: var(--ink); }
   .seo-content h2:first-child { margin-top: 0; }
@@ -192,7 +192,7 @@
   <section class="card">
     <h2 class="card-title">Amortization Schedule</h2>
     <p class="card-desc">A month-by-month breakdown of principal, interest, and remaining balance.</p>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Amortization schedule table. Scroll to view all rows and columns.">
       <table class="amort">
         <thead>
           <tr>
@@ -212,14 +212,14 @@
 
 <div style="margin: 30px auto; max-width: 800px; padding: 20px; background: #eff6ff; border-radius: 12px; border: 1px solid #bfdbfe; text-align: center;">
     <h3 style="margin-top: 0; color: #1e3a8a; font-size: 18px;">Check Your Loan Eligibility First</h3>
-    <p style="font-size: 14px; color: #3b82f6; margin-bottom: 15px;">Lenders use your Debt-to-Income (DTI) ratio to determine if you qualify. Find out if you are in the safe zone.</p>
+    <p style="font-size: 14px; color: #1d4ed8; margin-bottom: 15px;">Lenders may consider your DTI alongside income, credit history, and other factors. Understand how your debts compare with your income.</p>
     <a href="https://lihayo.com/dti-calculator/" style="display: inline-block; padding: 12px 24px; background: #2563eb; color: white; text-decoration: none; font-weight: bold; border-radius: 8px;">Calculate Your DTI Now &rarr;</a>
 </div>
 
 <div class="seo-content">
   <h2>Why $30,000 Is the Debt-Consolidation Sweet Spot</h2>
   <p>
-    A $30,000 loan is the size at which debt consolidation stops being a marginal improvement and starts being a genuine financial restructuring. Three cards carrying balances of $9,000, $10,000, and $11,000 are common, and their combined minimum payments often exceed the single payment on a consolidated loan 鈥?even before counting the interest savings.
+    A $30,000 loan is the size at which debt consolidation stops being a marginal improvement and starts being a genuine financial restructuring. Three cards carrying balances of $9,000, $10,000, and $11,000 are common, and their combined minimum payments often exceed the single payment on a consolidated loan —even before counting the interest savings.
   </p>
   <p>
     The reason is the difference between revolving and amortizing interest. A credit card charges interest on whatever balance remains each month, with no forced end date. A fixed loan charges interest on the remaining balance but with a date certain: the balance reaches zero on a known month. The combination of a lower rate and a forced payoff is what produces the savings, not any trick or special feature.
@@ -230,7 +230,7 @@
 
   <h2>Consolidation Math: Card Debt vs. a $30,000 Loan</h2>
   <p>
-    Below is a representative case: three cards totaling $30,000, each at 22% APR, against a five-year loan at 7%.
+    Below is a representative case: three cards totaling $30,000, each at a 22% APR, against a five-year loan at 7%.
   </p>
   <table>
     <thead>
@@ -239,7 +239,7 @@
     <tbody>
       <tr><td>3 cards, minimums</td><td>22%</td><td>~$750</td><td>~$26,000</td></tr>
       <tr><td>3 cards, fixed payoff</td><td>22%</td><td>~$820</td><td>~$19,000</td></tr>
-      <tr><td>$30,000 loan</td><td>7%</td><td>$594</td><td>$5,640</td></tr>
+      <tr><td>$30,000 loan</td><td>7%</td><td>$594</td><td>$5,642</td></tr>
     </tbody>
   </table>
   <p>
@@ -248,40 +248,42 @@
 
   <h2>Monthly Payment at Common Rates</h2>
   <p>
-    All figures below assume a five-year term. At this principal, each percentage point of APR changes the monthly payment by about $29.
+    All figures below assume a five-year term. At this principal, each one-percentage-point increase in the annual rate changes the five-year monthly payment by about $14.
   </p>
   <table>
     <thead>
-      <tr><th>APR</th><th>Monthly (5 years)</th><th>Total Interest</th><th>Total Repayment</th></tr>
+      <tr><th>Annual Rate</th><th>Monthly (5 years)</th><th>Total Interest</th><th>Total Repayment</th></tr>
     </thead>
     <tbody>
-      <tr><td>6.0%</td><td>$580</td><td>$4,800</td><td>$34,800</td></tr>
-      <tr><td>7.0%</td><td>$594</td><td>$5,640</td><td>$35,640</td></tr>
-      <tr><td>9.0%</td><td>$622</td><td>$7,360</td><td>$37,360</td></tr>
-      <tr><td>11.0%</td><td>$651</td><td>$9,140</td><td>$39,140</td></tr>
-      <tr><td>15.0%</td><td>$714</td><td>$12,870</td><td>$42,870</td></tr>
+      <tr><td>6.0%</td><td>$580</td><td>$4,799</td><td>$34,799</td></tr>
+      <tr><td>7.0%</td><td>$594</td><td>$5,642</td><td>$35,642</td></tr>
+      <tr><td>9.0%</td><td>$623</td><td>$7,365</td><td>$37,365</td></tr>
+      <tr><td>11.0%</td><td>$652</td><td>$9,136</td><td>$39,136</td></tr>
+      <tr><td>15.0%</td><td>$714</td><td>$12,822</td><td>$42,822</td></tr>
     </tbody>
   </table>
+<p class="table-note" style="font-size:12px;color:#475569;margin:8px 0 16px;">Monthly payment figures are rounded to the nearest whole dollar for display. Total interest and repayment use the unrounded calculated payment, so rounded figures may not multiply exactly.</p>
   <p>
-    Rates shown are illustrative examples, not offers. At $30,000 the gap between 6% and 15% is $8,070 in interest 鈥?a difference large enough to change whether consolidation is even worthwhile. This is why comparing APRs from at least three lenders matters more than negotiating the underlying purchase price.
+    Rates shown are illustrative examples, not offers. At $30,000, the difference in total interest between the 6% and 15% examples is about $8,023 over five years. This comparison uses interest only and excludes fees. This is why comparing APRs from at least three lenders matters more than negotiating the underlying purchase price.
   </p>
 
   <h2>3-Year vs. 5-Year vs. 7-Year</h2>
   <p>
-    At a typical 7% APR, here is what each term costs over its full run:
+    at a 7% annual interest rate, here is what each term costs over its full run:
   </p>
   <table>
     <thead>
       <tr><th>Term</th><th>Monthly</th><th>Total Interest</th><th>Interest Difference</th></tr>
     </thead>
     <tbody>
-      <tr><td>3 years</td><td>$926</td><td>$3,330</td><td>鈭?2,310 vs. 5-year</td></tr>
-      <tr><td>5 years</td><td>$594</td><td>$5,640</td><td>baseline</td></tr>
-      <tr><td>7 years</td><td>$453</td><td>$8,050</td><td>+$2,410 vs. 5-year</td></tr>
+      <tr><td>3 years</td><td>$926</td><td>$3,347</td><td>−$2,295 vs. 5-year</td></tr>
+      <tr><td>5 years</td><td>$594</td><td>$5,642</td><td>baseline</td></tr>
+      <tr><td>7 years</td><td>$453</td><td>$8,034</td><td>+$2,391 vs. 5-year</td></tr>
     </tbody>
   </table>
+<p class="table-note" style="font-size:12px;color:#475569;margin:8px 0 16px;">Monthly payment figures are rounded to the nearest whole dollar for display. Total interest and repayment use the unrounded calculated payment, so rounded figures may not multiply exactly.</p>
   <p>
-    For consolidation, five years is usually the right term. The three-year payment of $926 is unaffordable for most households already carrying card balances, and the seven-year term costs $2,410 more in interest to save $141 a month. The discipline problem is real: a payment that feels easy is one you are less likely to abandon. But do not buy $2,410 of breathing room unless you genuinely need it.
+    For consolidation, five years is usually the right term. The three-year payment of $926 is unaffordable for most households already carrying card balances, and the seven-year term costs $2,391 more in interest to save $141 a month. The discipline problem is real: a payment that feels easy is one you are less likely to abandon. But do not buy about $2,391 of breathing room unless you genuinely need it.
   </p>
 
   <h2>The 5-Step Consolidation Process</h2>
@@ -301,7 +303,7 @@
     </tbody>
   </table>
   <p>
-    Step 4 and step 5 are the ones most often skipped, and they are the ones that determine the outcome. Leaving cards open with their full limits intact is relying on willpower against a liquidity event 鈥?a medical bill, a car repair, a job interruption. Lowering the limit to $500 or closing the account removes the option rather than hoping you will not use it.
+    Step 4 and step 5 are the ones most often skipped, and they are the ones that determine the outcome. Leaving cards open with their full limits intact is relying on willpower against a liquidity event —a medical bill, a car repair, a job interruption. Lowering the limit to $500 or closing the account removes the option rather than hoping you will not use it.
   </p>
 
   <h2>Will Consolidation Hurt Your Credit Score?</h2>
@@ -323,31 +325,15 @@
     If you plan to apply for a mortgage within the next six months, speak with the lender first. Some underwriters view a recent consolidation as a signal of financial stress and will require a waiting period or documentation. A conversation that takes ten minutes can prevent a delayed closing.
   </p>
 
-  <h2>Credit Score Tiers at $30,000</h2>
-  <p>
-    Credit standards tighten at this amount. Most unsecured lenders apply harder score and income tests than they do at $15,000.
-  </p>
-  <table>
-    <thead>
-      <tr><th>Credit Tier</th><th>Typical Score</th><th>Likelihood at $30,000</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>Excellent</td><td>720+</td><td>Approval likely, best advertised rates</td></tr>
-      <tr><td>Good</td><td>680鈥?19</td><td>Approval likely, near-best rate</td></tr>
-      <tr><td>Fair</td><td>640鈥?79</td><td>Approval possible, higher rate</td></tr>
-      <tr><td>Poor</td><td>below 640</td><td>Limited options, collateral likely required</td></tr>
-    </tbody>
-  </table>
-  <p>
-    At this amount, DTI is often the deciding factor even when the score is strong. A score of 740 with a DTI of 48% is a worse application than a score of 690 with a DTI of 30%. Run the numbers through the <a href="https://lihayo.com/dti-calculator/">DTI calculator</a> before applying.
-  </p>
+  <h2>Understanding Credit Review at $30,000</h2>
+  <p>For a larger unsecured loan, lenders may examine your payment history, income stability, existing debts, loan purpose, and ability to manage the proposed payment. Eligibility and pricing vary by lender and product. Compare prequalification offers and review each lender's requirements before applying.</p>
 
   <h2>Why the First Payment Is Mostly Interest</h2>
   <p>
-    Interest is charged on the remaining balance, not on the original $30,000. In month one at 7% over five years, the balance is $30,000, so the interest charge is about $175 and only about $419 of your $594 payment touches principal. By month 48 the balance is down to roughly $4,200 and the interest charge has fallen to about $25.
+    Interest is charged on the remaining balance, not on the original $30,000. In month one at 7% over five years, the balance is $30,000, so the interest charge is about $175 and only about $419 of your $594 payment touches principal. By the end of month 48, the remaining balance is about $6,865. The next month's interest charge is about $40.
   </p>
   <p>
-    This structure rewards early overpayment. An extra $100 in month one saves roughly $140 in future interest. The same $100 applied in month 50 saves only about $7. If you expect a tax refund or a work bonus within the first two years, applying it to principal is the highest-return use of that cash.
+    This structure rewards early overpayment. A one-time extra $100 payment in month one saves about $41 in future interest, assuming the regular payment stays the same. The same one-time $100 applied in month 50 saves about $6 in future interest. If you expect a tax refund or a work bonus within the first two years, applying it to principal is the highest-return use of that cash.
   </p>
 
   <h2>When Consolidation Is the Wrong Answer</h2>
@@ -355,7 +341,7 @@
     Three cases where a $30,000 consolidation loan makes you worse off.
   </p>
   <p>
-    <strong>You plan to keep using the cards.</strong> This is the most common failure. If the balances rebuild within a year, you have converted unsecured revolving debt into an installment obligation while keeping the spending pattern 鈥?roughly $60,000 of debt instead of $30,000.
+    <strong>You plan to keep using the cards.</strong> This is the most common failure. If the balances rebuild within a year, you have converted unsecured revolving debt into an installment obligation while keeping the spending pattern —roughly $60,000 of debt instead of $30,000.
   </p>
   <p>
     <strong>Your weighted average card rate is already near loan rates.</strong> If your cards average 9% and the best loan you can get is 8%, the $30,000 spread is only about $600 over five years. In that case the behavioral benefit of a single payment may still justify it, but do not call it an interest saving.
@@ -367,11 +353,11 @@
   <h2>Frequently Asked Questions</h2>
   <details>
     <summary>Does debt consolidation actually save money?</summary>
-    <p>It saves money only if the new loan rate is lower than your weighted average card rate and you stop adding new card balances. A five-year $30,000 loan at 7% costs $5,640 in interest. If your cards average 22%, consolidating saves roughly $13,000 to $20,000 over five years. If you rebuild the balances afterward, you end up with both obligations.</p>
+    <p>It saves money only if the new loan rate is lower than your weighted average card rate and you stop adding new card balances. A five-year $30,000 loan at 7% costs $5,642 in interest. If your cards average 22%, consolidating saves roughly $13,000 to $20,000 over five years. If you rebuild the balances afterward, you end up with both obligations.</p>
   </details>
   <details>
     <summary>How much is the monthly payment on a $30,000 loan?</summary>
-    <p>At 7% APR over five years, about $594 per month with roughly $5,640 in total interest. At three years the payment rises to about $926 but total interest falls to about $3,330. At seven years the payment drops to about $453 while interest rises to about $8,050.</p>
+    <p>At a 7% annual interest rate over five years, about $594 per month with roughly $5,642 in total interest. At three years the payment rises to about $926 but total interest falls to about $3,347. At seven years the payment drops to about $453 while interest rises to about $8,034.</p>
   </details>
   <details>
     <summary>Will consolidating hurt my credit score?</summary>
@@ -379,7 +365,7 @@
   </details>
   <details>
     <summary>What credit score do I need for a $30,000 unsecured loan?</summary>
-    <p>Most lenders look for 680 or higher, with the best rates generally requiring 720 or above. Below that, expect a much higher rate or a collateral requirement. At this amount, DTI is often the deciding factor even when the score is strong.</p>
+    <p>There is no universal credit-score threshold for a $30,000 loan. Lender requirements vary, and credit history is assessed alongside income, existing debts, loan purpose, and the proposed payment.</p>
   </details>
   <details>
     <summary>Can I pay off a $30,000 loan early?</summary>
@@ -387,7 +373,7 @@
   </details>
   <details>
     <summary>Should I take 3, 5, or 7 years?</summary>
-    <p>For consolidation, five years is usually right. The three-year payment of $926 is unaffordable for most households already carrying card balances, and seven years costs $2,410 more in interest to save $141 a month. Take five unless that $141 is genuinely the difference between making the payment and missing it.</p>
+    <p>For consolidation, five years is usually right. The three-year payment of $926 is unaffordable for most households already carrying card balances, and seven years costs $2,391 more in interest to save $141 a month. Take five unless that $141 is genuinely the difference between making the payment and missing it.</p>
   </details>
 
   <h2 class="related-title">Related Loan Calculators</h2>
@@ -399,11 +385,171 @@
     <a href="https://lihayo.com/50000-loan-calculator/">$50,000 Loan</a> &middot;
     <a href="https://lihayo.com/100000-loan-calculator/">$100,000 Loan</a>
   </p>
-  <p style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #eef2f7; font-size: 12.5px; color: #94a3b8;">
-    <strong style="color:#64748b;">Disclaimer:</strong> This calculator provides estimates for informational and educational purposes only. It does not constitute financial, legal, or professional advice. Actual loan terms, interest rates, and fees vary by lender. Consult a qualified financial advisor before making any borrowing decision.
+  <p style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #eef2f7; font-size: 12.5px; color: #475569;">
+    <strong style="color:#475569;">Disclaimer:</strong> This calculator provides estimates for informational and educational purposes only. It does not constitute financial, legal, or professional advice. Actual loan terms, interest rates, and fees vary by lender. Consult a qualified financial advisor before making any borrowing decision.
   </p>
-  <p style="font-size: 12.5px; color: #94a3b8;">Written by the Lihayo Tools Team. Last updated: November 17, 2026. See our <a href="https://lihayo.com/methodology/">methodology</a> for how these figures are calculated.</p>
+  <p style="font-size: 12.5px; color: #475569;">Written by the Lihayo Tools Team. Last updated: November 30, 2026. See our <a href="https://lihayo.com/methodology/">methodology</a> for how these figures are calculated.</p>
 </div>
+
+<script>
+(function () {
+  'use strict';
+  var amountEl = document.getElementById('amount');
+  var rateEl = document.getElementById('rate');
+  var errorEl = document.getElementById('error');
+  var monthlyEl = document.getElementById('monthlyValue');
+  var interestEl = document.getElementById('interestValue');
+  var totalEl = document.getElementById('totalValue');
+  var tableBody = document.getElementById('amortBody');
+  var termButtons = Array.prototype.slice.call(document.querySelectorAll('[data-term]'));
+  var chartCanvas = document.getElementById('loanChart');
+  var chart = null;
+  var selectedYears = Number((termButtons.find(function (button) { return button.classList.contains('active'); }) || termButtons[0]).getAttribute('data-term'));
+  var money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  function clearResults(message) {
+    monthlyEl.textContent = '—';
+    interestEl.textContent = '—';
+    totalEl.textContent = '—';
+    tableBody.innerHTML = '';
+    if (errorEl) errorEl.textContent = message || '';
+    if (chart) { chart.destroy(); chart = null; }
+  }
+
+  function monthlyPayment(principal, annualRate, months) {
+    var rate = annualRate / 1200;
+    if (rate === 0) return principal / months;
+    var factor = Math.pow(1 + rate, months);
+    return principal * rate * factor / (factor - 1);
+  }
+
+  function renderChart(principal, interest) {
+    if (!chartCanvas) return;
+    if (typeof window.Chart !== 'function') {
+      var note = chartCanvas.parentNode.querySelector('.chart-fallback');
+      if (!note) {
+        note = document.createElement('p');
+        note.className = 'chart-fallback';
+        note.textContent = 'The chart is unavailable, but the payment results and schedule are still calculated.';
+        note.setAttribute('role', 'status');
+        chartCanvas.parentNode.appendChild(note);
+      }
+      chartCanvas.hidden = true;
+      return;
+    }
+    chartCanvas.hidden = false;
+    var data = [principal, interest];
+    if (chart) {
+      chart.data.datasets[0].data = data;
+      chart.update();
+      return;
+    }
+    chart = new window.Chart(chartCanvas.getContext('2d'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Principal', 'Interest'],
+        datasets: [{ data: data, backgroundColor: ['#2563eb', '#f59e0b'], borderWidth: 0 }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom' } }
+      }
+    });
+  }
+
+  function calculate() {
+    var principal = Number(amountEl.value);
+    var annualRate = Number(rateEl.value);
+    var months = selectedYears * 12;
+
+    if (amountEl.value.trim() === '' || !Number.isFinite(principal) || principal <= 0) {
+      clearResults('Please enter a loan amount greater than zero.');
+      amountEl.classList.add('invalid');
+      return;
+    }
+    if (rateEl.value.trim() === '' || !Number.isFinite(annualRate) || annualRate < 0 || annualRate > 100) {
+      clearResults('Please enter an annual interest rate from 0% to 100%.');
+      rateEl.classList.add('invalid');
+      return;
+    }
+    amountEl.classList.remove('invalid');
+    rateEl.classList.remove('invalid');
+    if (!Number.isInteger(months) || months < 1 || months > 1200) {
+      clearResults('Please select a valid loan term.');
+      return;
+    }
+
+    var rate = annualRate / 1200;
+    var regularPayment = monthlyPayment(principal, annualRate, months);
+    if (!Number.isFinite(regularPayment) || regularPayment <= 0) {
+      clearResults('Unable to calculate this loan. Please check the values.');
+      return;
+    }
+
+    var balance = principal;
+    var totalInterest = 0;
+    var totalPaid = 0;
+    var rows = document.createDocumentFragment();
+
+    for (var month = 1; month <= months && balance > 0.000001; month++) {
+      var interestPart = balance * rate;
+      var payment = Math.min(regularPayment, balance + interestPart);
+      var principalPart = Math.min(balance, payment - interestPart);
+      balance = Math.max(0, balance - principalPart);
+      totalInterest += interestPart;
+      totalPaid += payment;
+
+      var row = document.createElement('tr');
+      [String(month), money.format(payment), money.format(principalPart), money.format(interestPart), money.format(balance)].forEach(function (value) {
+        var cell = document.createElement('td');
+        cell.textContent = value;
+        row.appendChild(cell);
+      });
+      rows.appendChild(row);
+    }
+
+    tableBody.replaceChildren(rows);
+    monthlyEl.textContent = money.format(regularPayment);
+    interestEl.textContent = money.format(totalInterest);
+    totalEl.textContent = money.format(totalPaid);
+    if (errorEl) errorEl.textContent = '';
+    try {
+      renderChart(principal, totalInterest);
+    } catch (chartError) {
+      if (chartCanvas) {
+        chartCanvas.hidden = true;
+        var note = chartCanvas.parentNode.querySelector('.chart-fallback');
+        if (!note) {
+          note = document.createElement('p');
+          note.className = 'chart-fallback';
+          note.setAttribute('role', 'status');
+          note.textContent = 'The chart is unavailable, but the payment results and schedule are still calculated.';
+          chartCanvas.parentNode.appendChild(note);
+        }
+      }
+    }
+  }
+
+  termButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      selectedYears = Number(button.getAttribute('data-term'));
+      termButtons.forEach(function (other) {
+        var active = other === button;
+        other.classList.toggle('active', active);
+        other.setAttribute('aria-checked', String(active));
+      });
+      calculate();
+    });
+  });
+  [amountEl, rateEl].forEach(function (input) {
+    input.addEventListener('input', calculate);
+    input.addEventListener('change', calculate);
+  });
+  calculate();
+})();
+</script>
+
 </body>
 </html>
 

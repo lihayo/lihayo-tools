@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Labrador Retriever Age Calculator</title>
+<link rel="canonical" href="https://lihayo.com/lab-age/">
+<meta name="description" content="Estimate a Labrador Retriever's human-age equivalent with a simplified age conversion. This is a general estimate, not veterinary guidance.">
 
-<!-- Bing 楠岃瘉浠ｇ爜 -->
+<!-- Site verification -->
 <meta name="msvalidate.01" content="60C5C7848CA7C84FCDA6E93B0D2B5D55" />
 
 <style>
@@ -15,7 +17,7 @@
     --gold:#D9A441;
     --brown:#7A5230;
     --dark:#42301F;
-    --muted:#8B7A68;
+    --muted:#75604c;
     --line:#EADCC6;
   }
 
@@ -267,10 +269,10 @@
 
   <p class="note">
     <strong>About Labrador aging.</strong> Labradors typically live
-    <strong>10鈥?2 years</strong>. Most begin to show signs of aging around
-    <strong>7鈥? years</strong>: a greying muzzle, stiffness on stairs, less stamina
+    <strong>10–12 years</strong>. Most begin to show signs of aging around
+    <strong>7–8 years</strong>: a greying muzzle, stiffness on stairs, less stamina
     and a slower metabolism that makes weight gain easy. They are also prone to
-    hip and elbow dysplasia, obesity and cataracts in later life 鈥?so regular
+    hip and elbow dysplasia, obesity and cataracts in later life — so regular
     vet check-ups, a healthy weight and gentle daily exercise are the best ways
     to keep an older Labrador comfortable.
   </p>
@@ -286,14 +288,14 @@
   const stageEl  = document.getElementById('stageText');
 
   const STAGES = {
-    puppy:      'Puppy 鈥?still growing fast and full of energy.',
-    adolescent: 'Adolescent 鈥?fully grown, but still testing boundaries.',
-    adult:      'Adult 鈥?in their prime years.',
-    senior:     'Senior 鈥?slowing down and deserving extra care.'
+    puppy:      'Puppy — still growing fast and full of energy.',
+    adolescent: 'Adolescent — fully grown, but still testing boundaries.',
+    adult:      'Adult — in their prime years.',
+    senior:     'Senior — slowing down and deserving extra care.'
   };
 
   // Labrador-friendly conversion:
-  // 1st year 鈮?15 human years, 2nd year 鈮?+9, then 鈮?+6 per year.
+  // 1st year ≈15 human years, 2nd year ≈+9, then ≈+6 per year.
   function labToHuman(years){
     if (years <= 0) return 0;
     if (years <= 1) return years * 15;

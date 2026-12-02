@@ -4,8 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Password Strength Checker</title>
+<link rel="canonical" href="https://lihayo.com/password-checker/">
+<meta name="description" content="Check a password's length and character mix with a simple rule-based strength indicator. It does not check breach databases or calculate true password entropy.">
 
-<!-- Bing 楠岃瘉浠ｇ爜 -->
+<!-- Site verification -->
 <meta name="msvalidate.01" content="60C5C7848CA7C84FCDA6E93B0D2B5D55" />
 
 <style>
@@ -272,7 +274,7 @@
   <div class="strength">
     <div class="strength-head">
       <span class="strength-title">Strength</span>
-      <span class="strength-value" id="strengthValue" aria-live="polite">鈥?/span>
+      <span class="strength-value" id="strengthValue" aria-live="polite">—</span>
     </div>
     <div class="bars" aria-hidden="true">
       <span class="bar"></span>
@@ -289,21 +291,22 @@
     </li>
     <li data-rule="lower">
       <span class="check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-      <span>Lowercase letter (a鈥搝)</span>
+      <span>Lowercase letter (a–z)</span>
     </li>
     <li data-rule="upper">
       <span class="check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-      <span>Uppercase letter (A鈥揨)</span>
+      <span>Uppercase letter (A–Z)</span>
     </li>
     <li data-rule="number">
       <span class="check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-      <span>Number (0鈥?)</span>
+      <span>Number (0–9)</span>
     </li>
     <li data-rule="symbol">
       <span class="check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-      <span>Special character (!@#$鈥?</span>
+      <span>Special character (e.g. !, @, #, $)</span>
     </li>
   </ul>
+  <p style="margin:18px 0 0;font-size:12px;line-height:1.6;color:#6b7280;">This meter is a basic rule-based estimate using password length and character types. It does not measure true password entropy, test password reuse, or check breached-password databases. A strong result here is not a guarantee that a password is safe.</p>
 </main>
 
 <script>
@@ -324,7 +327,7 @@
   };
 
   const LEVELS = [
-    { label: "鈥?,           color: "#94a3b8", segments: 0 },
+    { label: "Not rated",           color: "#94a3b8", segments: 0 },
     { label: "Weak",        color: "#ef4444", segments: 1 },
     { label: "Medium",      color: "#f59e0b", segments: 2 },
     { label: "Strong",      color: "#84cc16", segments: 3 },

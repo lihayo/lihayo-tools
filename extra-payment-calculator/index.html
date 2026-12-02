@@ -39,7 +39,7 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <style>
-  :root { --ink: #0f172a; --muted: #64748b; --line: #e2e8f0; --soft: #f8fafc; --blue: #2563eb; --blue-dark: #1d4ed8; --green: #10b981; --green-dark: #059669; --yellow-bg: #fffbeb; --yellow-border: #fde68a; --yellow-ink: #92400e; }
+  :root { --ink: #0f172a; --muted: #475569; --line: #e2e8f0; --soft: #f8fafc; --blue: #2563eb; --blue-dark: #1d4ed8; --green: #10b981; --green-dark: #059669; --yellow-bg: #fffbeb; --yellow-border: #fde68a; --yellow-ink: #92400e; }
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; padding: 32px 16px 64px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: linear-gradient(180deg, #eef3ff 0%, #f7f9ff 260px, #f7f9ff 100%); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
@@ -61,7 +61,7 @@
   .input-wrap input.invalid { border-color: #dc2626; background: #fff5f5; }
   .input-wrap.has-prefix input { padding-left: 26px; }
   .input-wrap.has-suffix input { padding-right: 38px; }
-  .prefix, .suffix { position: absolute; top: 50%; transform: translateY(-50%); font-size: 13px; font-weight: 600; color: #94a3b8; pointer-events: none; }
+  .prefix, .suffix { position: absolute; top: 50%; transform: translateY(-50%); font-size: 13px; font-weight: 600; color: #475569; pointer-events: none; }
   .prefix { left: 12px; }
   .suffix { right: 12px; }
   input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
@@ -69,11 +69,11 @@
   .error { min-height: 18px; margin: 12px 0 0; font-size: 13px; color: #dc2626; }
   .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; padding-top: 22px; border-top: 1px solid #eef2f7; }
   .stat { padding: 16px 16px 14px; background: var(--soft); border-radius: 14px; min-width: 0; }
-  .stat .stat-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: #94a3b8; line-height: 1.4; }
+  .stat .stat-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: #475569; line-height: 1.4; }
   .stat .stat-value { margin-top: 6px; font-size: clamp(22px, 5.4vw, 28px); font-weight: 800; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; word-break: break-word; line-height: 1.1; }
   .stat.highlight .stat-value { color: var(--blue); }
   .stat.savings .stat-value { color: var(--green-dark); }
-  .stat .stat-note { margin-top: 4px; font-size: 11.5px; color: #94a3b8; line-height: 1.4; }
+  .stat .stat-note { margin-top: 4px; font-size: 11.5px; color: #475569; line-height: 1.4; }
   .chart-card { margin-top: 22px; padding: 24px 24px 18px; background: #ffffff; border-radius: 20px; box-shadow: 0 20px 50px -30px rgba(15, 23, 42, 0.3), 0 0 0 1px rgba(15, 23, 42, 0.04); }
   .chart-card h2 { margin: 0 0 4px; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
   .chart-card p.chart-sub { margin: 0 0 16px; font-size: 13px; color: var(--muted); }
@@ -160,10 +160,10 @@
   <div style="margin: 30px auto; max-width: 800px; padding: 24px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 16px; text-align: center; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.08);">
     <h3 style="margin-top: 0; color: #166534; font-size: 20px; font-weight: 800;">Compare Your Personalized Loan Rates</h3>
     <p style="font-size: 15px; color: #15803d; margin-bottom: 20px; line-height: 1.6;">Don't settle for the first offer. See if you match with top lenders in minutes.</p>
-    <a href="https://tatrck.com/h/0Hu30_ZJ0e6H?model=cpa&s=extra-payment" target="_blank" rel="noopener noreferrer sponsored" style="display: inline-block; padding: 14px 32px; background: #16a34a; color: white; text-decoration: none; font-weight: 800; font-size: 16px; border-radius: 10px; box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25); transition: background 0.2s, transform 0.1s;">
+    <a href="https://tatrck.com/h/0Hu30_ZJ0e6H?model=cpa&s=extra-payment" target="_blank" rel="noopener noreferrer sponsored" style="display: inline-block; padding: 14px 32px; background: #15803d; color: white; text-decoration: none; font-weight: 800; font-size: 16px; border-radius: 10px; box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25); transition: background 0.2s, transform 0.1s;">
       Check Your Eligibility Now &rarr;
     </a>
-    <p style="font-size: 11px; color: #94a3b8; margin-top: 18px; margin-bottom: 0;">Sponsored by Takeads. We may earn a commission if you apply.</p>
+    <p style="font-size: 11px; color: #475569; margin-top: 18px; margin-bottom: 0;">Sponsored by Takeads. We may earn a commission if you apply.</p>
   </div>
 
   <div class="seo-content">
@@ -273,7 +273,7 @@
         data: {
           labels: labels,
           datasets: [
-            { label: 'Base Balance', data: baseData, borderColor: '#94a3b8', backgroundColor: 'rgba(148, 163, 184, 0.08)', borderWidth: 2, pointRadius: 0, tension: 0.15, fill: false },
+            { label: 'Base Balance', data: baseData, borderColor: '#475569', backgroundColor: 'rgba(148, 163, 184, 0.08)', borderWidth: 2, pointRadius: 0, tension: 0.15, fill: false },
             { label: 'With Extra Payment', data: extraData, borderColor: '#2563eb', backgroundColor: 'rgba(37, 99, 235, 0.08)', borderWidth: 2.5, pointRadius: 0, tension: 0.15, fill: false }
           ]
         },
@@ -284,8 +284,8 @@
             tooltip: { backgroundColor: '#0f172a', padding: 10, cornerRadius: 8, callbacks: { title: function (items) { return 'Month ' + items[0].label; }, label: function (context) { return ' ' + context.dataset.label + ': ' + formatMoney(context.raw); } } }
           },
           scales: {
-            x: { grid: { display: false }, ticks: { color: '#94a3b8', maxTicksLimit: 12, font: { size: 11 } } },
-            y: { beginAtZero: true, grid: { color: 'rgba(226, 232, 240, 0.7)' }, ticks: { color: '#94a3b8', font: { size: 11 }, callback: function (value) { if (value >= 1000) return '$' + (value / 1000) + 'k'; return '$' + value; } } }
+            x: { grid: { display: false }, ticks: { color: '#475569', maxTicksLimit: 12, font: { size: 11 } } },
+            y: { beginAtZero: true, grid: { color: 'rgba(226, 232, 240, 0.7)' }, ticks: { color: '#475569', font: { size: 11 }, callback: function (value) { if (value >= 1000) return '$' + (value / 1000) + 'k'; return '$' + value; } } }
           }
         }
       });

@@ -1,0 +1,6 @@
+# Exclude repository automation and internal review material from public static assets.
+.github/
+scripts/
+*.md
+**/*.md
+wrangler.jsonc

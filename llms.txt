@@ -1,19 +1,45 @@
 # Lihayo Tools
 
-> Lihayo Tools is a collection of free, privacy-first financial and utility calculators. All tools run 100% client-side in the browser.
+> Lihayo Tools provides free online calculators and practical everyday tools. The site is designed for direct use without account registration.
 
-## Core Financial Calculators
-- [Loan Calculator](https://app.lihayo.com/loan/): Calculate monthly payments, total interest, and amortization schedules.
-- [10k Loan Calculator](https://app.lihayo.com/10000-loan-calculator/): Pre-filled calculator for $10,000 personal loans.
-- [15k Loan Calculator](https://app.lihayo.com/15000-loan-calculator/): Pre-filled calculator for $15,000 loans.
-- [20k Loan Calculator](https://app.lihayo.com/20000-loan-calculator/): Pre-filled calculator for $20,000 loans.
-- [Auto Loan Calculator](https://app.lihayo.com/auto-loan-calculator/): Estimate car payments including down payments and trade-ins.
-- [Mortgage Calculator](https://app.lihayo.com/mortgage-calculator/): Estimate home loan payments.
+## Financial Calculators
 
-## Financial Health Tools
-- [DTI Calculator](https://app.lihayo.com/dti-calculator/): Calculate debt-to-income ratio for loan eligibility.
-- [APR Calculator](https://app.lihayo.com/apr-calculator/): Find the true annual percentage rate of a loan.
+- [Loan Calculator](https://lihayo.com/loan/): Estimate fixed-rate monthly payments, total interest, and an amortization schedule.
+- [Amortization Calculator](https://lihayo.com/amortization-calculator/): View principal, interest, and remaining balance by payment period.
+- [Extra Payment Calculator](https://lihayo.com/extra-payment-calculator/): Estimate how additional payments can affect payoff time and interest.
+- [Mortgage Calculator](https://lihayo.com/mortgage-calculator/): Estimate principal-and-interest payments for a mortgage.
+- [Auto Loan Calculator](https://lihayo.com/auto-loan-calculator/): Estimate car payments using vehicle price, down payment, trade-in value, rate, and term.
+- [Boat Loan Calculator](https://lihayo.com/boat-loan-calculator/): Estimate boat financing payments with down payment and trade-in value.
+- [APR Calculator](https://lihayo.com/apr-calculator/): Estimate the annual interest rate implied by a loan amount, term, and equal monthly payment. It does not include lender fees and is not a fee-inclusive APR calculation.
+- [Debt-to-Income Calculator](https://lihayo.com/dti-calculator/): Calculate debt payments as a share of gross monthly income.
+- [Compound Interest Calculator](https://lihayo.com/compound-interest/): Estimate future value from principal, rate, compounding frequency, and time.
+- [Hourly to Salary Calculator](https://lihayo.com/hourly-to-salary/): Convert an hourly wage to estimated annual and other pay periods.
+- [Percentage Calculator](https://lihayo.com/percentage-calculator/): Solve common percentage and percentage-change calculations.
+- [$10,000 Loan Calculator](https://lihayo.com/10000-loan-calculator/): Estimate payments and total interest for a $10,000 loan.
+- [$15,000 Loan Calculator](https://lihayo.com/15000-loan-calculator/): Estimate payments and total interest for a $15,000 loan.
+- [$20,000 Loan Calculator](https://lihayo.com/20000-loan-calculator/): Estimate payments and total interest for a $20,000 loan.
+- [$25,000 Loan Calculator](https://lihayo.com/25000-loan-calculator/): Estimate payments and an amortization schedule for a $25,000 loan.
+- [$30,000 Loan Calculator](https://lihayo.com/30000-loan-calculator/): Estimate payments and an amortization schedule for a $30,000 loan.
+- [$50,000 Loan Calculator](https://lihayo.com/50000-loan-calculator/): Estimate payments and an amortization schedule for a $50,000 loan.
+- [$100,000 Loan Calculator](https://lihayo.com/100000-loan-calculator/): Estimate payments and an amortization schedule for a $100,000 loan.
 
-## Usage Notes
-- All calculations are client-side and private.
-- Free to use, no sign-up required.
+## Productivity and Everyday Tools
+
+- [Word Counter](https://lihayo.com/word-counter/): Count words, characters, sentences, paragraphs, and estimated reading time.
+- [Password Generator](https://lihayo.com/password/): Generate passwords locally using the browser's cryptographically secure random number generator.
+- [Password Strength Checker](https://lihayo.com/password-checker/): Check basic password length and character-type indicators locally in the browser.
+- [QR Code Generator](https://lihayo.com/qr-code/): Create QR codes from text or links in the browser.
+- [BMI Calculator](https://lihayo.com/bmi-pro/): Calculate body mass index from metric or imperial measurements.
+
+## Privacy and Data Handling
+
+- Most calculator inputs are processed locally in the browser and are not intentionally sent to Lihayo Tools application servers.
+- The Daily Expense Tracker uses browser local storage to preserve expense entries on the same browser and device. It is not currently listed in the homepage tool directory.
+- Hosting, advertising, affiliate, and CDN providers may process technical request data. See the [Privacy Policy](https://lihayo.com/privacy.html) for details.
+- [Calculation Methodology](https://lihayo.com/methodology.html) describes selected formulas and assumptions.
+- [About Lihayo Tools](https://lihayo.com/about.html) · [Terms of Service](https://lihayo.com/terms.html)
+
+## General
+
+- No account or login is required to use the tools.
+- Results are estimates for informational use; financial and health decisions should be checked against qualified professional guidance where appropriate.

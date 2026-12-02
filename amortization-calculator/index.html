@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Loan Amortization Calculator 鈥?Monthly Schedule | Lihayo</title>
+<title>Loan Amortization Calculator | Monthly Schedule | Lihayo</title>
 <meta name="description" content="Generate a full loan amortization schedule. See monthly payments, principal, interest breakdown, and remaining balance instantly. 100% free and private.">
 <link rel="canonical" href="https://lihayo.com/amortization-calculator/">
 
@@ -48,7 +48,7 @@
           "name": "How is the monthly payment calculated?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The monthly payment is calculated using the standard amortization formula M = P 脳 r 脳 (1 + r)^n / ((1 + r)^n 鈭?1), where P is the principal, r is the monthly interest rate (annual rate divided by 12), and n is the total number of monthly payments."
+            "text": "The monthly payment is calculated using the standard amortization formula M = P × r × (1 + r)^n / ((1 + r)^n −1), where P is the principal, r is the monthly interest rate (annual rate divided by 12), and n is the total number of monthly payments."
           }
         },
         {
@@ -86,7 +86,7 @@
 <style>
   :root {
     --ink: #0f172a;
-    --muted: #64748b;
+    --muted: #475569;
     --line: #e2e8f0;
     --soft: #f8fafc;
     --blue: #2563eb;
@@ -233,7 +233,7 @@
     transform: translateY(-50%);
     font-size: 13px;
     font-weight: 600;
-    color: #94a3b8;
+    color: #475569;
     pointer-events: none;
   }
 
@@ -279,7 +279,7 @@
     font-weight: 700;
     letter-spacing: 0.07em;
     text-transform: uppercase;
-    color: #94a3b8;
+    color: #475569;
   }
 
   .stat .stat-value {
@@ -356,7 +356,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: #64748b;
+    color: #475569;
     text-align: right;
     border-bottom: 1px solid var(--line);
     white-space: nowrap;
@@ -375,7 +375,7 @@
 
   table.amort tbody td:first-child {
     text-align: left;
-    color: #94a3b8;
+    color: #475569;
     font-weight: 600;
   }
 
@@ -392,7 +392,7 @@
     margin: 12px 0 0;
     font-size: 12px;
     line-height: 1.55;
-    color: #94a3b8;
+    color: #475569;
   }
 
   /* ---------- SEO & FAQ ---------- */
@@ -530,15 +530,15 @@
       <div class="stats">
         <div class="stat primary">
           <div class="stat-label">Monthly Payment</div>
-          <div class="stat-value" id="monthlyValue">鈥?/div>
+          <div class="stat-value" id="monthlyValue">—</div>
         </div>
         <div class="stat">
           <div class="stat-label">Total Interest</div>
-          <div class="stat-value" id="interestValue">鈥?/div>
+          <div class="stat-value" id="interestValue">—</div>
         </div>
         <div class="stat">
           <div class="stat-label">Total Payment</div>
-          <div class="stat-value" id="totalValue">鈥?/div>
+          <div class="stat-value" id="totalValue">—</div>
         </div>
       </div>
 
@@ -554,7 +554,7 @@
     <h2>Amortization Schedule</h2>
     <p class="table-sub">Each row shows the payment date, how much goes to principal and interest, and the remaining balance.</p>
 
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Amortization schedule table. Scroll to view all rows and columns.">
       <table class="amort">
         <thead>
           <tr>
@@ -586,7 +586,7 @@
       calculator generates a complete month-by-month schedule for any loan amount,
       interest rate, and term, and visualizes the principal-to-interest ratio with a
       doughnut chart. It also shows your monthly payment, total interest, and total
-      repayment at a glance. Everything runs locally in your browser 鈥?no signup, no
+      repayment at a glance. Everything runs locally in your browser —no signup, no
       uploads, no tracking, and no data ever leaves your device.
     </p>
   </div>
@@ -601,7 +601,7 @@
 
     <details>
       <summary>How is the monthly payment calculated?</summary>
-      <p>The monthly payment is calculated using the standard amortization formula M = P 脳 r 脳 (1 + r)^n / ((1 + r)^n 鈭?1), where P is the principal, r is the monthly interest rate (annual rate divided by 12), and n is the total number of monthly payments.</p>
+      <p>The monthly payment is calculated using the standard amortization formula M = P × r × (1 + r)^n / ((1 + r)^n −1), where P is the principal, r is the monthly interest rate (annual rate divided by 12), and n is the total number of monthly payments.</p>
     </details>
 
     <details>
@@ -645,7 +645,7 @@
     });
 
     function formatMoney(n) {
-      if (!isFinite(n)) return '鈥?;
+      if (!isFinite(n)) return '—';
       return '$' + moneyFormatter.format(n);
     }
 
@@ -684,9 +684,9 @@
     }
 
     function clearResults() {
-      els.monthly.textContent = '鈥?;
-      els.interest.textContent = '鈥?;
-      els.total.textContent = '鈥?;
+      els.monthly.textContent = '—';
+      els.interest.textContent = '—';
+      els.total.textContent = '—';
       els.scheduleBody.innerHTML = '';
     }
 
@@ -874,7 +874,22 @@
       els.interest.textContent = formatMoney(totalInterest);
       els.total.textContent = formatMoney(totalPayment);
 
-      renderChart(principal, totalInterest);
+      try {
+        renderChart(principal, totalInterest);
+      } catch (chartError) {
+        var chartCanvas = document.getElementById('chart');
+        if (chartCanvas) {
+          chartCanvas.hidden = true;
+          var chartNote = chartCanvas.parentNode.querySelector('.chart-fallback');
+          if (!chartNote) {
+            chartNote = document.createElement('p');
+            chartNote.className = 'chart-fallback';
+            chartNote.setAttribute('role', 'status');
+            chartNote.textContent = 'The chart is unavailable. Your payment results and amortization schedule are still calculated.';
+            chartCanvas.parentNode.appendChild(chartNote);
+          }
+        }
+      }
       buildSchedule(principal, monthlyRate, months, monthlyPayment);
     }
 

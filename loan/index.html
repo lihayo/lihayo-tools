@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Loan Calculator 鈥?Monthly Payment, Interest & Amortization | Lihayo</title>
+<title>Loan Calculator | Monthly Payment, Interest &amp; Amortization | Lihayo</title>
 <meta name="description" content="Free loan calculator for personal, auto, student, business loans and mortgages. Enter amount, rate, and term to see monthly payment, total interest, and a full amortization schedule.">
 <link rel="canonical" href="https://lihayo.com/loan/">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
-:root{--bg:#f8fafc;--card:#fff;--text:#0f172a;--muted:#64748b;--accent:#2563eb;--accent-light:#eff6ff;--border:#e2e8f0;--radius:12px}
+:root{--bg:#f8fafc;--card:#fff;--text:#0f172a;--muted:#475569;--accent:#2563eb;--accent-light:#eff6ff;--border:#e2e8f0;--radius:12px}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
 .container{max-width:960px;margin:0 auto;padding:24px 16px}
@@ -72,7 +72,7 @@ footer{text-align:center;padding:32px;color:var(--muted);font-size:0.85rem}
 
 <div class="grid">
 <div class="card">
-<h2>馃搵 Loan Details</h2>
+<h2>Loan Details</h2>
 <div class="field">
 <label for="loanAmount">Loan Amount ($)</label>
 <input type="number" id="loanAmount" value="10000" min="0" step="500">
@@ -88,7 +88,7 @@ footer{text-align:center;padding:32px;color:var(--muted);font-size:0.85rem}
 </div>
 
 <div class="card">
-<h2>馃搳 Your Results</h2>
+<h2>Your Results</h2>
 <div class="result-row"><span>Monthly Payment</span><span class="val" id="monthlyPayment">$0.00</span></div>
 <div class="result-row"><span>Total Interest</span><span class="val" id="totalInterest">$0.00</span></div>
 <div class="result-row"><span>Total Payment</span><span class="val" id="totalPayment">$0.00</span></div>
@@ -97,9 +97,9 @@ footer{text-align:center;padding:32px;color:var(--muted);font-size:0.85rem}
 </div>
 
 <div class="card" style="margin-top:20px;">
-<h2>馃搮 Amortization Schedule</h2>
+<h2>Amortization Schedule</h2>
 <p style="font-size:0.85rem;color:var(--muted);margin-bottom:12px;">See exactly how much of your payment goes toward principal and interest each month.</p>
-<div class="table-container">
+<div class="table-container" tabindex="0" role="region" aria-label="Amortization schedule table. Scroll to view all rows.">
 <table id="amortizationTable">
 <thead>
 <tr><th>Date</th><th>Payment</th><th>Principal</th><th>Interest</th><th>Balance</th></tr>
@@ -114,31 +114,16 @@ footer{text-align:center;padding:32px;color:var(--muted);font-size:0.85rem}
 <div style="margin: 30px auto; max-width: 800px; padding: 24px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 16px; text-align: center; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.08);">
   <h3 style="margin-top: 0; color: #166534; font-size: 20px; font-weight: 800;">Compare Your Personalized Loan Rates</h3>
   <p style="font-size: 15px; color: #15803d; margin-bottom: 20px; line-height: 1.6;">Don't settle for the first offer. Check if you pre-qualify for lower rates without affecting your credit score.</p>
-  <a href="https://tatrck.com/h/0Hu30_ZJ0e6H?model=cpa&s=loan-hub" target="_blank" rel="noopener noreferrer sponsored" style="display: inline-block; padding: 14px 32px; background: #16a34a; color: white; text-decoration: none; font-weight: 800; font-size: 16px; border-radius: 10px; box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25); transition: background 0.2s, transform 0.1s;">
+  <a href="https://tatrck.com/h/0Hu30_ZJ0e6H?model=cpa&s=loan-hub" target="_blank" rel="noopener noreferrer sponsored" style="display: inline-block; padding: 14px 32px; background: #15803d; color: white; text-decoration: none; font-weight: 800; font-size: 16px; border-radius: 10px; box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25); transition: background 0.2s, transform 0.1s;">
     Check Your Eligibility Now &rarr;
   </a>
-  <p style="font-size: 11px; color: #94a3b8; margin-top: 18px; margin-bottom: 0;">Sponsored by Takeads. We may earn a commission if you apply.</p>
+  <p style="font-size: 11px; color: #475569; margin-top: 18px; margin-bottom: 0;">Sponsored by Takeads. We may earn a commission if you apply.</p>
 </div>
 
 <div style="margin-top:32px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px">
-<h2 style="font-size:1.15rem;margin-bottom:12px;">Typical Rates by Loan Type</h2>
-<p style="color:var(--muted);font-size:0.9rem;margin-bottom:12px;">Before trusting any monthly payment figure, check that the rate you entered is realistic for your loan type and credit profile. The ranges below are illustrative national figures, not offers, and they move with the broader rate environment.</p>
-<table style="width:100%;border-collapse:collapse;font-size:0.85rem;margin:16px 0;">
-<thead><tr style="background:#f1f5f9;">
-<th style="padding:10px 12px;text-align:left;border:1px solid var(--border);">Loan Type</th>
-<th style="padding:10px 12px;text-align:right;border:1px solid var(--border);">Strong Credit</th>
-<th style="padding:10px 12px;text-align:right;border:1px solid var(--border);">Fair Credit</th>
-</tr></thead>
-<tbody>
-<tr><td style="padding:10px 12px;border:1px solid var(--border);">Personal loan (unsecured)</td><td style="padding:10px 12px;text-align:right;border:1px solid var(--border);">7%鈥?1%</td><td style="padding:10px 12px;text-align:right;border:1px solid var(--border);">15%鈥?4%</td></tr>
-<tr><td style="padding:10px 12px;border:1px solid var(--border);">Auto loan (new)</td><td style="padding:10px 12px;text-align:right;border:1px solid var(--border);">5%鈥?%</td><td style="padding:10px 12px;text-align:right;border:1px solid var(--border);">11%鈥?5%</td></tr>
-<tr><td style="padding:10px 12px;border:1px solid var(--border);">Auto loan (used)</td><td style="padding:10px 12px;text-align:right;border:1px solid var(--border);">6%鈥?%</td><td style="padding:10px 12px;text-align:right;border:1px solid var(--border);">13%鈥?8%</td></tr>
-<tr><td style="padding:10px 12px;border:1px solid var(--border);">Private student loan</td><td style="padding:10px 12px;text-align:right;border:1px solid var(--border);">5%鈥?%</td><td style="padding:10px 12px;text-align:right;border:1px solid var(--border);">10%鈥?4%</td></tr>
-<tr><td style="padding:10px 12px;border:1px solid var(--border);">Mortgage (30-year fixed)</td><td style="padding:10px 12px;text-align:right;border:1px solid var(--border);">6%鈥?.8%</td><td style="padding:10px 12px;text-align:right;border:1px solid var(--border);">7%鈥?%</td></tr>
-<tr><td style="padding:10px 12px;border:1px solid var(--border);">Business loan</td><td style="padding:10px 12px;text-align:right;border:1px solid var(--border);">8%鈥?2%</td><td style="padding:10px 12px;text-align:right;border:1px solid var(--border);">18%鈥?5%</td></tr>
-<tr><td style="padding:10px 12px;border:1px solid var(--border);">Credit card (revolving)</td><td style="padding:10px 12px;text-align:right;border:1px solid var(--border);">18%鈥?2%</td><td style="padding:10px 12px;text-align:right;border:1px solid var(--border);">24%鈥?9%</td></tr>
-</tbody></table>
-<p style="color:var(--muted);font-size:0.9rem;margin-bottom:12px;">The gap between the two columns is the single most expensive variable in any loan. On a $20,000 five-year loan, moving from 8% to 20% adds roughly $7,000.00 in interest - more than a third of the principal. Shopping three or four lenders is usually worth more than negotiating on price with one.</p>
+<h2 style="font-size:1.15rem;margin-bottom:12px;">Understanding Loan Rates</h2>
+<p style="color:var(--muted);font-size:0.9rem;margin-bottom:12px;">There is no single interest-rate range that applies to every borrower. A lender's quote can depend on credit history, income, existing debt, loan amount, repayment term, collateral, and current market conditions. Published rate ranges can become outdated, so compare current written offers rather than relying on a generic table.</p>
+<p style="color:var(--muted);font-size:0.9rem;margin-bottom:0;">When comparing offers, check the annual interest rate, the APR, origination fees, repayment term, and any prepayment charges. This calculator uses the interest rate you enter and estimates principal-and-interest payments; it does not add lender fees or insurance to the payment.</p>
 </div>
 
 <div style="margin-top:20px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px">
@@ -150,8 +135,8 @@ footer{text-align:center;padding:32px;color:var(--muted);font-size:0.85rem}
 
 <div style="margin-top:20px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px">
 <h2 style="font-size:1.15rem;margin-bottom:12px;">How Much Payment Can You Actually Carry?</h2>
-<p style="color:var(--muted);font-size:0.9rem;margin-bottom:12px;">A lender approving you is not the same as your budget tolerating the payment. The standard measure is debt-to-income ratio - total monthly debt payments divided by gross monthly income. Lenders generally draw the line at 43% for qualified mortgages, and many personal lenders prefer 36% or below.</p>
-<p style="color:var(--muted);font-size:0.9rem;margin-bottom:12px;">At 43% of a $5,000.00 gross monthly income, you have $2,150.00 available for all debt combined - mortgage or rent, car payment, student loans, credit card minimums, and the new loan. If existing obligations already consume $1,600.00 a new payment above $550.00 pushes you past the line. Run your own numbers through the <a href="/dti-calculator/" style="color:var(--accent);">DTI calculator</a> before committing, because the ratio the lender computes is the ratio that decides your rate.</p>
+<p style="color:var(--muted);font-size:0.9rem;margin-bottom:12px;">A lender approving you is not the same as your budget tolerating the payment. Debt-to-income ratio (DTI) compares monthly debt payments with gross monthly income. Lenders use DTI as one factor in underwriting, but there is no universal cutoff: different loan products and lenders use different limits and may also consider residual income and other factors. See the Consumer Financial Protection Bureau's explanation of DTI limits.</p>
+<p style="color:var(--muted);font-size:0.9rem;margin-bottom:12px;">For a simple arithmetic illustration, 43% of $5,000.00 in gross monthly income is $2,150.00. If you choose to use that hypothetical budget marker, $1,600.00 in existing monthly debt would leave $550.00 for a new payment. This is not a universal lender cutoff. Actual DTI requirements depend on the product and lender. Run your numbers through the <a href="/dti-calculator/" style="color:var(--accent);">DTI calculator</a> to understand your own ratio.</p>
 <p style="color:var(--muted);font-size:0.9rem;margin-bottom:12px;">A practical rule of thumb many planners use: keep the new payment under 15% of take-home pay. It is stricter than any lender requires, but it leaves room for the expenses that never appear in a loan application.</p>
 </div>
 
@@ -173,10 +158,10 @@ footer{text-align:center;padding:32px;color:var(--muted);font-size:0.85rem}
 
 <div class="seo-block">
 <h2>Frequently Asked Questions</h2>
-<details><summary>How is the monthly loan payment calculated?</summary><p>The monthly payment follows the amortization formula: M = P 脳 r 脳 (1 + r)^n / ((1 + r)^n 鈭?1), where P is the principal, r is the monthly interest rate (annual rate divided by 12), and n is the total number of monthly payments. The formula assumes a fixed rate and equal installments throughout the term.</p></details>
+<details><summary>How is the monthly loan payment calculated?</summary><p>The monthly payment follows the amortization formula: M = P × r × (1 + r)^n / ((1 + r)^n −1), where P is the principal, r is the monthly interest rate (annual rate divided by 12), and n is the total number of monthly payments. The formula assumes a fixed rate and equal installments throughout the term.</p></details>
 <details><summary>What is an amortization schedule?</summary><p>It is a table showing each payment split into principal and interest, along with the remaining balance after that payment. Because interest is charged on the outstanding balance, the interest portion is largest in month one and declines steadily, while the principal portion grows.</p></details>
-<details><summary>What interest rate is normal for a personal loan?</summary><p>Borrowers with scores above 720 typically see 7% to 11%, while scores in the 640 to 679 range usually fall between 15% and 24%. Anything above 30% is generally credit-card territory and worth avoiding for a fixed-term loan. Rates also depend on term length, loan amount, and the lender's own risk model.</p></details>
-<details><summary>How much of my income should a loan payment take?</summary><p>A common guideline is to keep total debt payments - including the new loan - below 36% of gross monthly income, with 43% as the absolute ceiling most lenders apply. A stricter personal rule is to keep the new payment under 15% of take-home pay, which leaves room for expenses a loan application never asks about.</p></details>
+<details><summary>What interest rate is normal for a personal loan?</summary><p>There is no single personal-loan rate that applies to every borrower. A lender's offer can depend on credit history, income, existing debts, loan amount, repayment term, collateral, and current market conditions. Compare written offers using the APR, fees, repayment term, and total amount repayable rather than focusing on a single advertised rate.</p></details>
+<details><summary>How much of my income should a loan payment take?</summary><p>There is no single DTI percentage that determines approval for every loan. Lenders set requirements by product and underwriting model, and may consider income, credit history, savings, and residual income. For personal budgeting, focus on whether the payment leaves enough room for housing, essentials, savings, and unexpected expenses.</p></details>
 <details><summary>Can I pay off my loan early?</summary><p>Most personal, auto, and student loans allow early repayment without penalty, though some carry a prepayment fee for the first one to three years. Read that clause before signing, because it determines whether extra payments actually save you money. When there is no penalty, extra principal paid in the first third of the term produces the largest savings.</p></details>
 <details><summary>Why do different lenders quote such different rates?</summary><p>Each lender weighs credit score, income stability, existing debt, loan amount, and collateral differently, and some price in a much larger profit margin. Spreads of five percentage points or more for the same borrower are common. Mortgage and auto loan inquiries made within a short window are usually counted as a single inquiry, so comparing several lenders in one week rarely hurts your score.</p></details>
 </div>
@@ -204,8 +189,8 @@ footer{text-align:center;padding:32px;color:var(--muted);font-size:0.85rem}
 
 <div style="margin-top:30px;padding:20px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;text-align:center;">
 <h3 style="font-size:1.1rem;color:#0f172a;margin-top:0;">Embed This Calculator</h3>
-<p style="font-size:0.9rem;color:#64748b;margin-bottom:15px;">You can embed this free loan calculator on your own website or blog for free.</p>
-<textarea readonly style="width:100%;height:100px;padding:10px;font-family:monospace;font-size:12px;border:1px solid #cbd5e1;border-radius:8px;resize:none;background:#f8fafc;margin-bottom:10px;">&lt;iframe src="https://lihayo.com/embed/" width="100%" height="650" style="border:none;max-width:800px;" loading="lazy" title="Loan Calculator Widget"&gt;&lt;/iframe&gt;</textarea>
+<p style="font-size:0.9rem;color:#475569;margin-bottom:15px;">You can embed this free loan calculator on your own website or blog for free.</p>
+<textarea aria-label="Embeddable loan calculator HTML code" readonly style="width:100%;height:100px;padding:10px;font-family:monospace;font-size:12px;border:1px solid #cbd5e1;border-radius:8px;resize:none;background:#f8fafc;margin-bottom:10px;">&lt;iframe src="https://lihayo.com/embed/" width="100%" height="650" style="border:none;max-width:800px;" loading="lazy" title="Loan Calculator Widget"&gt;&lt;/iframe&gt;</textarea>
 <button onclick="navigator.clipboard.writeText(this.previousElementSibling.value);this.textContent='Copied!';setTimeout(()=>this.textContent='Copy Code',2000);" style="background:#2563eb;color:#fff;border:none;padding:10px 24px;border-radius:8px;font-weight:600;cursor:pointer;">Copy Code</button>
 </div>
 
@@ -242,11 +227,27 @@ function calc() {
   el('totalInterest').textContent = fmt(totalInterest);
   el('totalPayment').textContent = fmt(totalPayment);
 
-  updateChart(P, totalInterest);
+  try {
+    updateChart(P, totalInterest);
+  } catch (error) {
+    const canvas = el('loanChart');
+    if (canvas) {
+      canvas.hidden = true;
+      let note = canvas.parentNode.querySelector('.chart-fallback');
+      if (!note) {
+        note = document.createElement('p');
+        note.className = 'chart-fallback';
+        note.setAttribute('role', 'status');
+        note.textContent = 'The chart is unavailable. Your payment results and amortization schedule are still calculated.';
+        canvas.parentNode.appendChild(note);
+      }
+    }
+  }
   generateTable(P, r, monthly, n);
 }
 
 function updateChart(principal, interest) {
+  if (typeof window.Chart !== 'function') throw new Error('Chart.js is unavailable');
   const ctx = el('loanChart').getContext('2d');
   if (chart) chart.destroy();
   chart = new Chart(ctx, {
@@ -293,7 +294,7 @@ calc();
 </script>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "How is the monthly loan payment calculated?", "acceptedAnswer": {"@type": "Answer", "text": "The monthly payment follows the amortization formula: M = P 脳 r 脳 (1 + r)^n / ((1 + r)^n 鈭?1), where P is the principal, r is the monthly interest rate, and n is the total number of monthly payments. It assumes a fixed rate and equal installments."}}, {"@type": "Question", "name": "What is an amortization schedule?", "acceptedAnswer": {"@type": "Answer", "text": "A table showing each payment split into principal and interest, along with the remaining balance. Interest is largest in month one and declines steadily because it is charged on the outstanding balance."}}, {"@type": "Question", "name": "What interest rate is normal for a personal loan?", "acceptedAnswer": {"@type": "Answer", "text": "Borrowers with scores above 720 typically see 7% to 11%, while scores between 640 and 679 usually fall between 15% and 24%. Rates above 30% are generally credit-card territory and worth avoiding for a fixed-term loan."}}, {"@type": "Question", "name": "How much of my income should a loan payment take?", "acceptedAnswer": {"@type": "Answer", "text": "A common guideline is keeping total debt payments below 36% of gross monthly income, with 43% as the ceiling most lenders apply. A stricter rule is keeping the new payment under 15% of take-home pay."}}, {"@type": "Question", "name": "Can I pay off my loan early?", "acceptedAnswer": {"@type": "Answer", "text": "Most personal, auto, and student loans allow early repayment without penalty, though some carry a prepayment fee for the first one to three years. Where no penalty exists, extra principal in the first third of the term saves the most."}}, {"@type": "Question", "name": "Why do different lenders quote such different rates?", "acceptedAnswer": {"@type": "Answer", "text": "Lenders weigh credit score, income stability, existing debt, loan amount, and collateral differently, and some price in a larger margin. Spreads of five percentage points or more for the same borrower are common."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "How is the monthly loan payment calculated?", "acceptedAnswer": {"@type": "Answer", "text": "The monthly payment follows the amortization formula: M = P × r × (1 + r)^n / ((1 + r)^n −1), where P is the principal, r is the monthly interest rate, and n is the total number of monthly payments. It assumes a fixed rate and equal installments."}}, {"@type": "Question", "name": "What is an amortization schedule?", "acceptedAnswer": {"@type": "Answer", "text": "A table showing each payment split into principal and interest, along with the remaining balance. Interest is largest in month one and declines steadily because it is charged on the outstanding balance."}}, {"@type": "Question", "name": "What interest rate is normal for a personal loan?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single personal-loan rate that applies to every borrower. A lender's offer can depend on credit history, income, existing debts, loan amount, repayment term, collateral, and current market conditions. Compare written offers using the APR, fees, repayment term, and total amount repayable rather than focusing on a single advertised rate."}}, {"@type": "Question", "name": "How much of my income should a loan payment take?", "acceptedAnswer": {"@type": "Answer", "text": "There is no universal DTI percentage for every loan. Requirements vary by loan product, lender, and underwriting method. A personal budget should also account for housing, essential expenses, savings, and unexpected costs."}}, {"@type": "Question", "name": "Can I pay off my loan early?", "acceptedAnswer": {"@type": "Answer", "text": "Most personal, auto, and student loans allow early repayment without penalty, though some carry a prepayment fee for the first one to three years. Where no penalty exists, extra principal in the first third of the term saves the most."}}, {"@type": "Question", "name": "Why do different lenders quote such different rates?", "acceptedAnswer": {"@type": "Answer", "text": "Lenders weigh credit score, income stability, existing debt, loan amount, and collateral differently, and some price in a larger margin. Spreads of five percentage points or more for the same borrower are common."}}]}
 </script>
 </body>
 </html>

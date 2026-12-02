@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Auto Loan Calculator 鈥?Estimate Your Monthly Car Payment</title>
-<meta name="description" content="Free auto loan calculator. Estimate your monthly car payment by entering the vehicle price, down payment, trade-in value, interest rate, and term. 100% private.">
+<title>Auto Loan Calculator | Estimate Your Monthly Car Payment</title>
+<meta name="description" content="Estimate your monthly car payment using vehicle price, down payment, trade-in value, interest rate, and term. The calculation runs in your browser.">
 <link rel="canonical" href="https://lihayo.com/auto-loan-calculator/">
 <script type="application/ld+json">
 {
@@ -39,7 +39,7 @@
 }
 </script>
 <style>
-  :root { --ink: #0f172a; --muted: #64748b; --line: #e2e8f0; --soft: #f8fafc; --accent: #0284c7; --accent-dark: #0369a1; }
+  :root { --ink: #0f172a; --muted: #475569; --line: #e2e8f0; --soft: #f8fafc; --accent: #0284c7; --accent-dark: #0369a1; }
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; min-height: 100vh; padding: 32px 16px 48px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: radial-gradient(1100px 550px at 50% -10%, #e0f2fe 0%, #f8fafc 55%, #ffffff 100%); color: var(--ink); }
@@ -62,7 +62,7 @@
   .input-wrap input:focus { background: #ffffff; border-color: var(--accent); }
   .input-wrap.has-prefix input { padding-left: 27px; }
   .input-wrap.has-suffix input { padding-right: 38px; }
-  .prefix, .suffix { position: absolute; top: 50%; transform: translateY(-50%); font-size: 13px; font-weight: 600; color: #94a3b8; pointer-events: none; }
+  .prefix, .suffix { position: absolute; top: 50%; transform: translateY(-50%); font-size: 13px; font-weight: 600; color: #475569; pointer-events: none; }
   .prefix { left: 13px; }
   .suffix { right: 13px; }
   .segmented { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; background: #f1f5f9; border-radius: 12px; }
@@ -71,7 +71,7 @@
   .results { margin-top: 22px; padding: 20px 18px 16px; background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%); border: 1px solid #eef2f7; border-radius: 16px; }
   .results-grid { display: grid; gap: 12px; }
   .result-item { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-  .result-item .label { font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #94a3b8; }
+  .result-item .label { font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #475569; }
   .result-item .value { font-size: 17px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
   .result-item.main { padding-bottom: 14px; border-bottom: 1px dashed #e2e8f0; align-items: center; }
   .result-item.main .value { font-size: clamp(26px, 7vw, 32px); font-weight: 800; color: var(--accent); }
@@ -106,6 +106,10 @@
         <div class="input-wrap has-prefix"><span class="prefix">$</span><input id="down" type="number" value="5000" step="500"></div>
       </div>
       <div class="field">
+        <label for="tradeIn">Trade-In Value</label>
+        <div class="input-wrap has-prefix"><span class="prefix">$</span><input id="tradeIn" type="number" value="0" min="0" step="500"></div>
+      </div>
+      <div class="field">
         <label for="rate">Interest Rate (Annual)</label>
         <div class="input-wrap has-suffix"><input id="rate" type="number" value="6.5" step="0.1"><span class="suffix">%</span></div>
       </div>
@@ -123,15 +127,15 @@
       <div class="results-grid">
         <div class="result-item main">
           <span class="label">Monthly Payment</span>
-          <span class="value" id="monthly">$鈥?/span>
+          <span class="value" id="monthly">—</span>
         </div>
         <div class="result-item">
           <span class="label">Total Interest</span>
-          <span class="value" id="interest">$鈥?/span>
+          <span class="value" id="interest">$—</span>
         </div>
         <div class="result-item">
-          <span class="label">Total Loan Amount</span>
-          <span class="value" id="total">$鈥?/span>
+          <span class="label">Total Repayment</span>
+          <span class="value" id="total">$—</span>
         </div>
       </div>
     </div>
@@ -142,16 +146,16 @@
 <div style="margin: 30px auto; max-width: 800px; padding: 24px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 16px; text-align: center; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.08);">
   <h3 style="margin-top: 0; color: #166534; font-size: 20px; font-weight: 800;">Compare Auto Loan Rates</h3>
   <p style="font-size: 15px; color: #15803d; margin-bottom: 20px; line-height: 1.6;">Find out if you pre-qualify for a better car loan rate without affecting your credit score.</p>
-  <a href="https://tatrck.com/h/0Hu30_ZJ0e6H?model=cpa&s=auto-loan" target="_blank" rel="noopener noreferrer sponsored" style="display: inline-block; padding: 14px 32px; background: #16a34a; color: white; text-decoration: none; font-weight: 800; font-size: 16px; border-radius: 10px; box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25); transition: background 0.2s, transform 0.1s;">
+  <a href="https://tatrck.com/h/0Hu30_ZJ0e6H?model=cpa&s=auto-loan" target="_blank" rel="noopener noreferrer sponsored" style="display: inline-block; padding: 14px 32px; background: #15803d; color: white; text-decoration: none; font-weight: 800; font-size: 16px; border-radius: 10px; box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25); transition: background 0.2s, transform 0.1s;">
     Check Your Eligibility Now &rarr;
   </a>
-  <p style="font-size: 11px; color: #94a3b8; margin-top: 18px; margin-bottom: 0;">Sponsored by Takeads. We may earn a commission if you apply.</p>
+  <p style="font-size: 11px; color: #475569; margin-top: 18px; margin-bottom: 0;">Sponsored by Takeads. We may earn a commission if you apply.</p>
 </div>
 
 <div class="seo-content">
   <h2>About This Auto Loan Calculator</h2>
-  <p>When buying a new or used car, understanding your monthly auto loan payment is crucial for budgeting. This free calculator helps you estimate your monthly payment, total interest, and total loan amount based on the vehicle price, your down payment, the annual interest rate, and the loan term (36, 60, or 72 months). A larger down payment will reduce the principal, lowering your monthly payment and total interest. Standard auto loan terms range from 3 to 6 years. All calculations run 100% locally in your browser, ensuring your financial information remains completely private.</p>
-  <details><summary>How is the monthly auto loan payment calculated?</summary><p>The monthly payment is calculated using the principal amount (vehicle price minus down payment), the annual interest rate, and the loan term in months. It uses the standard amortization formula.</p></details>
+  <p>When buying a new or used car, understanding your monthly auto loan payment is crucial for budgeting. This calculator estimates your monthly payment, total interest, and total repayment using the vehicle price, down payment, trade-in value, annual interest rate, and loan term (36, 60, or 72 months). The estimated amount financed is the vehicle price minus the down payment and trade-in value. Taxes, title and registration costs, dealer fees, insurance, and optional products are not included. Calculations run in your browser; see our Privacy Policy for details about third-party services.</p>
+  <details><summary>How is the monthly auto loan payment calculated?</summary><p>The estimated amount financed is the vehicle price minus the down payment and trade-in value. The monthly payment uses that principal, the annual interest rate, and the loan term in months, with a standard fixed-rate amortization formula. Taxes, fees, insurance, and optional add-ons are not included.</p></details>
   <details><summary>Does a larger down payment lower my monthly payment?</summary><p>Yes. A larger down payment reduces the principal amount you need to borrow, which directly lowers your monthly payment and the total interest you will pay.</p></details>
   <h2 style="margin-top:24px; font-size:18px; color:var(--ink);">Related Tools</h2>
   <p>
@@ -164,67 +168,54 @@
 
 <script>
   (function () {
+    'use strict';
     var priceIn = document.getElementById('price');
     var downIn = document.getElementById('down');
+    var tradeIn = document.getElementById('tradeIn');
     var rateIn = document.getElementById('rate');
-    var termBtns = document.querySelectorAll('[data-term]');
+    var termBtns = Array.prototype.slice.call(document.querySelectorAll('[data-term]'));
     var monthlyEl = document.getElementById('monthly');
     var interestEl = document.getElementById('interest');
     var totalEl = document.getElementById('total');
-    
     var termMonths = 36;
     var formatter = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 });
-
     function calculate() {
-      var price = parseFloat(priceIn.value);
-      var down = parseFloat(downIn.value);
-      var rate = parseFloat(rateIn.value);
-      
-      if (isNaN(price) || isNaN(down) || isNaN(rate) || price <= 0 || down < 0 || rate < 0) {
-        monthlyEl.textContent = '$鈥?;
-        interestEl.textContent = '$鈥?;
-        totalEl.textContent = '$鈥?;
+      var price = Number(priceIn.value), down = Number(downIn.value);
+      var trade = Number(tradeIn.value), rate = Number(rateIn.value);
+      if (![price, down, trade, rate].every(Number.isFinite) || price <= 0 ||
+          down < 0 || trade < 0 || rate < 0 || rate > 100 || down + trade > price ||
+          !Number.isInteger(termMonths) || termMonths < 1) {
+        monthlyEl.textContent = '—';
+        interestEl.textContent = '—';
+        totalEl.textContent = '—';
         return;
       }
-
-      var principal = price - down;
-      if (principal <= 0) {
-        monthlyEl.textContent = '$0.00';
-        interestEl.textContent = '$0.00';
-        totalEl.textContent = '$0.00';
-        return;
+      var principal = price - down - trade;
+      var monthlyRate = rate / 1200;
+      var payment = principal === 0 ? 0 : monthlyRate === 0 ? principal / termMonths :
+        principal * monthlyRate / (1 - Math.pow(1 + monthlyRate, -termMonths));
+      var balance = principal, totalPaid = 0, totalInterest = 0;
+      for (var month = 0; month < termMonths && balance > 0.000001; month++) {
+        var interest = balance * monthlyRate;
+        var actualPayment = Math.min(payment, balance + interest);
+        totalPaid += actualPayment;
+        totalInterest += interest;
+        balance = Math.max(0, balance - (actualPayment - interest));
       }
-
-      var monthlyRate = rate / 100 / 12;
-      var payment = 0;
-      
-      if (monthlyRate === 0) {
-        payment = principal / termMonths;
-      } else {
-        var factor = Math.pow(1 + monthlyRate, termMonths);
-        payment = principal * monthlyRate * factor / (factor - 1);
-      }
-
-      var totalLoan = payment * termMonths;
-      var totalInterest = totalLoan - principal;
-
       monthlyEl.textContent = formatter.format(payment);
       interestEl.textContent = formatter.format(totalInterest);
-      totalEl.textContent = formatter.format(totalLoan);
+      totalEl.textContent = formatter.format(totalPaid);
     }
-
-    termBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        termMonths = parseInt(btn.getAttribute('data-term'), 10);
-        termBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+    termBtns.forEach(function (button) {
+      button.addEventListener('click', function () {
+        termMonths = Number(button.getAttribute('data-term'));
+        termBtns.forEach(function (other) { other.classList.toggle('active', other === button); });
         calculate();
       });
     });
-
-    [priceIn, downIn, rateIn].forEach(function (el) {
-      el.addEventListener('input', calculate);
+    [priceIn, downIn, tradeIn, rateIn].forEach(function (input) {
+      input.addEventListener('input', calculate);
     });
-
     calculate();
   })();
 </script>
