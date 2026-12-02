@@ -52,7 +52,7 @@ jobs:
         run: node scripts/cdn-normal-load-test.mjs
 
       - name: Compare production and current-commit preview routes
-        if: always()
+        if: always() && github.event_name == 'pull_request'
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/production-preview-diff.mjs
