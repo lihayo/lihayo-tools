@@ -21,7 +21,9 @@ async function discoverPreviewUrl() {
   const event = JSON.parse(await readFile(eventPath, "utf8"));
   const prNumber = event.pull_request?.number;
   if (!prNumber) throw new Error("Cannot identify the pull request number.");
-  const expectedCommit = process.env.GITHUB_SHA || event.pull_request.head?.sha || "";
+  // For pull_request workflows, GITHUB_SHA is the synthetic merge commit (refs/pull/<n>/merge),
+  // while Cloudflare deploys the PR head commit. Match the head SHA first.
+  const expectedCommit = event.pull_request.head?.sha || process.env.GITHUB_SHA || "";
 
   const response = await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/issues/${prNumber}/comments?per_page=100`, {
     headers: {
