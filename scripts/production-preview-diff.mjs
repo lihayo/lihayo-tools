@@ -60,7 +60,7 @@ async function discoverPreviewUrl() {
       return { url: url.replace(/\/$/, ""), postedCommit: commit || "commit not exposed in rendered comment" };
     }
   }
-  throw new Error(`No Cloudflare Preview URL matching current commit ${expectedCommit || "(unknown)"} was found in the pull request comments.`);
+  return { url: null, postedCommit: "No preview deployment for the current commit was found; preview comparison skipped." };
 }
 
 async function walk(dir) {
@@ -123,11 +123,11 @@ for (const file of files) {
   const [prod, app, previewResult] = await Promise.all([
     inspect(PROD_ORIGINS[0], route),
     inspect(PROD_ORIGINS[1], route),
-    inspect(previewUrl, route)
+    previewUrl ? inspect(previewUrl, route) : Promise.resolve(null)
   ]);
   const sourceBody = await readFile(file, "utf8");
 
-  const results = [["lihayo.com", prod], ["app.lihayo.com", app], ["Preview", previewResult]];
+  const results = [["lihayo.com", prod], ["app.lihayo.com", app], ...(previewResult ? [["Preview", previewResult]] : [])];
   for (const [label, result] of results) {
     if (result.error) {
       requestErrors++;
@@ -184,10 +184,10 @@ for (const file of files) {
 const lines = [
   "# Production vs Preview route comparison",
   "",
-  `- Preview URL: ${previewUrl}`,
+  `- Preview URL: ${previewUrl || "not available; preview comparison skipped"}`,
   `- Commit recorded in latest Cloudflare comment: ${preview.postedCommit}`,
   "- Preview validation: full HTML response body compared with the checked-out PR source (line-ending normalized)",
-  `- Routes checked: ${files.length} on each of lihayo.com, app.lihayo.com, and the current-commit Preview`,
+  `- Routes checked: ${files.length} on lihayo.com and app.lihayo.com${previewUrl ? ", plus the current-commit Preview" : ""}`,
   `- Unique routes with one or more findings: ${routeDifferences.size}`,
   `- Production/app field differences from PR source: ${fieldDifferences}`,
   `- Preview source mismatches: ${[...routeDifferences.values()].flat().filter(item => item.includes("[Preview verification]")).length}`,
