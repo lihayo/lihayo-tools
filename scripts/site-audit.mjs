@@ -186,8 +186,8 @@ async function checkDiscoveryFiles(homepageJsonLd) {
       .filter(path => path.startsWith("/") && path.endsWith("/") && !STATIC_PATHS.has(path))
   )].sort();
 
-  if (itemListUrls.length !== 23) {
-    fail("index.html", `Expected 23 homepage ItemList tools, found ${itemListUrls.length}`);
+  if (itemListUrls.length !== 17) {
+    fail("index.html", `Expected 17 homepage ItemList tools, found ${itemListUrls.length}`);
   }
   if (JSON.stringify(itemListUrls) !== JSON.stringify(sitemapUrls)) {
     fail("sitemap.xml", "Tool URLs do not exactly match the homepage ItemList");
