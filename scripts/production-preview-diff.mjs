@@ -148,20 +148,22 @@ for (const file of files) {
   if (results.some(([, result]) => result.error)) continue;
 
   const source = extract(sourceBody);
-  const previewFields = extract(previewResult.body);
-  const previewMismatch = [];
-  if (previewResult.status !== 200) previewMismatch.push(`Preview HTTP status ${previewResult.status}`);
-  if (previewFields.title !== source.title) previewMismatch.push("Preview title does not match current source");
-  if (previewFields.h1 !== source.h1) previewMismatch.push("Preview H1 does not match current source");
-  if (previewFields.canonical !== source.canonical) previewMismatch.push("Preview canonical does not match current source");
-  const normalizedSource = sourceBody.replace(/\r\n/g, "\n").trim();
-  const normalizedPreview = previewResult.body.replace(/\r\n/g, "\n").trim();
-  if (normalizedPreview !== normalizedSource) previewMismatch.push("Preview HTML body differs from current source");
-  for (const difference of previewMismatch) {
-    const message = `${route} [Preview verification]: ${difference}`;
-    report.push(message);
-    if (!routeDifferences.has(route)) routeDifferences.set(route, []);
-    routeDifferences.get(route).push(message);
+  if (previewResult) {
+    const previewFields = extract(previewResult.body);
+    const previewMismatch = [];
+    if (previewResult.status !== 200) previewMismatch.push(`Preview HTTP status ${previewResult.status}`);
+    if (previewFields.title !== source.title) previewMismatch.push("Preview title does not match current source");
+    if (previewFields.h1 !== source.h1) previewMismatch.push("Preview H1 does not match current source");
+    if (previewFields.canonical !== source.canonical) previewMismatch.push("Preview canonical does not match current source");
+    const normalizedSource = sourceBody.replace(/\\r\\n/g, "\\n").trim();
+    const normalizedPreview = previewResult.body.replace(/\\r\\n/g, "\\n").trim();
+    if (normalizedPreview !== normalizedSource) previewMismatch.push("Preview HTML body differs from current source");
+    for (const difference of previewMismatch) {
+      const message = `${route} [Preview verification]: ${difference}`;
+      report.push(message);
+      if (!routeDifferences.has(route)) routeDifferences.set(route, []);
+      routeDifferences.get(route).push(message);
+    }
   }
 
   for (const [label, live] of [["lihayo.com", prod], ["app.lihayo.com", app]]) {
