@@ -188,7 +188,7 @@ const lines = [
   "",
   `- Preview URL: ${previewUrl || "not available; preview comparison skipped"}`,
   `- Commit recorded in latest Cloudflare comment: ${preview.postedCommit}`,
-  "- Preview validation: full HTML response body compared with the checked-out PR source (line-ending normalized)",
+  previewUrl ? "- Preview validation: full HTML response body compared with the checked-out PR source (line-ending normalized)" : "- Preview validation: skipped because no current-commit Cloudflare Preview URL was found",
   `- Routes checked: ${files.length} on lihayo.com and app.lihayo.com${previewUrl ? ", plus the current-commit Preview" : ""}`,
   `- Unique routes with one or more findings: ${routeDifferences.size}`,
   `- Production/app field differences from PR source: ${fieldDifferences}`,
