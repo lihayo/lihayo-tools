@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#eef1f6" />
 <meta name="msvalidate.01" content="60C5C7848CA7C84FCDA6E93B0D2B5D55" />
-<title>Case Converter</title>
+<title>Text Case Converter | Uppercase, Lowercase & Title Case</title>
 <link rel="canonical" href="https://lihayo.com/text-case/">
-<meta name="description" content="Convert text to uppercase, lowercase, title case, or sentence case directly in your browser. No sign-up required.">
+<meta name="description" content="Convert text to uppercase, lowercase, title case, or sentence case. Preview and copy the result in your browser without signing up.">
 <style>
   :root{ --bg-1:#ffffff; --bg-2:#eef1f6; --card:#ffffff; --text:#111318; --muted:#8b909b; --border:#e7e9ee; --accent:#111318; --radius:18px; }
   *{ box-sizing:border-box; }
@@ -52,6 +52,32 @@
     <h2 style="margin:0 0 8px;color:#111318;font-size:16px;">How to Use the Case Converter</h2>
     <p style="margin:0;">Paste or type your text, then choose Uppercase, Lowercase, Title Case, or Sentence Case. The converted text stays in the text box so you can review it before copying. The conversions run in your browser and do not require an account.</p>
   </section>
+
+<section class="case-guide" aria-labelledby="case-guide-title">
+  <h2 id="case-guide-title">How to Use This Text Case Converter</h2>
+  <p>Type or paste text into the box, then select the format you need. The selected transformation is applied to the text in the same box, so you can review and edit the result before using the Copy button. Your text is processed in your browser; no account is required.</p>
+  <h2>Available Text Formats</h2>
+  <ul>
+    <li><strong>UPPERCASE:</strong> changes supported letters to capital letters. This is often used for short labels, headings, or codes.</li>
+    <li><strong>lowercase:</strong> changes supported letters to small letters. It can help standardize text before editing or comparing it.</li>
+    <li><strong>Title Case:</strong> capitalizes the first letter of each whitespace-separated word. This simple approach may capitalize short words such as “and” or “of” and may not match every publication’s style guide.</li>
+    <li><strong>Sentence case:</strong> converts the text to lowercase and capitalizes the first supported letter at the beginning of the text and after common sentence punctuation or a line break.</li>
+  </ul>
+  <h2>Examples</h2>
+  <p>For example, “welcome to lihayo tools” becomes “WELCOME TO LIHAYO TOOLS” in uppercase, “welcome to lihayo tools” in lowercase, and “Welcome To Lihayo Tools” in this converter’s Title Case mode. Sentence Case produces “Welcome to lihayo tools”.</p>
+  <h2>Review the Result Before Copying</h2>
+  <p>Automatic case conversion cannot know which words are proper names, product names, acronyms, or specialist terms. It may change capitalization that you intended to keep, especially in technical writing, brand names, and multilingual text. Check the result and restore any special capitalization before publishing or sending it.</p>
+  <h2>Privacy and Compatibility</h2>
+  <p>The conversion runs locally in your browser. The tool does not need an account or a server-side text-processing service. The Copy button uses the browser clipboard when available and includes a fallback for browsers that do not support the modern clipboard interface.</p>
+</section>
+<style>
+  .case-guide { max-width: 680px; margin: 28px auto 48px; padding: 0 4px; color: #475467; font-size: 14px; line-height: 1.75; }
+  .case-guide h2 { margin: 24px 0 8px; color: #111318; font-size: 17px; line-height: 1.4; letter-spacing: 0; text-transform: none; }
+  .case-guide p { margin: 0 0 12px; }
+  .case-guide ul { padding-left: 22px; margin: 8px 0 16px; }
+  .case-guide li { margin: 7px 0; }
+</style>
+
 <script>
 (function () {
   'use strict';
@@ -75,5 +101,7 @@
   copyBtn.addEventListener('click', function () { var text = textarea.value; if (!text) { flash('Nothing to copy'); return; } copyText(text).then(function (ok) { flash(ok ? 'Copied!' : 'Copy failed'); }); });
 })();
 </script>
+
+<nav aria-label="Related tools" style="max-width:760px;margin:32px auto 24px;padding:18px 16px;border-top:1px solid #e5e7eb;font:14px/1.7 system-ui,sans-serif;"><strong style="display:block;margin-bottom:8px;">Explore related tools</strong><ul style="display:flex;flex-wrap:wrap;gap:8px 18px;margin:0;padding-left:18px;"><li><a href="/word-counter/">Word Counter</a></li><li><a href="/qr-code/">QR Code Generator</a></li><li><a href="/">All Lihayo Tools</a></li></ul></nav>
 </body>
 </html>

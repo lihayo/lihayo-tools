@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Password Strength Checker</title>
+<title>Password Strength Checker | Private, Rule-Based Password Test</title>
 <link rel="canonical" href="https://lihayo.com/password-checker/">
-<meta name="description" content="Check a password's length and character mix with a simple rule-based strength indicator. It does not check breach databases or calculate true password entropy.">
+<meta name="description" content="Check password length and character variety with a private, browser-based strength indicator. Learn what the score means and how to create safer passwords.">
 
 <!-- Site verification -->
 <meta name="msvalidate.01" content="60C5C7848CA7C84FCDA6E93B0D2B5D55" />
@@ -28,12 +28,14 @@
   *::before,
   *::after { box-sizing: border-box; }
 
-  html, body { height: 100%; }
+  html, body { min-height: 100%; }
 
   body {
     margin: 0;
-    display: grid;
-    place-items: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     padding: 24px;
     color: var(--ink);
     background:
@@ -60,6 +62,7 @@
       0 1px 2px rgba(11, 18, 32, .04),
       0 18px 40px -18px rgba(11, 18, 32, .22);
     animation: rise .55s cubic-bezier(.2, .7, .3, 1) both;
+    margin: 32px auto 0;
   }
 
   @keyframes rise {
@@ -309,6 +312,39 @@
   <p style="margin:18px 0 0;font-size:12px;line-height:1.6;color:#6b7280;">This meter is a basic rule-based estimate using password length and character types. It does not measure true password entropy, test password reuse, or check breached-password databases. A strong result here is not a guarantee that a password is safe.</p>
 </main>
 
+<section class="guide" aria-labelledby="guide-title">
+  <h2 id="guide-title">How to Use the Password Strength Checker</h2>
+  <p>Enter a password in the field above. The checklist updates as you type and shows whether the password contains the character types and minimum length checked by this tool. Use the eye control to show or hide the text while you review it. The password is evaluated in this browser; it is not sent to Lihayo.</p>
+  <h2>What the Strength Result Means</h2>
+  <p>The indicator is a simple educational estimate. It awards points for length and for including lowercase letters, uppercase letters, numbers, and symbols. Longer passwords can meet more of the length checks. The result is not a cryptographic measurement and should not be treated as a security certification.</p>
+  <h2>How to Create a Safer Password</h2>
+  <ul>
+    <li>Prefer a long, unique password or passphrase rather than a short password with predictable substitutions.</li>
+    <li>Do not reuse the same password across different websites or services.</li>
+    <li>Avoid names, birthdays, keyboard patterns, common phrases, and information that others can easily guess.</li>
+    <li>Use a reputable password manager to create and store a different password for each account.</li>
+    <li>Enable multi-factor authentication when a service offers it.</li>
+  </ul>
+  <h2>Limitations and Privacy</h2>
+  <p>This checker does not compare a password with known breached-password lists, detect reuse, inspect the website where you plan to use it, or calculate password entropy. It cannot account for every attack method. Do not enter a password that you currently use for an important account into a tool unless you understand and trust how it handles data. This page performs its checks locally in your browser and does not transmit the entered value to our server.</p>
+  <h2>Frequently Asked Questions</h2>
+  <h3>Does a “Very strong” result guarantee that my password is safe?</h3>
+  <p>No. It only means the password meets more of this tool’s basic length and character checks. Uniqueness, unpredictability, secure storage, and multi-factor authentication also matter.</p>
+  <h3>Should I use all four character types?</h3>
+  <p>Character variety can help, but length and unpredictability are especially important. A long, randomly generated password is generally preferable to a short password built from a predictable pattern.</p>
+  <h3>Does this checker search data-breach databases?</h3>
+  <p>No. It does not send the password to a breach database or check whether it has appeared in a known data breach.</p>
+</section>
+<style>
+  body { justify-content: flex-start; }
+  .guide { width: 100%; max-width: 760px; margin: 28px auto 48px; padding: 0 8px; color: #475569; font-size: 15px; line-height: 1.75; }
+  .guide h2 { margin: 26px 0 8px; color: #0b1220; font-size: 19px; line-height: 1.35; }
+  .guide h3 { margin: 18px 0 6px; color: #0b1220; font-size: 16px; line-height: 1.4; }
+  .guide p { margin: 0 0 12px; }
+  .guide ul { padding-left: 22px; margin: 8px 0 16px; }
+  .guide li { margin: 6px 0; }
+</style>
+
 <script>
 (function () {
   "use strict";
@@ -395,5 +431,7 @@
   render();
 })();
 </script>
+
+<nav aria-label="Related tools" style="max-width:760px;margin:32px auto 24px;padding:18px 16px;border-top:1px solid #e5e7eb;font:14px/1.7 system-ui,sans-serif;"><strong style="display:block;margin-bottom:8px;">Explore related tools</strong><ul style="display:flex;flex-wrap:wrap;gap:8px 18px;margin:0;padding-left:18px;"><li><a href="/password/">Password Generator</a></li><li><a href="/qr-code/">QR Code Generator</a></li><li><a href="/privacy.html">Privacy Policy</a></li></ul></nav>
 </body>
 </html>

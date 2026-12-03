@@ -15,13 +15,7 @@
 - [Compound Interest Calculator](https://lihayo.com/compound-interest/): Estimate future value from principal, rate, compounding frequency, and time.
 - [Hourly to Salary Calculator](https://lihayo.com/hourly-to-salary/): Convert an hourly wage to estimated annual and other pay periods.
 - [Percentage Calculator](https://lihayo.com/percentage-calculator/): Solve common percentage and percentage-change calculations.
-- [$10,000 Loan Calculator](https://lihayo.com/10000-loan-calculator/): Estimate payments and total interest for a $10,000 loan.
-- [$15,000 Loan Calculator](https://lihayo.com/15000-loan-calculator/): Estimate payments and total interest for a $15,000 loan.
-- [$20,000 Loan Calculator](https://lihayo.com/20000-loan-calculator/): Estimate payments and total interest for a $20,000 loan.
-- [$25,000 Loan Calculator](https://lihayo.com/25000-loan-calculator/): Estimate payments and an amortization schedule for a $25,000 loan.
-- [$30,000 Loan Calculator](https://lihayo.com/30000-loan-calculator/): Estimate payments and an amortization schedule for a $30,000 loan.
-- [$50,000 Loan Calculator](https://lihayo.com/50000-loan-calculator/): Estimate payments and an amortization schedule for a $50,000 loan.
-- [$100,000 Loan Calculator](https://lihayo.com/100000-loan-calculator/): Estimate payments and an amortization schedule for a $100,000 loan.
+- [Date Calculator](https://lihayo.com/date-calculator/): Find the days between dates or add and subtract days from a date.
 
 ## Productivity and Everyday Tools
 
