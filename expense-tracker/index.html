@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Daily Expense Tracker</title>
+<title>Daily Expense Tracker | Private Browser-Based Spending Log</title>
 <link rel="canonical" href="https://lihayo.com/expense-tracker/">
-<meta name="description" content="Track daily spending with a simple browser-based expense list. Entries are saved in local browser storage on this device and browser.">
+<meta name="description" content="Record everyday expenses, review your running total, and keep entries in this browser on this device. No account required.">
 
 <!-- Site verification -->
 <meta name="msvalidate.01" content="60C5C7848CA7C84FCDA6E93B0D2B5D55" />
@@ -310,6 +310,38 @@
   </section>
 </main>
 <p style="max-width:520px;margin:18px auto 0;color:#8b95a7;font-size:12px;line-height:1.65;">Your expense entries are saved in this browser's local storage on this device. They are not synced to an account. Clearing this site's stored browser data may permanently remove the list. You can delete individual entries using the delete control beside each item.</p>
+
+
+<section class="expense-guide" aria-labelledby="expense-guide-title">
+  <h2 id="expense-guide-title">How to Use the Daily Expense Tracker</h2>
+  <p>Enter a short description for an expense and its amount, then add it to the list. The tracker displays the saved entries, the number of items, and the sum of the amounts currently in the list. Use the delete control beside an entry to remove it. The total is recalculated when an entry is added or deleted.</p>
+  <h2>What the Total Includes</h2>
+  <p>The total is the sum of the amounts you have entered in this tracker. It is not connected to a bank account, payment card, receipt scanner, or financial institution. The tool does not automatically identify recurring bills, categorize purchases, calculate income, or create a monthly budget. For a useful personal record, enter each expense consistently and use clear descriptions.</p>
+  <h2>Where Your Entries Are Saved</h2>
+  <p>This tracker uses local storage in the browser on the device where you use it. Entries are not synced to an online account and will not automatically appear on another device or in another browser. Clearing the browser’s site data, using private browsing, or changing devices may make the saved list unavailable. Do not use this simple tool as the only record of important financial transactions.</p>
+  <h2>Practical Tips for Tracking Spending</h2>
+  <ul>
+    <li>Add an expense soon after making the purchase so you are less likely to forget it.</li>
+    <li>Use consistent descriptions, such as “Groceries” or “Bus fare,” to make the list easier to review.</li>
+    <li>Check the running total regularly and compare it with your own bank or receipt records.</li>
+    <li>Delete an entry if it was added by mistake; the displayed total will update.</li>
+  </ul>
+  <h2>Frequently Asked Questions</h2>
+  <h3>Does this tracker connect to my bank?</h3>
+  <p>No. All entries are added manually. The tracker does not request bank credentials or import transactions.</p>
+  <h3>Will my expenses appear on my phone and computer?</h3>
+  <p>No. The list is stored in the current browser on the current device. There is no account-based synchronization.</p>
+  <h3>Is this a complete budgeting app?</h3>
+  <p>No. It is a simple spending list and running-total tool. It does not provide budgets, forecasts, tax records, or financial advice.</p>
+</section>
+<style>
+.expense-guide{width:100%;max-width:520px;margin:30px auto 0;color:#aeb8c8;font-size:14px;line-height:1.75}
+.expense-guide h2{margin:24px 0 8px;color:#e7ecf3;font-size:18px;line-height:1.4}
+.expense-guide h3{margin:16px 0 6px;color:#e7ecf3;font-size:15px}
+.expense-guide p{margin:0 0 12px}
+.expense-guide ul{padding-left:21px;margin:8px 0 14px}
+.expense-guide li{margin:6px 0}
+</style>
 
 <script>
 (function () {
