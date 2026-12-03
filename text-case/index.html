@@ -101,5 +101,7 @@
   copyBtn.addEventListener('click', function () { var text = textarea.value; if (!text) { flash('Nothing to copy'); return; } copyText(text).then(function (ok) { flash(ok ? 'Copied!' : 'Copy failed'); }); });
 })();
 </script>
+
+<nav aria-label="Related tools" style="max-width:760px;margin:32px auto 24px;padding:18px 16px;border-top:1px solid #e5e7eb;font:14px/1.7 system-ui,sans-serif;"><strong style="display:block;margin-bottom:8px;">Explore related tools</strong><ul style="display:flex;flex-wrap:wrap;gap:8px 18px;margin:0;padding-left:18px;"><li><a href="/word-counter/">Word Counter</a></li><li><a href="/qr-code/">QR Code Generator</a></li><li><a href="/">All Lihayo Tools</a></li></ul></nav>
 </body>
 </html>
