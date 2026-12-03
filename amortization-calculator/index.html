@@ -517,7 +517,7 @@
       <div class="input-group">
         <label for="years">Loan Term</label>
         <div class="input-wrap has-suffix">
-          <input id="years" type="number" inputmode="decimal" min="0" max="50" step="0.5" value="5" autocomplete="off">
+          <input id="years" type="number" inputmode="decimal" min="0.5" max="50" step="0.5" value="5" autocomplete="off">
           <span class="suffix">yrs</span>
         </div>
       </div>
@@ -842,7 +842,7 @@
         return;
       }
 
-      if (isNaN(years) || years <= 0 || years > 50) {
+      if (isNaN(years) || years < 0.5 || years > 50) {
         clearResults();
         showError('Please enter a loan term between 0.5 and 50 years.', els.years);
         return;
