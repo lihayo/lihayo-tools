@@ -318,7 +318,7 @@
 
       if (isNaN(principal) || principal <= 0) { clearResults(); showError('Please enter a loan amount greater than zero.', els.amount); return; }
       if (isNaN(ratePct) || ratePct < 0 || ratePct > 100) { clearResults(); showError('Please enter an interest rate between 0 and 100.', els.rate); return; }
-      if (isNaN(years) || years <= 0 || years > 50) { clearResults(); showError('Please enter a loan term between 0.5 and 50 years.', els.years); return; }
+      if (isNaN(years) || years < 0.5 || years > 50) { clearResults(); showError('Please enter a loan term between 0.5 and 50 years.', els.years); return; }
       if (isNaN(extraMonthly) || extraMonthly < 0) { clearResults(); showError('Extra monthly payment must be 0 or more.', els.extra); return; }
 
       var months = Math.round(years * 12);
