@@ -76,6 +76,51 @@ let browser;
 try {
   browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
 
+  await test("Expense Tracker form is visible in the initial viewport and fully functional", async () => {
+    for (const viewport of [
+      { name: "desktop", width: 1440, height: 900 },
+      { name: "mobile", width: 390, height: 844 }
+    ]) {
+      const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
+      const pageErrors = [];
+      page.on("pageerror", error => pageErrors.push(error.message));
+      try {
+        await page.goto(ORIGIN + "/expense-tracker/", { waitUntil: "domcontentloaded" });
+        const form = page.locator("#form");
+        assert(await form.count() === 1, "Missing Expense Tracker form (" + viewport.name + ")");
+        const metrics = await form.evaluate(el => {
+          const rect = el.getBoundingClientRect();
+          const style = getComputedStyle(el);
+          return {
+            top: rect.top, bottom: rect.bottom,
+            display: style.display, visibility: style.visibility, opacity: Number(style.opacity),
+            width: rect.width, height: rect.height,
+            bodyDisplay: getComputedStyle(document.body).display,
+            documentHeight: document.documentElement.scrollHeight
+          };
+        });
+        assert(metrics.display !== "none" && metrics.visibility !== "hidden" && metrics.opacity > 0,
+          "Form is CSS-hidden (" + viewport.name + "): " + JSON.stringify(metrics));
+        assert(metrics.width > 0 && metrics.height > 0 && metrics.top >= 0 && metrics.bottom <= viewport.height,
+          "Form is not fully visible in initial viewport (" + viewport.name + "): " + JSON.stringify(metrics));
+        await page.locator("#name").fill("Regression test");
+        await page.locator("#amount").fill("12.50");
+        await page.locator(".btn-add").click();
+        assert(await page.locator("#list .item").count() === 1, "Add did not create an expense (" + viewport.name + ")");
+        assert((await page.locator("#total").innerText()).trim() === "$12.50", "Incorrect total after add (" + viewport.name + ")");
+        await page.reload({ waitUntil: "domcontentloaded" });
+        assert(await page.locator("#list .item").count() === 1, "Expense was not persisted after reload (" + viewport.name + ")");
+        await page.locator(".btn-del").click();
+        await page.waitForTimeout(250);
+        assert(await page.locator("#list .item").count() === 0, "Delete did not remove the expense (" + viewport.name + ")");
+        assert((await page.locator("#total").innerText()).trim() === "$0.00", "Total did not reset after delete (" + viewport.name + ")");
+        assert(pageErrors.length === 0, "JavaScript errors (" + viewport.name + "): " + pageErrors.join("; "));
+      } finally {
+        await page.close();
+      }
+    }
+  });
+
   await test("Preset loan calculator calculates at 7% and 0% without Chart.js", async () => {
     await withPage(browser, "/25000-loan-calculator/", async page => {
       await page.locator("#rate").fill("7");
