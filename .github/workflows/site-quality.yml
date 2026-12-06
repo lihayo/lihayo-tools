@@ -26,11 +26,11 @@ jobs:
         with:
           node-version: "24"
 
-      - name: Run site quality audit
-        run: node scripts/site-audit.mjs
-
       - name: Install Playwright
         run: npm install --no-save --no-package-lock playwright @axe-core/playwright
+
+      - name: Run site quality audit
+        run: node scripts/site-audit.mjs
 
       - name: Install Chromium
         run: npx playwright install --with-deps chromium firefox webkit
