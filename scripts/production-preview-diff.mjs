@@ -26,40 +26,46 @@ async function discoverPreviewUrl() {
   // while Cloudflare deploys the PR head commit. Match the head SHA first.
   const expectedCommit = event.pull_request.head?.sha || process.env.GITHUB_SHA || "";
 
-  const response = await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/issues/${prNumber}/comments?per_page=100`, {
-    headers: {
-      Accept: "application/vnd.github+json",
-      Authorization: `Bearer ${token}`,
-      "X-GitHub-Api-Version": "2022-11-28"
-    },
-    signal: AbortSignal.timeout(15000)
-  });
-  if (!response.ok) throw new Error(`Could not read PR preview comments: HTTP ${response.status}`);
-  const comments = await response.json();
+  // Cloudflare may publish its successful preview URL shortly after GitHub Actions starts.
+  // Poll the PR comments briefly to avoid a race where CI runs before the bot updates its comment.
+  for (let attempt = 0; attempt < 7; attempt++) {
+    const response = await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/issues/${prNumber}/comments?per_page=100`, {
+      headers: {
+        Accept: "application/vnd.github+json",
+        Authorization: `Bearer ${token}`,
+        "X-GitHub-Api-Version": "2022-11-28"
+      },
+      signal: AbortSignal.timeout(15000)
+    });
+    if (!response.ok) throw new Error(`Could not read PR preview comments: HTTP ${response.status}`);
+    const comments = await response.json();
 
-  for (const comment of comments.slice().reverse()) {
-    const body = comment.body || "";
-    const encoded = body.match(/\[cloudflare-bot-data\]:\s*#([A-Za-z0-9+/=]+)/i)?.[1];
-    if (encoded) {
-      try {
-        const data = JSON.parse(Buffer.from(encoded, "base64").toString("utf8"));
-        for (const row of data.rows || []) {
-          const commit = row.commit_hash || "";
-          const urls = row.deployment_urls || [];
-          if (urls.length && (!expectedCommit || commit.startsWith(expectedCommit) || expectedCommit.startsWith(commit))) {
-            return { url: urls[0].replace(/\/$/, ""), postedCommit: commit };
+    for (const comment of comments.slice().reverse()) {
+      const body = comment.body || "";
+      const encoded = body.match(/\\[cloudflare-bot-data\\]:\\s*#([A-Za-z0-9+/=]+)/i)?.[1];
+      if (encoded) {
+        try {
+          const data = JSON.parse(Buffer.from(encoded, "base64").toString("utf8"));
+          for (const row of data.rows || []) {
+            const commit = row.commit_hash || "";
+            const urls = row.deployment_urls || [];
+            if (urls.length && (!expectedCommit || commit.startsWith(expectedCommit) || expectedCommit.startsWith(commit))) {
+              return { url: urls[0].replace(/\\/$/, ""), postedCommit: commit };
+            }
           }
+        } catch {
+          // Ignore unrelated or malformed bot metadata and inspect the rendered comment below.
         }
-      } catch {
-        // Ignore unrelated or malformed bot metadata and inspect the rendered comment below.
+      }
+
+      const url = body.match(/https:\\/\\/[^\\s"<>]+\\.workers\\.dev/i)?.[0];
+      const commit = body.match(/(?:commit\\s+|>)([0-9a-f]{7,40})(?:<|\\s|$)/i)?.[1] || "";
+      if (url && (!expectedCommit || commit.startsWith(expectedCommit) || expectedCommit.startsWith(commit))) {
+        return { url: url.replace(/\\/$/, ""), postedCommit: commit || "commit not exposed in rendered comment" };
       }
     }
 
-    const url = body.match(/https:\/\/[^\s"<>]+\.workers\.dev/i)?.[0];
-    const commit = body.match(/(?:commit\s+|>)([0-9a-f]{7,40})(?:<|\s|$)/i)?.[1] || "";
-    if (url && (!expectedCommit || commit.startsWith(expectedCommit) || expectedCommit.startsWith(commit))) {
-      return { url: url.replace(/\/$/, ""), postedCommit: commit || "commit not exposed in rendered comment" };
-    }
+    if (attempt < 6) await new Promise(resolve => setTimeout(resolve, 10000));
   }
   return { url: null, postedCommit: "No preview deployment for the current commit was found; preview comparison skipped." };
 }
