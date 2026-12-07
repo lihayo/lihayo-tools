@@ -42,7 +42,7 @@ async function discoverPreviewUrl() {
 
     for (const comment of comments.slice().reverse()) {
       const body = comment.body || "";
-      const encoded = body.match(/\\[cloudflare-bot-data\\]:\\s*#([A-Za-z0-9+/=]+)/i)?.[1];
+      const encoded = body.match(/\[cloudflare-bot-data\]:\s*#([A-Za-z0-9+/=]+)/i)?.[1];
       if (encoded) {
         try {
           const data = JSON.parse(Buffer.from(encoded, "base64").toString("utf8"));
@@ -50,7 +50,7 @@ async function discoverPreviewUrl() {
             const commit = row.commit_hash || "";
             const urls = row.deployment_urls || [];
             if (urls.length && (!expectedCommit || commit.startsWith(expectedCommit) || expectedCommit.startsWith(commit))) {
-              return { url: urls[0].replace(/\\/$/, ""), postedCommit: commit };
+              return { url: urls[0].replace(/\/$/, ""), postedCommit: commit };
             }
           }
         } catch {
@@ -58,10 +58,10 @@ async function discoverPreviewUrl() {
         }
       }
 
-      const url = body.match(/https:\\/\\/[^\\s"<>]+\\.workers\\.dev/i)?.[0];
-      const commit = body.match(/(?:commit\\s+|>)([0-9a-f]{7,40})(?:<|\\s|$)/i)?.[1] || "";
+      const url = body.match(/https:\/\/[^\s"<>]+\.workers\.dev/i)?.[0];
+      const commit = body.match(/(?:commit\s+|>)([0-9a-f]{7,40})(?:<|\s|$)/i)?.[1] || "";
       if (url && (!expectedCommit || commit.startsWith(expectedCommit) || expectedCommit.startsWith(commit))) {
-        return { url: url.replace(/\\/$/, ""), postedCommit: commit || "commit not exposed in rendered comment" };
+        return { url: url.replace(/\/$/, ""), postedCommit: commit || "commit not exposed in rendered comment" };
       }
     }
 
