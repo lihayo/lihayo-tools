@@ -127,7 +127,8 @@
   .seo-content summary { font-weight: 600; color: var(--ink); cursor: pointer; font-size: 14px; }
   .seo-content details p { margin: 8px 0 0; font-size: 13.5px; }
   .seo-content details + details { margin-top: 8px; }
-  .seo-content table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }
+  .content-table-scroll { max-width: 100%; overflow-x: auto; margin: 16px 0; -webkit-overflow-scrolling: touch; }
+  .seo-content table { width: 100%; min-width: 560px; border-collapse: collapse; margin: 0; font-size: 13px; }
   .seo-content table th, .seo-content table td { padding: 10px 12px; border: 1px solid #e2e8f0; }
   .seo-content table th { background: #f8fafc; text-align: left; }
   .seo-content table td:nth-child(n+2) { text-align: right; }
@@ -236,6 +237,7 @@
   <p>
     All figures below assume a five-year term. At this principal, each one-percentage-point increase in the annual rate adds roughly $2,800 in interest over five years.
   </p>
+  <div class="content-table-scroll" role="region" tabindex="0" aria-label="Scrollable comparison table">
   <table>
     <thead>
       <tr><th>Annual Rate</th><th>Monthly (5 years)</th><th>Total Interest</th><th>Total Repayment</th></tr>
@@ -247,7 +249,8 @@
       <tr><td>11.0%</td><td>$2,174</td><td>$30,455</td><td>$130,455</td></tr>
       <tr><td>15.0%</td><td>$2,379</td><td>$42,740</td><td>$142,740</td></tr>
     </tbody>
-  </table>
+    </table>
+  </div>
 <p class="table-note" style="font-size:12px;color:#475569;margin:8px 0 16px;">Monthly payment figures are rounded to the nearest whole dollar for display. Total interest and repayment use the unrounded calculated payment, so rounded figures may not multiply exactly.</p>
   <p>
     Rates shown are illustrative examples, not offers. The spread from 6% to 15% is nearly $26,743 in interest under the assumptions shown, before lender fees. For a large borrowing commitment, consider comparing written offers from several lenders. Compare APR, fees, repayment term, rate type, and total repayment rather than focusing only on the monthly payment.
@@ -257,6 +260,7 @@
   <p>
     at a 7% annual interest rate, here is what each term costs over its full run:
   </p>
+  <div class="content-table-scroll" role="region" tabindex="0" aria-label="Scrollable comparison table">
   <table>
     <thead>
       <tr><th>Term</th><th>Monthly</th><th>Total Interest</th><th>Interest Difference</th></tr>
@@ -266,7 +270,8 @@
       <tr><td>7 years</td><td>$1,510</td><td>$26,779</td><td>+$7,971 vs. 5-year</td></tr>
       <tr><td>10 years</td><td>$1,161</td><td>$39,330</td><td>+$20,523 vs. 5-year</td></tr>
     </tbody>
-  </table>
+    </table>
+  </div>
 <p class="table-note" style="font-size:12px;color:#475569;margin:8px 0 16px;">Monthly payment figures are rounded to the nearest whole dollar for display. Total interest and repayment use the unrounded calculated payment, so rounded figures may not multiply exactly.</p>
   <p>
     At this amount the term decision is material. Stretching to seven years saves about $471 a month but costs about $7,971 more in interest. Stretching to ten saves about $819 a month but costs about $20,523 more. A longer term may make payments more manageable, but it increases total interest. Compare the payment with your budget and consider whether changing the project scope, using a larger down payment, delaying the expense, or choosing another financing structure would reduce the overall risk.
@@ -276,6 +281,7 @@
   <p>
     Depending on the purpose, eligibility, and available collateral, borrowers may compare several financing structures rather than only comparing lenders.
   </p>
+  <div class="content-table-scroll" role="region" tabindex="0" aria-label="Scrollable comparison table">
   <table>
     <thead>
       <tr><th>Option</th><th>Rate considerations</th><th>Collateral</th><th>Potential use</th></tr>
@@ -286,7 +292,8 @@
       <tr><td>Home equity loan</td><td>May be lower; often fixed</td><td>Home equity</td><td>May suit eligible one-time home projects</td></tr>
       <tr><td>SBA or business loan</td><td>Moderate</td><td>Business or guarantee</td><td>Business use, may require collateral</td></tr>
     </tbody>
-  </table>
+    </table>
+  </div>
   <p>
     An unsecured personal loan does not use a home as collateral, but may have a higher APR, fees, or a lower borrowing limit. A HELOC is secured by the home and may have a variable rate; missed payments can put the home at risk. Business-loan reporting and personal-credit effects depend on the lender and any personal guarantee. Interest may receive different tax treatment depending on how the funds are used and applicable rules. Compare the full terms rather than assuming one structure is always best.
   </p>
@@ -311,6 +318,7 @@
   <p>
     At this amount, lenders look at more than your score. Expect scrutiny of income, debt-to-income ratio, employment history, assets, and documentation. A higher credit score does not necessarily offset a heavy monthly debt burden. Lenders assess the full application, including income, existing obligations, payment history, and the proposed loan payment.
   </p>
+  <div class="content-table-scroll" role="region" tabindex="0" aria-label="Scrollable comparison table">
   <table>
     <thead>
       <tr><th>Factor</th><th>What Lenders Look For</th></tr>
@@ -322,7 +330,8 @@
       <tr><td>Documentation</td><td>Tax returns, W-2s, bank statements, purpose of funds</td></tr>
       <tr><td>Assets</td><td>Some lenders may consider savings or other assets; requirements vary</td></tr>
     </tbody>
-  </table>
+    </table>
+  </div>
   <p>
     Run your numbers through the <a href="https://lihayo.com/dti-calculator/">DTI calculator</a> before applying. For a purely hypothetical 43% ratio, a $1,980 monthly payment alone would correspond to about $4,605 in gross monthly income, or roughly $55,256 per year, before accounting for any other monthly debt payments. This arithmetic example is not a universal lender cutoff. Actual DTI calculations and limits depend on loan product and lender.
   </p>
