@@ -122,8 +122,8 @@ files.sort();
 for (const file of files) {
   const route = routeFor(file);
   const [prod, app, previewResult] = await Promise.all([
-    inspect(PROD_ORIGINS[0], route),
-    inspect(PROD_ORIGINS[1], route),
+    inspect(PRIMARY_ORIGIN, route),
+    inspect(APP_ORIGIN, route),
     previewUrl ? inspect(previewUrl, route) : Promise.resolve(null)
   ]);
   const sourceBody = await readFile(file, "utf8");
