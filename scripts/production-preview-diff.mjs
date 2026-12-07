@@ -2,7 +2,8 @@ import { readdir, appendFile, readFile, writeFile } from "node:fs/promises";
 import { join, relative, sep } from "node:path";
 
 const ROOT = process.cwd();
-const PROD_ORIGINS = ["https://lihayo.com", "https://app.lihayo.com"];
+const PRIMARY_ORIGIN = "https://lihayo.com";
+const APP_ORIGIN = "https://app.lihayo.com";
 const MOJIBAKE_MARKERS = ["馃", "鈥", "锟", "Ã", "Â", "ï»¿", "�", "â€™", "â€œ", "â€", "â€“", "â€”", "ðŸ", "脳", "鈭", "鈫", "銆", "锛"];
 const files = [];
 const report = [];
@@ -25,40 +26,46 @@ async function discoverPreviewUrl() {
   // while Cloudflare deploys the PR head commit. Match the head SHA first.
   const expectedCommit = event.pull_request.head?.sha || process.env.GITHUB_SHA || "";
 
-  const response = await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/issues/${prNumber}/comments?per_page=100`, {
-    headers: {
-      Accept: "application/vnd.github+json",
-      Authorization: `Bearer ${token}`,
-      "X-GitHub-Api-Version": "2022-11-28"
-    },
-    signal: AbortSignal.timeout(15000)
-  });
-  if (!response.ok) throw new Error(`Could not read PR preview comments: HTTP ${response.status}`);
-  const comments = await response.json();
+  // Cloudflare may publish its successful preview URL shortly after GitHub Actions starts.
+  // Poll the PR comments briefly to avoid a race where CI runs before the bot updates its comment.
+  for (let attempt = 0; attempt < 7; attempt++) {
+    const response = await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/issues/${prNumber}/comments?per_page=100`, {
+      headers: {
+        Accept: "application/vnd.github+json",
+        Authorization: `Bearer ${token}`,
+        "X-GitHub-Api-Version": "2022-11-28"
+      },
+      signal: AbortSignal.timeout(15000)
+    });
+    if (!response.ok) throw new Error(`Could not read PR preview comments: HTTP ${response.status}`);
+    const comments = await response.json();
 
-  for (const comment of comments.slice().reverse()) {
-    const body = comment.body || "";
-    const encoded = body.match(/\[cloudflare-bot-data\]:\s*#([A-Za-z0-9+/=]+)/i)?.[1];
-    if (encoded) {
-      try {
-        const data = JSON.parse(Buffer.from(encoded, "base64").toString("utf8"));
-        for (const row of data.rows || []) {
-          const commit = row.commit_hash || "";
-          const urls = row.deployment_urls || [];
-          if (urls.length && (!expectedCommit || commit.startsWith(expectedCommit) || expectedCommit.startsWith(commit))) {
-            return { url: urls[0].replace(/\/$/, ""), postedCommit: commit };
+    for (const comment of comments.slice().reverse()) {
+      const body = comment.body || "";
+      const encoded = body.match(/\[cloudflare-bot-data\]:\s*#([A-Za-z0-9+/=]+)/i)?.[1];
+      if (encoded) {
+        try {
+          const data = JSON.parse(Buffer.from(encoded, "base64").toString("utf8"));
+          for (const row of data.rows || []) {
+            const commit = row.commit_hash || "";
+            const urls = row.deployment_urls || [];
+            if (urls.length && (!expectedCommit || commit.startsWith(expectedCommit) || expectedCommit.startsWith(commit))) {
+              return { url: urls[0].replace(/\/$/, ""), postedCommit: commit };
+            }
           }
+        } catch {
+          // Ignore unrelated or malformed bot metadata and inspect the rendered comment below.
         }
-      } catch {
-        // Ignore unrelated or malformed bot metadata and inspect the rendered comment below.
+      }
+
+      const url = body.match(/https:\/\/[^\s"<>]+\.workers\.dev/i)?.[0];
+      const commit = body.match(/(?:commit\s+|>)([0-9a-f]{7,40})(?:<|\s|$)/i)?.[1] || "";
+      if (url && (!expectedCommit || commit.startsWith(expectedCommit) || expectedCommit.startsWith(commit))) {
+        return { url: url.replace(/\/$/, ""), postedCommit: commit || "commit not exposed in rendered comment" };
       }
     }
 
-    const url = body.match(/https:\/\/[^\s"<>]+\.workers\.dev/i)?.[0];
-    const commit = body.match(/(?:commit\s+|>)([0-9a-f]{7,40})(?:<|\s|$)/i)?.[1] || "";
-    if (url && (!expectedCommit || commit.startsWith(expectedCommit) || expectedCommit.startsWith(commit))) {
-      return { url: url.replace(/\/$/, ""), postedCommit: commit || "commit not exposed in rendered comment" };
-    }
+    if (attempt < 6) await new Promise(resolve => setTimeout(resolve, 10000));
   }
   return { url: null, postedCommit: "No preview deployment for the current commit was found; preview comparison skipped." };
 }
@@ -121,8 +128,8 @@ files.sort();
 for (const file of files) {
   const route = routeFor(file);
   const [prod, app, previewResult] = await Promise.all([
-    inspect(PROD_ORIGINS[0], route),
-    inspect(PROD_ORIGINS[1], route),
+    inspect(PRIMARY_ORIGIN, route),
+    inspect(APP_ORIGIN, route),
     previewUrl ? inspect(previewUrl, route) : Promise.resolve(null)
   ]);
   const sourceBody = await readFile(file, "utf8");
@@ -166,16 +173,22 @@ for (const file of files) {
     }
   }
 
+  // lihayo.com is the canonical public website and must match the checked-out source.
+  // app.lihayo.com is a separate tools subdomain; its SEO metadata is not required to
+  // mirror the public site. Check only that its routes respond with HTML and contain
+  // no mojibake, avoiding false positives from intentional title/H1/canonical differences.
   for (const [label, live] of [["lihayo.com", prod], ["app.lihayo.com", app]]) {
     const differences = [];
     if (live.status !== 200) differences.push(`HTTP status ${live.status}`);
-    if (live.title !== source.title) differences.push("title differs from PR source");
-    if (live.h1 !== source.h1) differences.push("H1 differs from PR source");
-    if (live.canonical !== source.canonical) differences.push("canonical differs from PR source");
     if (live.contentType.split(";")[0] !== "text/html") differences.push("unexpected Content-Type");
+    if (label === "lihayo.com") {
+      if (live.title !== source.title) differences.push("title differs from PR source");
+      if (live.h1 !== source.h1) differences.push("H1 differs from PR source");
+      if (live.canonical !== source.canonical) differences.push("canonical differs from PR source");
+    }
     for (const difference of differences) {
       fieldDifferences++;
-      const message = `${route} [${label} vs PR source]: ${difference}`;
+      const message = `${route} [${label}${label === "lihayo.com" ? " vs PR source" : " availability"}]: ${difference}`;
       report.push(message);
       if (!routeDifferences.has(route)) routeDifferences.set(route, []);
       routeDifferences.get(route).push(message);
@@ -190,8 +203,9 @@ const lines = [
   `- Commit recorded in latest Cloudflare comment: ${preview.postedCommit}`,
   previewUrl ? "- Preview validation: full HTML response body compared with the checked-out PR source (line-ending normalized)" : "- Preview validation: skipped because no current-commit Cloudflare Preview URL was found",
   `- Routes checked: ${files.length} on lihayo.com and app.lihayo.com${previewUrl ? ", plus the current-commit Preview" : ""}`,
+  "- SEO metadata (title, H1, canonical) compared against source only on canonical lihayo.com; app.lihayo.com is checked for route availability and HTML response only",
   `- Unique routes with one or more findings: ${routeDifferences.size}`,
-  `- Production/app field differences from PR source: ${fieldDifferences}`,
+  `- Primary production metadata / app availability findings: ${fieldDifferences}`,
   `- Preview source mismatches: ${[...routeDifferences.values()].flat().filter(item => item.includes("[Preview verification]")).length}`,
   `- Mojibake findings: ${mojibakeFindings}`,
   `- Request errors: ${requestErrors}`,
