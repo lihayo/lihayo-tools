@@ -2,7 +2,8 @@ import { readdir, appendFile, readFile, writeFile } from "node:fs/promises";
 import { join, relative, sep } from "node:path";
 
 const ROOT = process.cwd();
-const PROD_ORIGINS = ["https://lihayo.com", "https://app.lihayo.com"];
+const PRIMARY_ORIGIN = "https://lihayo.com";
+const APP_ORIGIN = "https://app.lihayo.com";
 const MOJIBAKE_MARKERS = ["馃", "鈥", "锟", "Ã", "Â", "ï»¿", "�", "â€™", "â€œ", "â€", "â€“", "â€”", "ðŸ", "脳", "鈭", "鈫", "銆", "锛"];
 const files = [];
 const report = [];
@@ -166,16 +167,22 @@ for (const file of files) {
     }
   }
 
+  // lihayo.com is the canonical public website and must match the checked-out source.
+  // app.lihayo.com is a separate tools subdomain; its SEO metadata is not required to
+  // mirror the public site. Check only that its routes respond with HTML and contain
+  // no mojibake, avoiding false positives from intentional title/H1/canonical differences.
   for (const [label, live] of [["lihayo.com", prod], ["app.lihayo.com", app]]) {
     const differences = [];
     if (live.status !== 200) differences.push(`HTTP status ${live.status}`);
-    if (live.title !== source.title) differences.push("title differs from PR source");
-    if (live.h1 !== source.h1) differences.push("H1 differs from PR source");
-    if (live.canonical !== source.canonical) differences.push("canonical differs from PR source");
     if (live.contentType.split(";")[0] !== "text/html") differences.push("unexpected Content-Type");
+    if (label === "lihayo.com") {
+      if (live.title !== source.title) differences.push("title differs from PR source");
+      if (live.h1 !== source.h1) differences.push("H1 differs from PR source");
+      if (live.canonical !== source.canonical) differences.push("canonical differs from PR source");
+    }
     for (const difference of differences) {
       fieldDifferences++;
-      const message = `${route} [${label} vs PR source]: ${difference}`;
+      const message = `${route} [${label}${label === "lihayo.com" ? " vs PR source" : " availability"}]: ${difference}`;
       report.push(message);
       if (!routeDifferences.has(route)) routeDifferences.set(route, []);
       routeDifferences.get(route).push(message);
@@ -190,8 +197,9 @@ const lines = [
   `- Commit recorded in latest Cloudflare comment: ${preview.postedCommit}`,
   previewUrl ? "- Preview validation: full HTML response body compared with the checked-out PR source (line-ending normalized)" : "- Preview validation: skipped because no current-commit Cloudflare Preview URL was found",
   `- Routes checked: ${files.length} on lihayo.com and app.lihayo.com${previewUrl ? ", plus the current-commit Preview" : ""}`,
+  "- SEO metadata (title, H1, canonical) compared against source only on canonical lihayo.com; app.lihayo.com is checked for route availability and HTML response only",
   `- Unique routes with one or more findings: ${routeDifferences.size}`,
-  `- Production/app field differences from PR source: ${fieldDifferences}`,
+  `- Primary production metadata / app availability findings: ${fieldDifferences}`,
   `- Preview source mismatches: ${[...routeDifferences.values()].flat().filter(item => item.includes("[Preview verification]")).length}`,
   `- Mojibake findings: ${mojibakeFindings}`,
   `- Request errors: ${requestErrors}`,
