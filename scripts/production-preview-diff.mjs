@@ -28,6 +28,10 @@ async function discoverPreviewUrl() {
 
   // Cloudflare may publish its successful preview URL shortly after GitHub Actions starts.
   // Poll the PR comments briefly to avoid a race where CI runs before the bot updates its comment.
+  // Keep the newest deployed URL as a fallback: the PR-scoped preview is still verified
+  // below by comparing every returned HTML body with the checked-out source. A stale
+  // preview therefore fails closed instead of being silently accepted.
+  let fallbackPreview = null;
   for (let attempt = 0; attempt < 7; attempt++) {
     const response = await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/issues/${prNumber}/comments?per_page=100`, {
       headers: {
@@ -49,8 +53,11 @@ async function discoverPreviewUrl() {
           for (const row of data.rows || []) {
             const commit = row.commit_hash || "";
             const urls = row.deployment_urls || [];
-            if (urls.length && (!expectedCommit || commit.startsWith(expectedCommit) || expectedCommit.startsWith(commit))) {
-              return { url: urls[0].replace(/\/$/, ""), postedCommit: commit };
+            if (!urls.length) continue;
+            const candidate = { url: urls[0].replace(/\/$/, ""), postedCommit: commit || "commit not exposed in Cloudflare metadata" };
+            if (!fallbackPreview) fallbackPreview = candidate;
+            if (!expectedCommit || commit.startsWith(expectedCommit) || expectedCommit.startsWith(commit)) {
+              return candidate;
             }
           }
         } catch {
@@ -60,14 +67,24 @@ async function discoverPreviewUrl() {
 
       const url = body.match(/https:\/\/[^\s"<>]+\.workers\.dev/i)?.[0];
       const commit = body.match(/(?:commit\s+|>)([0-9a-f]{7,40})(?:<|\s|$)/i)?.[1] || "";
-      if (url && (!expectedCommit || commit.startsWith(expectedCommit) || expectedCommit.startsWith(commit))) {
-        return { url: url.replace(/\/$/, ""), postedCommit: commit || "commit not exposed in rendered comment" };
+      if (url) {
+        const candidate = { url: url.replace(/\/$/, ""), postedCommit: commit || "commit not exposed in rendered comment" };
+        if (!fallbackPreview) fallbackPreview = candidate;
+        if (!expectedCommit || commit.startsWith(expectedCommit) || expectedCommit.startsWith(commit)) {
+          return candidate;
+        }
       }
     }
 
     if (attempt < 6) await new Promise(resolve => setTimeout(resolve, 10000));
   }
-  return { url: null, postedCommit: "No preview deployment for the current commit was found; preview comparison skipped." };
+  if (fallbackPreview) {
+    return {
+      ...fallbackPreview,
+      postedCommit: fallbackPreview.postedCommit + " (PR-scoped fallback; full source comparison required)"
+    };
+  }
+  return { url: null, postedCommit: "No Cloudflare Preview URL was found in this pull request's comments; preview comparison skipped." };
 }
 
 async function walk(dir) {
