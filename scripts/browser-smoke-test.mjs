@@ -186,7 +186,7 @@ try {
       const buttons = page.locator(".actions button");
       assert(await input.isVisible(), "Expected the text input to be visible");
       const buttonCount = await buttons.count();
-      assert(buttonCount === 4, "Expected four buttons in .actions; found " + buttonCount + "; page title: " + await page.title());
+      assert(buttonCount === 4, "Expected four buttons in .actions; found " + buttonCount + "; page title: " + await page.title() + "; body text: " + (await page.locator("body").innerText()).slice(0, 700) + "; main HTML: " + (await page.locator("main").innerHTML()).slice(0, 1200));
       const caseNames = await buttons.evaluateAll(items => items.map(item => item.getAttribute("data-case")));
       assert(JSON.stringify(caseNames) === JSON.stringify(["upper", "lower", "title", "sentence"]), "Unexpected transformation button attributes: " + JSON.stringify(caseNames));
       for (const name of ["upper", "lower", "title", "sentence"]) {
