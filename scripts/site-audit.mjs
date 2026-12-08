@@ -79,10 +79,14 @@ function checkLocalLinks(file, html) {
     const tag = tagMatch[0];
     for (const name of ["href", "src"]) {
       const raw = attr(tag, name).trim();
-      if (!raw || /^(?:#|https?:|mailto:|tel:|data:|javascript:|blob:|\/\/)/i.test(raw)) continue;
+      if (!raw || /^(?:#|mailto:|tel:|data:|javascript:|blob:)/i.test(raw)) continue;
       let pathname;
       try {
-        pathname = decodeURIComponent(new URL(raw, "https://local.test/" + rel).pathname);
+        const resolved = new URL(raw, "https://local.test/" + rel);
+        // Validate both relative links and absolute links back to the canonical
+        // site. Ignore third-party origins and protocol-relative external assets.
+        if (resolved.origin !== "https://local.test" && resolved.origin !== "https://lihayo.com") continue;
+        pathname = decodeURIComponent(resolved.pathname);
       } catch {
         fail(rel, `Invalid local link or asset URL: ${raw}`);
         continue;
