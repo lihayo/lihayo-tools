@@ -183,10 +183,12 @@ try {
     await withPage(browser, "/text-case/", async page => {
       await page.setViewportSize({ width: 390, height: 844 });
       const input = page.locator("#text");
-      const buttons = page.locator("button[data-case]");
+      const buttons = page.locator(".actions button");
       assert(await input.isVisible(), "Expected the text input to be visible");
       const buttonCount = await buttons.count();
-      assert(buttonCount === 4, "Expected four case transformation buttons; found " + buttonCount);
+      assert(buttonCount === 4, "Expected four buttons in .actions; found " + buttonCount + "; page title: " + await page.title());
+      const caseNames = await buttons.evaluateAll(items => items.map(item => item.getAttribute("data-case")));
+      assert(JSON.stringify(caseNames) === JSON.stringify(["upper", "lower", "title", "sentence"]), "Unexpected transformation button attributes: " + JSON.stringify(caseNames));
       for (const name of ["upper", "lower", "title", "sentence"]) {
         assert(await page.locator('[data-case="' + name + '"]').isVisible(), "Expected " + name + " button to be visible");
       }
