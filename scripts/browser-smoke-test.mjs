@@ -183,9 +183,10 @@ try {
     await withPage(browser, "/text-case/", async page => {
       await page.setViewportSize({ width: 390, height: 844 });
       const input = page.locator("#text");
-      const buttons = page.locator("[data-case]");
+      const buttons = page.locator("button[data-case]");
       assert(await input.isVisible(), "Expected the text input to be visible");
-      assert(await buttons.count() === 4, "Expected four case transformation buttons");
+      const buttonCount = await buttons.count();
+      assert(buttonCount === 4, "Expected four case transformation buttons; found " + buttonCount);
       for (const name of ["upper", "lower", "title", "sentence"]) {
         assert(await page.locator('[data-case="' + name + '"]').isVisible(), "Expected " + name + " button to be visible");
       }
