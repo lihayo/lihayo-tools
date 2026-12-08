@@ -352,7 +352,7 @@
   <main class="card">
 
     <h1>TDEE &amp; Calorie Deficit Calculator</h1>
-    <p class="sub">Estimate how many calories you burn each day and find a sensible deficit for fat loss.</p>
+    <p class="sub">Estimate daily energy expenditure from your inputs. Results are approximate and are not a personal calorie prescription.</p>
 
     <div class="field">
       <label>Sex</label>
@@ -450,9 +450,9 @@
 
       <div class="divider"></div>
 
-      <div class="stat-label">Fat loss target</div>
+      <div class="stat-label">Illustrative calorie target</div>
       <div class="stat-value accent"><span id="deficitVal">—</span><span class="stat-unit">kcal</span></div>
-      <div class="stat-desc">Illustrative target: about 500 kcal below estimated TDEE; not individualized</div>
+      <div class="stat-desc">Example only: estimated TDEE minus 500 kcal; not a recommended target for every person</div>
 
       <div class="stat-foot" id="statFoot"></div>
     </section>
@@ -471,13 +471,21 @@
     </p>
     <p>
       Fat loss requires a calorie deficit: consuming fewer calories than your
-      TDEE so the body draws on stored energy. The target shown here subtracts a fixed 500 calories per day as a general example, not a personalized nutrition prescription. Your needs can differ, and larger deficits may affect energy, muscle mass, and health. Do not rely on this estimate as medical or dietary advice; seek guidance from a qualified clinician or registered dietitian when you have health concerns. Because health data
+      TDEE so the body draws on stored energy. The example target subtracts 500 kcal/day from estimated TDEE. This is a fixed illustration chosen for the calculator, not a universally appropriate deficit or an individualized nutrition prescription. The activity multipliers are broad estimates and are not part of the original Mifflin-St Jeor equation. Actual energy needs can differ because of body composition, health, medications, daily movement, and measurement error. Do not use this calculator to set a calorie target if you are under 19, pregnant, breastfeeding, or managing a medical condition or a current/past eating disorder; speak with a qualified healthcare professional or registered dietitian. If the example target is below your estimated resting energy expenditure, do not treat it as a goal; the warning below is not a safety guarantee. Because health data
       is sensitive, this calculator runs 100% client-side in your browser —
       nothing is uploaded or stored on a server, so your information stays
       private on your own device.
     </p>
   </div>
 
+
+  <div style="max-width:800px;margin:20px auto;padding:20px;color:#475569;line-height:1.65;background:#ffffff;border-radius:16px;">
+    <h2>How this estimate is calculated</h2>
+    <p><strong>Resting energy expenditure (REE):</strong> for men, 10 × weight (kg) + 6.25 × height (cm) − 5 × age (years) + 5; for women, 10 × weight (kg) + 6.25 × height (cm) − 5 × age (years) − 161. These are the simplified Mifflin-St Jeor equations.</p>
+    <p><strong>Estimated TDEE:</strong> REE multiplied by the selected activity factor: 1.20 (sedentary), 1.375 (lightly active), 1.55 (moderately active), or 1.725 (very active). These factors are approximate assumptions used by this calculator; an individual's actual activity and energy expenditure may differ.</p>
+    <p><strong>Example target:</strong> estimated TDEE minus 500 kcal/day. This is shown only to illustrate arithmetic. It is not a personalized or universally suitable calorie target.</p>
+    <p><strong>Input scope:</strong> the calculator accepts ages 19–78, heights 100–230 cm, and weights 25–300 kg. The original Mifflin-St Jeor study included healthy adults aged 19–78; the equation is predictive, not a direct measurement. <a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener noreferrer">Original 1990 study</a>.</p>
+  </div>
 <script>
   (function () {
     'use strict';
@@ -549,7 +557,7 @@
 
     function getAge() {
       var n = readNumber(els.age);
-      return n === null ? null : Math.round(n);
+      return n === null || !Number.isInteger(n) ? null : n;
     }
 
     function getHeightMeters() {
@@ -576,7 +584,7 @@
 
     function validate(age, heightM, weightKg) {
       if (age === null) {
-        return { message: 'Please enter your age.', el: els.age };
+        return { message: 'Please enter your age as a whole number.', el: els.age };
       }
       if (age < LIMITS.age.min || age > LIMITS.age.max) {
         return { message: 'Please enter an age between 19 and 78 for this estimate.', el: els.age };
