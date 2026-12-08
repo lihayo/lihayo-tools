@@ -46,7 +46,7 @@
   .app {
     width: 100%;
     max-width: 460px;
-    margin-top: 5vh; /* 椤堕儴鐣欑櫧 */
+    margin-top: 5vh; /* Top spacing for the calculator card. */
     padding: 32px 28px 26px;
     background: #ffffff;
     border-radius: 24px;
@@ -618,6 +618,44 @@
     setEmptyState('Enter your details');
   })();
 </script>
+
+<section aria-labelledby="bmi-guide-title" style="max-width:760px;margin:32px auto 0;padding:0 16px;color:#334155;font:15px/1.75 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+  <h2 id="bmi-guide-title" style="color:#0f172a;font-size:23px;line-height:1.3;">How to Calculate and Interpret Adult BMI</h2>
+  <p>Body Mass Index (BMI) is a screening calculation that compares a person's weight with their height. This calculator is intended for adults aged 20 and older. It returns a BMI value and a standard adult category; it does not diagnose a health condition or measure body fat directly.</p>
+
+  <h3 style="color:#0f172a;font-size:18px;">BMI formula</h3>
+  <p>For metric measurements, divide weight in kilograms by height in metres squared:</p>
+  <p><strong>BMI = weight (kg) ÷ [height (m) × height (m)]</strong></p>
+  <p>For US customary measurements, divide weight in pounds by height in inches squared, then multiply by 703:</p>
+  <p><strong>BMI = 703 × weight (lb) ÷ [height (in) × height (in)]</strong></p>
+  <p><strong>Example:</strong> An adult who weighs 70 kg and is 1.75 m tall has a BMI of 70 ÷ (1.75 × 1.75), or approximately 22.9. This calculator rounds the displayed number to one decimal place; the category is selected using the unrounded calculation.</p>
+
+  <h3 style="color:#0f172a;font-size:18px;">Adult BMI categories</h3>
+  <p>The categories below follow the CDC's adult BMI ranges for people aged 20 and older.</p>
+  <table style="width:100%;border-collapse:collapse;margin:12px 0 20px;">
+    <thead><tr><th scope="col" style="text-align:left;padding:9px;border-bottom:1px solid #cbd5e1;">Category</th><th scope="col" style="text-align:left;padding:9px;border-bottom:1px solid #cbd5e1;">BMI range (kg/m²)</th></tr></thead>
+    <tbody>
+      <tr><td style="padding:9px;border-bottom:1px solid #e2e8f0;">Underweight</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">Below 18.5</td></tr>
+      <tr><td style="padding:9px;border-bottom:1px solid #e2e8f0;">Healthy weight</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">18.5 to below 25</td></tr>
+      <tr><td style="padding:9px;border-bottom:1px solid #e2e8f0;">Overweight</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">25 to below 30</td></tr>
+      <tr><td style="padding:9px;border-bottom:1px solid #e2e8f0;">Obesity</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">30 or higher</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="color:#0f172a;font-size:18px;">What BMI can and cannot tell you</h3>
+  <p>BMI is useful as one population-level screening measure, but it is not a complete picture of an individual's health. It does not distinguish muscle from fat, show where body fat is stored, or account for every difference in body composition. A result should be considered alongside other information, such as medical history, physical examination, and other health indicators. Speak with a qualified healthcare professional if you have questions about what a result means for you.</p>
+
+  <h3 style="color:#0f172a;font-size:18px;">Important age limitation</h3>
+  <p>This page does not calculate BMI-for-age percentiles. For children and teenagers aged 2–19, BMI is interpreted using age- and sex-specific percentiles because they are still growing. Do not use the adult categories above for a child or teenager. Use the <a href="https://www.cdc.gov/bmi/child-teen-calculator/" target="_blank" rel="noopener noreferrer">CDC Child and Teen BMI Calculator</a> instead.</p>
+
+  <h3 style="color:#0f172a;font-size:18px;">Sources and calculation notes</h3>
+  <ul>
+    <li><a href="https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html" target="_blank" rel="noopener noreferrer">CDC: Adult BMI Categories</a></li>
+    <li><a href="https://www.cdc.gov/growth-chart-training/hcp/using-bmi/calculating-bmi.html" target="_blank" rel="noopener noreferrer">CDC: Calculating BMI</a></li>
+    <li><a href="https://www.cdc.gov/bmi/child-teen-calculator/" target="_blank" rel="noopener noreferrer">CDC: Child and Teen BMI Calculator</a></li>
+  </ul>
+  <p style="font-size:13px;color:#64748b;">Sources checked December 7, 2026. This tool provides an estimate for general information and is not a medical assessment.</p>
+</section>
 
 <nav aria-label="Related tools" style="max-width:760px;margin:32px auto 24px;padding:18px 16px;border-top:1px solid #e5e7eb;font:14px/1.7 system-ui,sans-serif;">
 <strong style="display:block;margin-bottom:8px;">Explore related tools</strong>
