@@ -459,24 +459,45 @@
 
   </main>
 
-  <div style="max-width: 800px; margin: 40px auto; padding: 20px; color: #555; line-height: 1.6; background: #ffffff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.02);">
-    <h2>About TDEE &amp; Calorie Deficit</h2>
-    <p>
-      TDEE, or Total Daily Energy Expenditure, is the total number of calories
-      your body burns in a day, combining your resting energy expenditure (REE) with
-      all physical activity. REE estimates the energy your body uses at rest
-      to maintain vital functions such as breathing, circulation, and cell
-      repair. This calculator estimates resting energy expenditure using the Mifflin-St Jeor equation,
-      then multiplies it by an activity factor to estimate TDEE. The original equation was derived from healthy adults aged 19–78; it is an estimate, not a direct measurement. <a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener noreferrer">Read the original study</a>.
-    </p>
-    <p>
-      Fat loss requires a calorie deficit: consuming fewer calories than your
-      TDEE so the body draws on stored energy. The target shown here subtracts a fixed 500 calories per day as a general example, not a personalized nutrition prescription. Your needs can differ, and larger deficits may affect energy, muscle mass, and health. Do not rely on this estimate as medical or dietary advice; seek guidance from a qualified clinician or registered dietitian when you have health concerns. Because health data
-      is sensitive, this calculator runs 100% client-side in your browser —
-      nothing is uploaded or stored on a server, so your information stays
-      private on your own device.
-    </p>
-  </div>
+  <article style="max-width: 800px; margin: 40px auto; padding: 24px; color: #475569; line-height: 1.75; background: #ffffff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.02);">
+    <h2>How This TDEE Calculator Works</h2>
+    <p>Total Daily Energy Expenditure (TDEE) is an estimate of the energy your body uses in a day. It includes resting energy expenditure (REE) and energy used through movement and activity. This calculator estimates REE with the Mifflin–St Jeor equation, then applies an activity multiplier. It does not directly measure metabolism or daily calorie use.</p>
+    <h3>Step 1: Estimate resting energy expenditure</h3>
+    <p>For the equation used by this calculator, with weight in kilograms, height in centimeters, and age in years:</p>
+    <ul>
+      <li><strong>Male equation:</strong> REE = 10 × weight + 6.25 × height − 5 × age + 5</li>
+      <li><strong>Female equation:</strong> REE = 10 × weight + 6.25 × height − 5 × age − 161</li>
+    </ul>
+    <p>The Mifflin–St Jeor study was developed using adults aged 19–78. This calculator limits age inputs to that range; results outside it are not provided. <a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener noreferrer">Read the original study</a>.</p>
+    <h3>Step 2: Apply an activity multiplier</h3>
+    <p>The selected activity level multiplies estimated REE to produce TDEE. The factors used by this calculator are estimates, not precise measurements:</p>
+    <ul>
+      <li>Sedentary: 1.200</li>
+      <li>Lightly active: 1.375</li>
+      <li>Moderately active: 1.550</li>
+      <li>Very active: 1.725</li>
+    </ul>
+    <p>Choose the level that most closely reflects your usual routine. Exercise frequency alone may not capture occupation, daily walking, or differences in training intensity.</p>
+    <h3>Understanding the illustrative calorie target</h3>
+    <p>The calculator subtracts 500 kcal from estimated TDEE as an illustration of a commonly discussed daily deficit. It is not a personalized nutrition prescription and may not be suitable for you. If that calculation falls below your estimated REE, the calculator will not display it as a target. REE is not a universal minimum intake threshold, and an estimate should not be used to set a diet without considering individual health needs.</p>
+    <p><strong>Example:</strong> For a hypothetical woman aged 30, weighing 65 kg and measuring 165 cm, the equation estimates REE at about 1,390 kcal/day. With the moderately active factor of 1.55, estimated TDEE is about 2,155 kcal/day. Subtracting 500 gives an illustrative value of about 1,655 kcal/day. Actual energy needs can differ substantially.</p>
+    <h3>Limitations and safety</h3>
+    <ul>
+      <li>All results are estimates. Actual energy expenditure varies with body composition, health, medication, movement, and other factors.</li>
+      <li>The calculator is intended for adults aged 19–78 and does not provide estimates for children or teenagers.</li>
+      <li>Do not use the result as medical advice or as the sole basis for a weight-loss plan.</li>
+      <li>If you are pregnant or breastfeeding, have a history of disordered eating, have a medical condition, or are unsure what intake is appropriate, consult a qualified healthcare professional or registered dietitian.</li>
+    </ul>
+    <h3>Frequently asked questions</h3>
+    <h4>Is TDEE the same as BMR or REE?</h4>
+    <p>No. REE estimates energy used at rest. TDEE adds an estimate for daily activity and is therefore usually higher.</p>
+    <h4>Why is my result only an estimate?</h4>
+    <p>The equation and activity multiplier use population-based estimates. They cannot measure your actual energy expenditure.</p>
+    <h4>Should everyone use a 500-calorie deficit?</h4>
+    <p>No. The displayed reduction is an illustration only. A suitable intake depends on individual health, energy needs, and circumstances.</p>
+    <p><strong>Privacy:</strong> Calculations run in your browser. The age, height, weight, and activity selections are not sent to a server by this calculator.</p>
+  </article>
+
 
 <script>
   (function () {
@@ -645,7 +666,7 @@
       var bmrRounded = Math.round(bmr);
 
       els.tdeeVal.textContent = tdeeRounded;
-      els.deficitVal.textContent = deficitRounded;
+      els.deficitVal.textContent = deficit < bmr ? '—' : deficitRounded;
 
       var foot = 'Estimated resting energy expenditure (REE): ' + bmrRounded + ' kcal/day.';
 
