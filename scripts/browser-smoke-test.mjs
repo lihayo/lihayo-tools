@@ -179,6 +179,29 @@ try {
     });
   });
 
+  await test("Text Case Converter exposes and applies all four case transformations", async () => {
+    await withPage(browser, "/text-case/", async page => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      const input = page.locator("#text");
+      const buttons = page.locator("[data-case]");
+      assert(await input.isVisible(), "Expected the text input to be visible");
+      assert(await buttons.count() === 4, "Expected four case transformation buttons");
+      for (const name of ["upper", "lower", "title", "sentence"]) {
+        assert(await page.locator('[data-case="' + name + '"]').isVisible(), "Expected " + name + " button to be visible");
+      }
+      await input.fill("hello WORLD. this is lihayo!");
+      await page.locator('[data-case="upper"]').click();
+      assert(await input.inputValue() === "HELLO WORLD. THIS IS LIHAYO!", "Uppercase transformation failed");
+      await page.locator('[data-case="lower"]').click();
+      assert(await input.inputValue() === "hello world. this is lihayo!", "Lowercase transformation failed");
+      await page.locator('[data-case="title"]').click();
+      assert(await input.inputValue() === "Hello World. This Is Lihayo!", "Title Case transformation failed");
+      await page.locator('[data-case="sentence"]').click();
+      assert(await input.inputValue() === "Hello world. This is lihayo!", "Sentence case transformation failed");
+      assert(await page.locator("#copy").isVisible(), "Expected the Copy button to be visible");
+    });
+  });
+
   await test("BMI classification uses the unrounded value at the 25.0 boundary", async () => {
     await withPage(browser, "/bmi-pro/", async page => {
       await page.locator("#heightCm").fill("160");
