@@ -653,7 +653,7 @@
       var bmrRounded = Math.round(bmr);
 
       els.tdeeVal.textContent = tdeeRounded;
-      els.deficitVal.textContent = deficitRounded;
+      els.deficitVal.textContent = deficit < bmr ? '—' : deficitRounded;
 
       var foot = 'Estimated resting energy expenditure (REE): ' + bmrRounded + ' kcal/day.';
 
