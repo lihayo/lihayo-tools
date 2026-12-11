@@ -33,7 +33,7 @@
 ## Privacy and Data Handling
 
 - Most calculator inputs are processed locally in the browser and are not intentionally sent to Lihayo Tools application servers.
-- The Daily Expense Tracker uses browser local storage to preserve expense entries on the same browser and device. It is not currently listed in the homepage tool directory.
+- The Expense Tracker uses browser local storage to preserve expense entries on the same browser and device. It is listed in the homepage tool directory.
 - Hosting, advertising, affiliate, and CDN providers may process technical request data. See the [Privacy Policy](https://lihayo.com/privacy.html) for details.
 - [Calculation Methodology](https://lihayo.com/methodology.html) describes selected formulas and assumptions.
 - [About Lihayo Tools](https://lihayo.com/about.html) · [Terms of Service](https://lihayo.com/terms.html)
