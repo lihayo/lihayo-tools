@@ -24,6 +24,11 @@
 - [Password Strength Checker](https://lihayo.com/password-checker/): Check basic password length and character-type indicators locally in the browser.
 - [QR Code Generator](https://lihayo.com/qr-code/): Create QR codes from text or links in the browser.
 - [BMI Calculator](https://lihayo.com/bmi-pro/): Calculate body mass index from metric or imperial measurements.
+- [Expense Tracker](https://lihayo.com/expense-tracker/): Record everyday expenses and keep entries in this browser on this device.
+- [Ideal Weight Calculator for Women](https://lihayo.com/ideal-weight-women/): Estimate a reference weight range from height using the Robinson formula; this is not an individualized medical target.
+- [Labrador Retriever Age Calculator](https://lihayo.com/lab-age/): Estimate a Labrador Retriever's human-age equivalent.
+- [TDEE & Calorie Deficit Calculator](https://lihayo.com/tdee-calculator/): Estimate daily energy expenditure from user inputs; results are approximate and not a personal calorie prescription.
+- [Text Case Converter](https://lihayo.com/text-case/): Convert text to uppercase, lowercase, title case, or sentence case locally in the browser.
 
 ## Privacy and Data Handling
 
