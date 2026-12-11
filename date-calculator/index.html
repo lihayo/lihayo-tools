@@ -121,7 +121,12 @@
   <h2>About This Date Calculator</h2>
   <p>A date calculator helps you answer two common questions: how many days are between two dates, and what date falls a certain number of days before or after a given day. Whether you are counting down to a deadline, tracking a project timeline, planning a trip, or checking how long until a birthday, the math is quick but easy to get wrong by hand. This tool counts real calendar days, accounts for leap years, and shows the difference in days as well as in whole weeks plus remaining days.</p>
   <details><summary>How do I calculate the number of days between two dates?</summary><p>Enter a start date and an end date. The calculator counts the calendar days between them, ignoring the time of day.</p></details>
-  <details><summary>Does the date calculator account for leap years?</summary><p>Yes. The calculator uses real calendar dates, so February 29 is counted in leap years.</p></details>
+  <details><summary>Is the start date counted as a full day?</summary><p>The date-difference result is the number of calendar-day boundaries between the two dates. For example, January 1 to January 2 is 1 day. If you are counting both the first and last dates as days in an event or schedule, you may need to add one to the difference.</p></details>
+  <details><summary>What if the end date is earlier than the start date?</summary><p>The calculator shows the absolute number of days between the dates and indicates that the end date is earlier. The result does not become a negative day count.</p></details>
+  <details><summary>Does adding 30 days mean adding one calendar month?</summary><p>No. Adding 30 days always adds 30 calendar days. A calendar month can contain 28, 29, 30, or 31 days, so adding one month is a different operation.</p></details>
+  <h2>Example: Counting Across a Leap Day</h2>
+  <p>From February 28, 2024 to March 1, 2024 is 2 calendar days because February 29 occurs in that leap year. In a non-leap year, February 28 to March 1 is 1 calendar day. The calculator uses calendar dates rather than assuming every year has the same number of days.</p>
+</div>  <details><summary>Does the date calculator account for leap years?</summary><p>Yes. The calculator uses real calendar dates, so February 29 is counted in leap years.</p></details>
 </div>
 <script>
   (function () {
