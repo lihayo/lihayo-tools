@@ -460,24 +460,51 @@
 
   </main>
 
-  <div style="max-width: 800px; margin: 40px auto; padding: 20px; color: #555; line-height: 1.6; background: #ffffff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.02);">
-    <h2>About TDEE &amp; Calorie Deficit</h2>
-    <p>
-      TDEE, or Total Daily Energy Expenditure, is the total number of calories
-      your body burns in a day, combining your resting energy expenditure (REE) with
-      all physical activity. REE estimates the energy your body uses at rest
-      to maintain vital functions such as breathing, circulation, and cell
-      repair. This calculator estimates resting energy expenditure using the Mifflin-St Jeor equation,
-      then multiplies it by an activity factor to estimate TDEE. The original equation was derived from healthy adults aged 19–78; it is an estimate, not a direct measurement. <a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener noreferrer">Read the original study</a>.
-    </p>
-    <p>
-      Fat loss requires a calorie deficit: consuming fewer calories than your
-      TDEE so the body draws on stored energy. The example target subtracts 500 kcal/day from estimated TDEE. This is a fixed illustration chosen for the calculator, not a universally appropriate deficit or an individualized nutrition prescription. The activity multipliers are broad estimates and are not part of the original Mifflin-St Jeor equation. Actual energy needs can differ because of body composition, health, medications, daily movement, and measurement error. Do not use this calculator to set a calorie target if you are under 19, pregnant, breastfeeding, or managing a medical condition or a current/past eating disorder; speak with a qualified healthcare professional or registered dietitian. If the example target is below your estimated resting energy expenditure, do not treat it as a goal; the warning below is not a safety guarantee. Because health data
-      is sensitive, this calculator runs 100% client-side in your browser —
-      nothing is uploaded or stored on a server, so your information stays
-      private on your own device.
-    </p>
-  </div>
+  <article style="max-width: 800px; margin: 40px auto; padding: 24px; color: #475569; line-height: 1.75; background: #ffffff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.02);">
+    <h2>How This TDEE Calculator Works</h2>
+    <p>Total Daily Energy Expenditure (TDEE) estimates the energy your body uses in a day. It includes resting energy expenditure (REE) and energy used through movement and other activity. This calculator estimates REE with the Mifflin–St Jeor equation, then applies the selected activity multiplier. It does not directly measure metabolism or daily calorie use.</p>
+
+    <h3>Step 1: Estimate resting energy expenditure</h3>
+    <p>The calculator uses weight in kilograms, height in centimeters, and age in years:</p>
+    <ul>
+      <li><strong>Male equation:</strong> REE = 10 × weight + 6.25 × height − 5 × age + 5</li>
+      <li><strong>Female equation:</strong> REE = 10 × weight + 6.25 × height − 5 × age − 161</li>
+    </ul>
+    <p>The Mifflin–St Jeor study was developed using adults aged 19–78. This calculator accepts ages 19–78; it does not provide estimates outside that range. The equation gives an estimate rather than a direct measurement. <a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener noreferrer">Read the original study</a>.</p>
+
+    <h3>Step 2: Apply an activity multiplier</h3>
+    <p>The selected activity level multiplies estimated REE to produce estimated TDEE. The factors used by this calculator are:</p>
+    <ul>
+      <li>Sedentary: 1.200</li>
+      <li>Lightly active: 1.375</li>
+      <li>Moderately active: 1.550</li>
+      <li>Very active: 1.725</li>
+    </ul>
+    <p>These are broad estimates, not measurements or part of the original Mifflin–St Jeor equation. Daily movement, occupation, exercise intensity, and individual differences can affect actual energy use.</p>
+
+    <h3>Worked example</h3>
+    <p>For a hypothetical woman aged 30, weighing 65 kg and measuring 165 cm, the equation estimates REE as 10 × 65 + 6.25 × 165 − 5 × 30 − 161 = 1,370.25 kcal/day (about 1,370 kcal/day). With the moderately active factor of 1.55, estimated TDEE is about 2,124 kcal/day. Subtracting the calculator's illustrative 500 kcal gives about 1,624 kcal/day. Results are rounded for display and actual energy needs can differ.</p>
+
+    <h3>Understanding the illustrative calorie value</h3>
+    <p>The calculator shows estimated TDEE minus 500 kcal as an arithmetic example, not as a personalized nutrition prescription or a recommendation for everyone. When that calculated value is below the estimated REE, the result is hidden and a warning is displayed. This safeguard does not establish a safe calorie intake: REE is not a universal minimum intake threshold, and an equation cannot account for every person's medical or nutritional needs.</p>
+
+    <h3>Limitations and safety</h3>
+    <ul>
+      <li>Results are estimates. Body composition, health, medication, daily movement, and other factors can change energy requirements.</li>
+      <li>This calculator is intended for adults aged 19–78 and does not provide estimates for children or teenagers.</li>
+      <li>Do not use the result as medical advice or as the sole basis for a weight-management plan.</li>
+      <li>If you are pregnant or breastfeeding, have a medical condition or a current or past eating disorder, or are unsure what intake is appropriate, consult a qualified healthcare professional or registered dietitian.</li>
+    </ul>
+
+    <h3>Frequently asked questions</h3>
+    <h4>Is TDEE the same as REE?</h4>
+    <p>No. REE estimates energy used at rest. TDEE also includes estimated energy used through daily activity, so it is generally higher.</p>
+    <h4>Why is my result only an estimate?</h4>
+    <p>The equation and activity multiplier are population-based estimates. They do not measure your actual energy expenditure.</p>
+    <h4>Should everyone use a 500-calorie deficit?</h4>
+    <p>No. The 500 kcal subtraction is only an illustration used by this calculator. A suitable nutrition plan depends on individual health and circumstances.</p>
+    <p><strong>Privacy:</strong> The calculation uses your age, height, weight, sex selection, and activity selection in your browser. This calculator does not submit those calculation inputs to our server.</p>
+  </article>
 
 
   <div style="max-width:800px;margin:20px auto;padding:20px;color:#475569;line-height:1.65;background:#ffffff;border-radius:16px;">
