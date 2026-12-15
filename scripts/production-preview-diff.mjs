@@ -6,6 +6,13 @@ const PRIMARY_ORIGIN = "https://lihayo.com";
 const APP_ORIGIN = "https://app.lihayo.com";
 const MOJIBAKE_MARKERS = ["馃", "鈥", "锟", "Ã", "Â", "ï»¿", "�", "â€™", "â€œ", "â€", "â€“", "â€”", "ðŸ", "脳", "鈭", "鈫", "銆", "锛"];
 const files = [];
+const redirectRules = new Map(
+  (await readFile(join(ROOT, "_redirects"), "utf8"))
+    .split(/\r?\n/)
+    .map(line => line.trim().split(/\s+/))
+    .filter(parts => parts.length >= 3 && !parts[0].startsWith("#"))
+    .map(parts => [parts[0], parts[1]])
+);
 const report = [];
 const routeDifferences = new Map();
 let requestErrors = 0;
@@ -173,15 +180,29 @@ for (const file of files) {
 
   const source = extract(sourceBody);
   if (previewResult) {
-    const previewFields = extract(previewResult.body);
     const previewMismatch = [];
+    const redirectTarget = redirectRules.get(route);
     if (previewResult.status !== 200) previewMismatch.push(`Preview HTTP status ${previewResult.status}`);
-    if (previewFields.title !== source.title) previewMismatch.push("Preview title does not match current source");
-    if (previewFields.h1 !== source.h1) previewMismatch.push("Preview H1 does not match current source");
-    if (previewFields.canonical !== source.canonical) previewMismatch.push("Preview canonical does not match current source");
-    const normalizedSource = sourceBody.replace(/\\r\\n/g, "\\n").trim();
-    const normalizedPreview = previewResult.body.replace(/\\r\\n/g, "\\n").trim();
-    if (normalizedPreview !== normalizedSource) previewMismatch.push("Preview HTML body differs from current source");
+
+    if (redirectTarget) {
+      // Retired routes intentionally serve the destination page after a redirect.
+      // Verify the final URL rather than comparing the destination body with the
+      // legacy source file that is no longer intended to be served.
+      const expectedPath = new URL(redirectTarget, previewUrl).pathname;
+      const actualPath = new URL(previewResult.finalUrl).pathname;
+      if (actualPath !== expectedPath) {
+        previewMismatch.push(`Preview redirect ended at ${actualPath}; expected ${expectedPath}`);
+      }
+    } else {
+      const previewFields = extract(previewResult.body);
+      if (previewFields.title !== source.title) previewMismatch.push("Preview title does not match current source");
+      if (previewFields.h1 !== source.h1) previewMismatch.push("Preview H1 does not match current source");
+      if (previewFields.canonical !== source.canonical) previewMismatch.push("Preview canonical does not match current source");
+      const normalizedSource = sourceBody.replace(/\\r\\n/g, "\\n").trim();
+      const normalizedPreview = previewResult.body.replace(/\\r\\n/g, "\\n").trim();
+      if (normalizedPreview !== normalizedSource) previewMismatch.push("Preview HTML body differs from current source");
+    }
+
     for (const difference of previewMismatch) {
       const message = `${route} [Preview verification]: ${difference}`;
       report.push(message);
