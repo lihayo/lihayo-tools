@@ -9,10 +9,19 @@ const htmlFiles = [];
 
 const STATIC_PATHS = new Set([
   "/",
-  "/about.html",
-  "/privacy.html",
-  "/terms.html",
-  "/methodology.html"
+  "/about",
+  "/privacy",
+  "/terms",
+  "/methodology"
+]);
+
+// Cloudflare Workers Static Assets with the default "auto-trailing-slash"
+// serves a top-level file such as about.html at the clean URL /about.
+const CLEAN_HTML_FILES = new Map([
+  ["/about", "about.html"],
+  ["/privacy", "privacy.html"],
+  ["/terms", "terms.html"],
+  ["/methodology", "methodology.html"]
 ]);
 
 const KNOWN_MOJIBAKE = [
