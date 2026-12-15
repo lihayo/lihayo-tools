@@ -101,9 +101,13 @@ function checkLocalLinks(file, html) {
         continue;
       }
       const target = join(ROOT, pathname.replace(/^\/+/, ""));
-      const candidates = pathname.endsWith("/")
-        ? [join(target, "index.html")]
-        : [target, join(target, "index.html")];
+      const cleanHtmlFile = CLEAN_HTML_FILES.get(pathname);
+      const candidates = [
+        ...(cleanHtmlFile ? [join(ROOT, cleanHtmlFile)] : []),
+        ...(pathname.endsWith("/")
+          ? [join(target, "index.html")]
+          : [target, join(target, "index.html")])
+      ];
       if (!candidates.some(candidate => (candidate === ROOT || candidate.startsWith(ROOT + sep)) && existsSync(candidate))) {
         fail(rel, `Local link or asset does not resolve: ${raw}`);
       }
