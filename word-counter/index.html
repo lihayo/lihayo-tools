@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Word Counter & Text Statistics Tool | Lihayo Tools</title>
-  <meta name="description" content="Free online Word Counter and Text Statistics tool. Instantly count words, characters, sentences, paragraphs, and estimated reading time. Supports English, Chinese, Japanese, Korean, and multilingual text. 100% private and client-side.">
+  <meta name="description" content="Count words, characters, sentences, and paragraphs in English and CJK text. Text analysis runs in your browser.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://lihayo.com/word-counter/">
 
@@ -355,7 +355,7 @@
         "name": "Is my text stored or sent to a server?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. All text statistics are calculated 100% client-side in your browser. The text you enter is not sent to a server."
+          "text": "No. Word, character, sentence, and paragraph counts are calculated locally in your browser. The entered text is not intentionally sent to Lihayo application servers for analysis. The site also uses third-party advertising and content-delivery services that may process technical information as described in our Privacy Policy."
         }
       }
     ]
@@ -391,7 +391,7 @@
         <h2 id="tool-heading">Text Analyzer</h2>
         <span class="privacy-badge">
           <span class="privacy-dot"></span>
-          100% Client-Side
+          calculated in your browser
         </span>
       </div>
 
@@ -463,7 +463,7 @@
     <section class="privacy-section">
       <h2>Your Text Stays Private</h2>
       <p>
-        This tool processes your text 100% client-side in your browser.
+        This tool analyzes your text locally in your browser.
         Your content is not uploaded, transmitted, or sent to a server for
         calculation.
       </p>
@@ -521,7 +521,10 @@
     </section>
 
     <section class="content-card" aria-labelledby="statistics-matter-heading">
-      <h2 id="statistics-matter-heading">Why Text Statistics Matter</h2>
+      <h2 id="statistics-matter-heading">Accuracy and Counting Limitations</h2>
+  <p>A word count is not always the same as a count of visible characters or terms. This tool identifies English words as letter-or-number sequences and counts Chinese, Japanese, and Korean characters individually. That makes its multilingual count predictable for many everyday uses, but it may differ from a word processor or publisher that applies different language-specific segmentation rules.</p>
+  <p>The character total is based on Unicode code points. Some visible symbols, emoji, or accented letters can be made from more than one code point, so the count may differ from what a person perceives as one displayed character. Reading time is an estimate based on the stated 200-words-per-minute assumption; it is not a measurement of an individual's reading speed. For a formal submission, use the counting rules specified by the school, journal, platform, or application.</p>
+  <h2>Why Text Statistics Matter</h2>
 
       <h3>Reading Time and User Experience</h3>
       <p>
@@ -564,7 +567,7 @@
       <div class="faq-item">
         <h3>Is my text stored or sent to a server?</h3>
         <p>
-          No. All text analysis is performed 100% client-side in your browser.
+          No. All text analysis is performed locally in your browser. The entered text is not intentionally sent to Lihayo application servers for analysis. Third-party services may process technical information as described in our Privacy Policy.
         </p>
       </div>
     </section>
@@ -580,8 +583,8 @@
     <footer class="footer">
       <div class="footer-links">
         <a href="/">Home</a>
-        <a href="/privacy.html">Privacy Policy</a>
-        <a href="/terms.html">Terms of Service</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
       </div>
 
       <p>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mortgage Calculator</title>
 <link rel="canonical" href="https://lihayo.com/mortgage-calculator/">
-<meta name="description" content="Free instant mortgage calculator. Estimate monthly payment, total interest, and total payment. 100% client-side —your financial data never leaves your browser.">
+<meta name="description" content="Free instant mortgage calculator. Estimate monthly payment, total interest, and total payment. Calculations run in your browser. Third-party services may process technical information as described in our Privacy Policy.">
 <style>
   :root {
     --ink: #0f172a;
@@ -244,7 +244,7 @@
   <main class="card">
 
     <h1>Mortgage Calculator</h1>
-    <p class="sub">Instant monthly payment estimate. Nothing leaves your browser.</p>
+    <p class="sub">Instant monthly payment estimate. Your calculation inputs are processed locally in your browser and are not intentionally sent to Lihayo application servers.</p>
 
     <div class="fields">
 
@@ -311,11 +311,7 @@
       matters so much.
     </p>
     <p>
-      This calculator runs 100% client-side in your browser. Your home price,
-      down payment, interest rate, and term are never uploaded, transmitted, or
-      stored on a server —no account, no signup, no tracking. Financial
-      details are highly sensitive, and keeping the math on your own device
-      means your numbers stay private. Results are estimates for planning only
+      Mortgage calculations run in your browser. The home price, down payment, interest rate, and term values are not intentionally sent to Lihayo application servers for calculation. The website also uses third-party advertising and content-delivery services that may process technical information, as explained in our Privacy Policy. Results are estimates for planning only
       and exclude taxes, insurance, HOA fees, and closing costs. Always confirm
       final figures with your lender.
     </p>
@@ -445,6 +441,14 @@
   })();
 </script>
 
+<section style="max-width:760px;margin:32px auto 24px;padding:22px;border:1px solid #e2e8f0;border-radius:14px;background:#fff;color:#475569;line-height:1.8;">
+  <h2 style="color:#0f172a;font-size:20px;margin:0 0 14px;">How the Monthly Principal-and-Interest Payment Is Calculated</h2>
+  <p>The calculator estimates a fixed monthly payment using the amount financed, the monthly interest rate, and the number of monthly payments. The amount financed is based on the home price less the down payment. The annual interest rate is divided by 12 to obtain the monthly rate, and the loan term is converted into months.</p>
+  <p>For a positive monthly rate, the fixed-payment formula is <strong>M = P × r / [1 − (1 + r)<sup>−n</sup>]</strong>, where P is the amount financed, r is the monthly interest rate, and n is the number of monthly payments. At 0% interest, the principal is divided evenly across the term. These assumptions describe a fixed-rate estimate; variable rates, irregular payment dates, and lender-specific fees are not modeled by this formula.</p>
+  <h2 style="color:#0f172a;font-size:20px;margin:20px 0 14px;">Costs Beyond Principal and Interest</h2>
+  <p>A mortgage payment shown here is not necessarily the full monthly cost of owning a home. Property taxes, homeowners insurance, mortgage insurance, homeowners association dues, utilities, maintenance, and closing costs are not included in a principal-and-interest calculation. Some costs vary by location and loan program. Add them separately when comparing the estimate with your household budget.</p>
+  <p>When the principal and interest rate stay the same, extending the repayment term generally lowers the scheduled monthly payment but increases the time over which interest accrues. A shorter term typically raises the required monthly payment and reduces the total time in debt. Compare both the monthly amount and the total repayment rather than evaluating a mortgage by its payment alone.</p>
+</section>
 <nav aria-label="Related tools" style="max-width:760px;margin:32px auto 24px;padding:18px 16px;border-top:1px solid #e5e7eb;font:14px/1.7 system-ui,sans-serif;">
 <strong style="display:block;margin-bottom:8px;">Explore related tools</strong>
 <ul style="display:flex;flex-wrap:wrap;gap:8px 18px;margin:0;padding-left:18px;">

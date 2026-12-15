@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Date Calculator | Days Between Dates &amp; Add or Subtract Days</title>
 <link rel="canonical" href="https://lihayo.com/date-calculator/">
-<meta name="description" content="Free date calculator. Find the number of days between two dates, or add and subtract days from any date. Instant results, 100% client-side.">
+<meta name="description" content="Free date calculator. Find the number of days between two dates, or add and subtract days from any date. Instant results, calculated in your browser.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -18,7 +18,7 @@
       "operatingSystem": "Any",
       "description": "Free date calculator that finds the number of days and weeks between two dates, and adds or subtracts days from a given date. All calculations run locally in the browser.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "featureList": ["Days and weeks between two dates", "Add or subtract days from any date", "Instant results as you type", "Leap-year aware", "100% client-side and privacy-friendly"],
+      "featureList": ["Days and weeks between two dates", "Add or subtract days from any date", "Instant results as you type", "Leap-year aware", "local browser-based calculations"],
       "isAccessibleForFree": true
     },
     {
@@ -76,7 +76,7 @@
     <p class="sub">Count the days between two dates, or add and subtract days from any date. Results update as you type.</p>
     <div class="privacy-badge">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-      100% Client-Side. Your data never leaves your browser.
+      calculated in your browser. Your date calculations run locally in the browser. The website also uses third-party services as described in our Privacy Policy.
     </div>
   </header>
   <section class="card">
@@ -125,6 +125,12 @@
   <details><summary>Is the start date counted as a full day?</summary><p>The date-difference result is the number of calendar-day boundaries between the two dates. For example, January 1 to January 2 is 1 day. If you are counting both the first and last dates as days in an event or schedule, you may need to add one to the difference.</p></details>
   <details><summary>What if the end date is earlier than the start date?</summary><p>The calculator shows the absolute number of days between the dates and indicates that the end date is earlier. The result does not become a negative day count.</p></details>
   <details><summary>Does adding 30 days mean adding one calendar month?</summary><p>No. Adding 30 days always adds 30 calendar days. A calendar month can contain 28, 29, 30, or 31 days, so adding one month is a different operation.</p></details>
+  <h2>How to Choose the Right Date Calculation</h2>
+  <p>Use Date Difference when you want the number of calendar-day boundaries between a start date and an end date. For a project deadline, this tells you how many days separate the two dates, but it does not automatically count both the starting and ending dates as full event days. Use Add or Subtract Days when you need a new calendar date relative to a known starting date, such as a follow-up date or a reminder.</p>
+  <p>This calculator works with calendar dates rather than times of day. It does not calculate business days, exclude weekends or public holidays, or account for a particular country's working calendar. For contract deadlines, travel, payroll, or legal filing dates, check the specific counting convention that applies and confirm local holidays separately.</p>
+  <h2>Example: Adding Days Across a Month Boundary</h2>
+  <p>If you select December 29, 2026 and add 5 days, the result is January 3, 2027. The calculator advances by calendar dates, not by assuming every month has 30 days. Adding 0 days returns the selected starting date. Subtracting 5 days from December 29, 2026 moves back to December 24, 2026.</p>
+  <p>The date-difference mode counts the number of calendar-day boundaries between the selected dates. It does not count both endpoints as full days. For an event schedule that includes both its first and last dates, add one day to the displayed difference when that inclusive convention is appropriate.</p>
   <h2>Example: Counting Across a Leap Day</h2>
   <p>From February 28, 2024 to March 1, 2024 is 2 calendar days because February 29 occurs in that leap year. In a non-leap year, February 28 to March 1 is 1 calendar day. The calculator uses calendar dates rather than assuming every year has the same number of days.</p>
 </div>
